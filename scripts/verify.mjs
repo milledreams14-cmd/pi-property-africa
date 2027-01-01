@@ -47,7 +47,11 @@ assert.match(adminFunction, /auth\.getUser\(match\[1\]\)/, 'moderation must vali
 assert.match(adminFunction, /PI_ADMIN_UIDS/, 'moderation must require a Pi UID allowlist');
 assert.match(adminFunction, /profile\.data\?\.pi_uid/, 'moderation must match the verified profile UID');
 const verifyFunction = await readFile(path.join(root, 'supabase/functions/verify-pi-user/index.ts'), 'utf8');
+const securityMigration = await readFile(path.join(root, 'supabase/migrations/20270101224138_harden_profile_listing_permissions.sql'), 'utf8');
+assert.match(securityMigration, /guard_listing_trust_fields/);
+assert.match(securityMigration, /REVOKE INSERT, UPDATE, DELETE ON TABLE public\.profiles FROM authenticated/);
 assert.match(verifyFunction, /role: isPiAdmin \? "admin" : "member"/, 'new admin profiles must use the Pi UID allowlist');
+assert.match(verifyFunction, /profileById\.data\.role === "admin" \? "member"/, 'stale admin roles must be demoted when the UID is not allowlisted');
 assert.doesNotMatch(verifyFunction, /username\.toLowerCase\(\) === \"evrardboss\"/, 'username must not grant admin access');
 assert.match(await readFile(path.join(output, 'privacy.html'), 'utf8'), /Privacy policy/i, 'privacy policy must be a published page');
 

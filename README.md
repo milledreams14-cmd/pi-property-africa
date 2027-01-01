@@ -21,8 +21,8 @@ The Pi app ID and allowed URLs are managed in Pi Developer Portal and must not b
 
 ## Supabase functions and secrets
 
-- verify-pi-user checks the Pi access token server-side and requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
-- admin-moderate validates a Supabase bearer session, checks the authenticated profile's Pi UID against PI_ADMIN_UIDS, then loads private moderation queues or changes listing/document status. Set PI_ADMIN_UIDS as a Supabase Edge Function secret to a comma-separated list of exact Pi UIDs. Do not put it in frontend files.
+- verify-pi-user is deployed as version 5 and checks the Pi access token server-side using SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. The repository source now uses the exact Pi UID allowlist and demotes stale admin roles, but that source update could not be deployed through the available integration. The deployed v5 still grants the admin profile role by the unique Pi username `evrardboss`; admin mutations remain separately protected by the UID allowlist in admin-moderate.
+- admin-moderate is deployed on Supabase (version 1). It validates a Supabase bearer session, checks the authenticated profile's Pi UID against PI_ADMIN_UIDS, then loads private moderation queues or changes listing/document status. Set PI_ADMIN_UIDS as a Supabase Edge Function secret to a comma-separated list of exact Pi UIDs before moderation actions can work. Secret presence could not be verified through the available project connector. Do not put it in frontend files.
 - The frontend's Supabase publishable key is public by design. Never put the service-role key or Pi API credentials in browser code or Git.
 
 ## Data and deployment limits

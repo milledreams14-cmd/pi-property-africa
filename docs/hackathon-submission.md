@@ -38,7 +38,7 @@ Only record steps that have passed against the live Supabase project and Pi Brow
 - [ ] Deploy and verify root, privacy and terms URLs.
 - [ ] Verify a real Pi sign-in and session in Pi Browser.
 - [ ] Verify listing creation, image upload, buyer enquiry, favorites and seller dashboard with real accounts.
-- [ ] Set the exact admin Pi UID in Supabase secret PI_ADMIN_UIDS; deploy and test the admin-moderate function.
+- [ ] Set the exact admin Pi UID in Supabase secret PI_ADMIN_UIDS; test the already-deployed admin-moderate v1 function.
 - [ ] Review database and Storage RLS policies against the production schema.
 - [ ] Capture genuine screenshots from the deployed app. Do not use sample cards as real offers.
 - [ ] Check logo against Pi trademark rules and use an accurate English listing description.
@@ -47,4 +47,4 @@ Only record steps that have passed against the live Supabase project and Pi Brow
 
 ## Current limits
 
-The repository contains no database migrations or deployed RLS/Storage policy export. The moderation Edge Function source is not deployed by this repository, and PI_ADMIN_UIDS has not been configured here. Pi Browser authentication and production persistence remain unverified. This checklist is a draft; it is not a submitted hackathon application.
+The repository now contains one security-hardening migration; it still does not contain the complete original production schema or all RLS/Storage policy definitions. The admin-moderate Edge Function is deployed as version 1, but the exact PI_ADMIN_UIDS secret must be configured and verified before admin actions can be declared operational. verify-pi-user remains deployed at version 5; the source update to UID-based admin assignment and stale-role demotion is not deployed. Pi Browser authentication and real production persistence remain unverified. This checklist is a draft; it is not a submitted hackathon application.
