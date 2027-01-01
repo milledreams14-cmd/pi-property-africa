@@ -7,18 +7,13 @@ African real-estate marketplace powered by Pi Network.
 - Public web application: https://propertyafrique.vercel.app
 - Supabase project: https://supabase.com/dashboard/project/urokmwermscderevzlyd
 
-## Recovery status
-This repository is the independent source-control home for PiProperty Africa.
-The currently deployed Vercel snapshot was inspected. Its deployment file listing
-exposed two paths that resolve to the same HTML asset. The Vercel file-content
-connector returned a truncated base64 payload, so the full deployed frontend
-source could not safely be reconstructed from that response.
+## Recovery and deployment
 
-The authentication Edge Function below is the recovered active implementation.
-The repository is therefore a **recovery checkpoint**, not yet a complete,
-reproducible application source tree. Do not deploy from this repository until
-the frontend source and any required database schema/migrations have been
-recovered and reviewed.
+The Vercel project must use this repository root as its Root Directory. There is no build step: [vercel.json](vercel.json) sets the static output directory to `src`, where [index.html](src/index.html) is the actual application entry point. Vercel then serves it at `/`. A project setting that points the Root Directory at `src` would make that output path incorrect.
+
+The browser authentication flow is user initiated. The page loads and initializes Pi SDK in Mainnet mode (`sandbox: false`); pressing **Sign in with Pi** calls `Pi.authenticate(['username'])`. The access token goes to `verify-pi-user`, which checks it against Pi's `/v2/me`, creates or finds the Supabase user/profile, and returns a one-time magic-link token hash. The browser exchanges that hash with `verifyOtp` and displays the verified Pioneer username. The Pi app ID and registered URLs remain configured in Pi Developer Portal.
+
+This repository still has no database migrations or schema definitions, so table policies and the deployed Supabase function configuration cannot be established from Git alone. Verify those against the Supabase project before production deployment. The browser's publishable key is public by design; service-role and Pi API credentials must remain in Supabase secrets.
 
 ## Supabase Edge Function
 Function: `verify-pi-user`
@@ -29,9 +24,3 @@ Required server secrets:
 
 Never put the service-role key or Pi API credentials in frontend code or commit
 secrets to this repository.
-
-## Next recovery steps
-1. Recover the complete deployed HTML asset (not a truncated response).
-2. Restore static assets, configuration, and the exact Supabase schema/migrations.
-3. Add tests for the Pi SDK browser flow and Edge Function.
-4. Validate authentication inside Pi Browser before changing production URLs.

@@ -683,7 +683,21 @@ async function moderateListing(id,status){
  msg('Listing '+(status==='published'?'approved':'rejected')+'.');adminDashboard();load();
 }
 populateCountries();renderRegions();
-db.auth.onAuthStateChange(async(e,s)=>{session=s;if(s)await getProfile();else profile=null;nav()});
+/* Supabase holds an internal auth lock while it notifies listeners. Keep this
+   callback synchronous; profile queries must run after the notification ends. */
+db.auth.onAuthStateChange((_event,nextSession)=>{
+ session=nextSession;profile=null;nav();
+ if(!nextSession)return;
+ const userId=nextSession.user.id;
+ setTimeout(async()=>{
+  if(session?.user?.id!==userId)return;
+  try{
+   const result=await db.from('profiles').select('*').eq('id',userId).maybeSingle();
+   if(session?.user?.id===userId){profile=result.data;nav()}
+   if(result.error)console.error('[PiProperty auth] Profile lookup failed:',result.error);
+  }catch(error){console.error('[PiProperty auth] Profile lookup failed:',error)}
+ },0);
+});
 let autoPiAuthStarted=false;
 /* Initialize the Pi SDK on page load, but NEVER request user authentication until the Pioneer presses the sign-in button. */
 function showListingsBootError(error){
