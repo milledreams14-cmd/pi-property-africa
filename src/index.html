@@ -113,7 +113,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 <script>
 const URL='https://urokmwermscderevzlyd.supabase.co',KEY='sb_publishable_JxZdb3Welf2TzbOTy_lZKA_-lfxbkC8',db=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
 if(!db){const g=document.getElementById('grid'),c=document.getElementById('count');if(g)g.innerHTML='<div class="empty"><h3>Listings service could not start</h3><p>The database connection library did not load. Check your connection and reload.</p></div>';if(c)c.textContent='Database client unavailable.';throw new Error('Supabase JavaScript client did not load from the primary or fallback CDN.');}
-let session=null,profile=null,rows=[],filter='';
+let ppSession=null,profile=null,rows=[],filter='';
 const AFRICAN_COUNTRIES=[["DZ","Algeria","DZD"],["AO","Angola","AOA"],["BJ","Benin","XOF"],["BW","Botswana","BWP"],["BF","Burkina Faso","XOF"],["BI","Burundi","BIF"],["CV","Cabo Verde","CVE"],["CM","Cameroon","XAF"],["CF","Central African Republic","XAF"],["TD","Chad","XAF"],["KM","Comoros","KMF"],["CG","Republic of the Congo","XAF"],["CD","DR Congo","CDF"],["CI","Côte d’Ivoire","XOF"],["DJ","Djibouti","DJF"],["EG","Egypt","EGP"],["GQ","Equatorial Guinea","XAF"],["ER","Eritrea","ERN"],["SZ","Eswatini","SZL"],["ET","Ethiopia","ETB"],["GA","Gabon","XAF"],["GM","The Gambia","GMD"],["GH","Ghana","GHS"],["GN","Guinea","GNF"],["GW","Guinea-Bissau","XOF"],["KE","Kenya","KES"],["LS","Lesotho","LSL"],["LR","Liberia","LRD"],["LY","Libya","LYD"],["MG","Madagascar","MGA"],["MW","Malawi","MWK"],["ML","Mali","XOF"],["MR","Mauritania","MRU"],["MU","Mauritius","MUR"],["MA","Morocco","MAD"],["MZ","Mozambique","MZN"],["NA","Namibia","NAD"],["NE","Niger","XOF"],["NG","Nigeria","NGN"],["RW","Rwanda","RWF"],["ST","São Tomé and Príncipe","STN"],["SN","Senegal","XOF"],["SC","Seychelles","SCR"],["SL","Sierra Leone","SLE"],["SO","Somalia","SOS"],["ZA","South Africa","ZAR"],["SS","South Sudan","SSP"],["SD","Sudan","SDG"],["TZ","Tanzania","TZS"],["TG","Togo","XOF"],["TN","Tunisia","TND"],["UG","Uganda","UGX"],["ZM","Zambia","ZMW"],["ZW","Zimbabwe","ZWG"]];
 const GCV_USD_PER_PI=314159;
 const UI_FR={'Explore':'Découvrir','List a property':'Déposer une annonce','A smarter property journey':'L’immobilier africain, autrement','Find a place to':'Trouvez votre place','belong in Africa.':'partout en Afrique.','From city homes to village plots, remote farmland and commercial spaces, discover property across Africa and connect directly with owners and agents.':'Des logements en ville aux terrains de village, des terres agricoles isolées aux espaces commerciaux, découvrez des biens partout en Afrique et contactez directement propriétaires et agents.','Transaction':'Transaction','Buy or rent':'Acheter ou louer','For sale':'À vendre','For rent':'À louer','Country':'Pays','Property type':'Type de bien','All property types':'Tous les types de biens','City / village':'Ville / village','City, village or locality':'Ville, village ou localité','Maximum budget':'Budget maximum','Any budget':'Tout budget','Search':'Rechercher','More filters':'Plus de filtres','54 African countries · Urban and rural properties':'54 pays africains · Biens urbains et ruraux','Discover opportunities':'Découvrez les opportunités','Explore properties':'Explorer les biens','Explore property opportunities across African countries.':'Explorez les opportunités immobilières dans les pays africains.','Explore Africa by region':'Explorer l’Afrique par région','One continent · 54 markets':'Un continent · 54 marchés','Find a country in the directory…':'Rechercher un pays dans la liste…','Show all 54 countries':'Afficher les 54 pays','Built around confidence':'La confiance au cœur du service','Property discovery, with trust.':'L’immobilier en toute confiance.','Transparent listings':'Des annonces transparentes','Direct enquiries':'Contact direct','Human review':'Modération humaine','Have a property to share?':'Vous avez un bien à proposer ?','Reach people looking for a home, land or business space.':'Touchez des personnes à la recherche d’un logement, d’un terrain ou d’un local professionnel.','Publish a listing →':'Publier une annonce →','Privacy':'Confidentialité','Terms':'Conditions','Contact':'Contact','No country matches your search.':'Aucun pays ne correspond à votre recherche.','Loading listings…':'Chargement des annonces…'};
@@ -468,12 +468,12 @@ function detail(id){
  const facts=land?[['Land area',areaText(l)],['Price per hectare',l.area_m2?fmt(Number(l.price)/(Number(l.area_m2)/10000),l.currency||'XOF'):'—'],['Water access',l.water_access?l.water_access.replace('_',' '):'Not specified']]:[['Bedrooms',l.bedrooms??'—'],['Bathrooms',l.bathrooms??'—'],['Area',areaText(l)]];
  const thumbs=pics.length>1?'<div class="detail-thumbs">'+pics.map((p,i)=>'<button type="button" class="detail-thumb '+(i===0?'active':'')+'" data-src="'+esc(p)+'" onclick="setDetailImage(this.dataset.src,this)" aria-label="View photo '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="Property photo '+(i+1)+'"></button>').join('')+'</div>':'';
  const gallery='<div class="detail-gallery"><div style="position:relative"><img id="detailHero" class="detail-hero" src="'+esc(pics[0])+'" alt="'+esc(l.title)+'"><span class="tag">'+(rent?'For rent':'For sale')+'</span></div>'+thumbs+'</div>';
- const contact=l.sample?'<p class="notice">This is an illustrative sample, not a real offer. Contact is disabled.</p>':session?'<button class="btn gold detail-contact" onclick="enquiry(\''+l.id+'\')">Contact owner / agent →</button><button class="btn light detail-contact" onclick="favorite(\''+l.id+'\')">♡ Save this property</button>':'<button class="btn detail-contact" onclick="requirePiAuth(()=>enquiry(\''+l.id+'\'))">Sign in to contact</button>';
+ const contact=l.sample?'<p class="notice">This is an illustrative sample, not a real offer. Contact is disabled.</p>' :ppSession?'<button class="btn gold detail-contact" onclick="enquiry(\''+l.id+'\')">Contact owner / agent →</button><button class="btn light detail-contact" onclick="favorite(\''+l.id+'\')">♡ Save this property</button>':'<button class="btn detail-contact" onclick="requirePiAuth(()=>enquiry(\''+l.id+'\'))">Sign in to contact</button>';
  const landInfo=land?'<h3 style="font:800 16px Manrope;color:var(--n)">Land information</h3><div class="detail-facts"><div class="detail-fact"><b>'+esc(l.land_use||'Not specified')+'</b><span>Intended use</span></div><div class="detail-fact"><b>'+esc(l.road_access||'Not specified')+'</b><span>Road access</span></div><div class="detail-fact"><b>'+esc(l.electricity_available===true?'Available':l.electricity_available===false?'Not available':'Not specified')+'</b><span>Electricity</span></div><div class="detail-fact"><b>'+esc(l.zoning_status||'Not specified')+'</b><span>Zoning</span></div><div class="detail-fact"><b>'+esc(l.document_status==='seller_declared'?'Declared by seller':'Not declared')+'</b><span>Land documents</span></div><div class="detail-fact"><b>'+((l.gps_latitude!==null&&l.gps_longitude!==null)?Number(l.gps_latitude).toFixed(5)+', '+Number(l.gps_longitude).toFixed(5):'Not shared')+'</b><span>GPS coordinates</span></div></div><p class="notice">Documents shown here are seller declarations only. They have not been legally authenticated by PiProperty Africa.</p>':'';
  const body=gallery+'<div class="detail-layout"><section><div class="detail-price">'+fmt(l.price,l.currency||'XOF')+(rent?' <small style="font-size:13px">/ month</small>':'')+'</div>'+gcvLabel(l.price,l.currency||'XOF')+'<h2 class="detail-title">'+esc(l.title)+'</h2><p class="muted">⌖ '+(location||'Location to be confirmed')+'</p><div class="detail-meta"><span class="pill">'+esc(propertyLabel(l))+'</span><span class="pill">'+(l.verification_status==='verified'?'✓ Documents reviewed by platform':l.verification_status==='pending'?'Document review pending':'Verification not confirmed')+'</span><span class="pill">'+(rent?'Rental':'For sale')+'</span></div><div class="detail-facts">'+facts.map(x=>'<div class="detail-fact"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'+landInfo+'<h3 style="font:800 16px Manrope;color:var(--n)">About this property</h3><p class="detail-description">'+esc(l.description||'No description provided.')+'</p></section><aside class="detail-side"><b style="font:800 16px Manrope;color:var(--n)">Interested in this property?</b><p class="muted" style="font-size:12px;line-height:1.6">Send a message to the owner or agent to ask questions, request more photos or arrange a visit.</p>'+contact+'<p class="notice">A published listing is not proof of title or ownership. Inspect the property and verify original documents with the relevant authorities before paying.</p>'+(l.sample?'':'<p class="muted" style="font-size:11px">Never send money based only on an online listing.</p>')+'</aside></div>';
  modal('Property details',body);
 }
-let piAuthBusy=false,piSdkReady=false;let pendingPiAction=null;function requirePiAuth(action){if(session){if(typeof action==='function')action();return}pendingPiAction=typeof action==='function'?action:null;const login=document.getElementById('piLoginBtn');if(login){login.classList.remove('hidden');login.focus()}msg(currentLanguage==='fr'?'Connectez-vous avec le bouton « Se connecter avec Pi » pour continuer.':'Please use the “Sign in with Pi” button to continue.');}
+let piAuthBusy=false,piSdkReady=false;let pendingPiAction=null;function requirePiAuth(action){if(ppSession){if(typeof action==='function')action();return}pendingPiAction=typeof action==='function'?action:null;const login=document.getElementById('piLoginBtn');if(login){login.classList.remove('hidden');login.focus()}msg(currentLanguage==='fr'?'Connectez-vous avec le bouton « Se connecter avec Pi » pour continuer.':'Please use the “Sign in with Pi” button to continue.');}
 let piSdkLoadPromise=null,piSdkInitPromise=null;
 const PI_SDK_URL='https://sdk.minepi.com/pi-sdk.js';
 function ensurePiSdk(){
@@ -509,7 +509,7 @@ async function initializePiSdk(){
  return piSdkInitPromise;
 }
 async function signIn(){
- if(session)return;
+ if(ppSession)return;
  if(piAuthBusy){authMsg('Pi authentication is already running. Please wait for the current request to finish.');return}
  piAuthBusy=true;
  const button=document.getElementById('piLoginBtn');
@@ -535,19 +535,19 @@ async function signIn(){
   if(!data.token_hash)throw new Error('Pi identity was verified, but Supabase did not return a secure session token.');
   const verified=await db.auth.verifyOtp({token_hash:data.token_hash,type:'magiclink'});
   if(verified.error)throw new Error('Pi identity verified, but account session creation failed: '+verified.error.message);
-  session=verified.data.session;await getProfile();
-  if(!session)throw new Error('The secure account session could not be established.');
+  ppSession=verified.data.session;await getProfile();
+  if(!ppSession)throw new Error('The secure account session could not be established.');
   nav();authMsg('Connected successfully with Pi as @'+(profile?.pi_username||data.username||auth.user?.username||'Pioneer'));load();if(pendingPiAction){const next=pendingPiAction;pendingPiAction=null;Promise.resolve().then(()=>next()).catch(error=>{console.error('[PiProperty action] Resume failed:',error);msg(error?.message||'The requested action could not be opened.')})}
  }catch(x){console.error('Pi sign-in error:',x);authMsg('Pi authentication stopped: '+(x?.message||'unknown error')+' · Tap “Sign in with Pi” to retry after checking Pi Browser.')}
- finally{piAuthBusy=false;if(button){button.disabled=false;button.textContent=session?'@'+(profile?.pi_username||'Pi user'):'Se connecter avec Pi'}}
+ finally{piAuthBusy=false;if(button){button.disabled=false;button.textContent=ppSession?'@'+(profile?.pi_username||'Pi user'):'Se connecter avec Pi'}}
 }
-async function getProfile(){if(!session)return;let r=await db.from('profiles').select('*').eq('id',session.user.id).maybeSingle();profile=r.data}
+async function getProfile(){if(!ppSession)return;let r=await db.from('profiles').select('*').eq('id',ppSession.user.id).maybeSingle();profile=r.data}
 function nav(){
- const login=document.getElementById("piLoginBtn");if(login)login.classList.toggle("hidden",!!session);
+ const login=document.getElementById("piLoginBtn");if(login)login.classList.toggle("hidden",!!ppSession);
  const links=document.querySelector('.navlinks');if(!links)return;
  const publishBtn=links.querySelector('button[onclick="publish()"]');
  let userBtn=document.getElementById('piUserBtn'),d=document.getElementById('dashBtn'),a=document.getElementById('adminBtn');
- if(session){
+ if(ppSession){
   if(!userBtn){userBtn=document.createElement('button');userBtn.id='piUserBtn';userBtn.className='btn light small';userBtn.title='Signed in with Pi. Click to sign out.';userBtn.onclick=logout;links.insertBefore(userBtn,publishBtn||null)}
   userBtn.textContent='@'+(profile?.pi_username||'Pioneer');
   if(!d){d=document.createElement('button');d.id='dashBtn';d.className='btn light small';d.textContent='My space';d.onclick=dashboard;links.insertBefore(d,publishBtn||null)}
@@ -555,8 +555,8 @@ function nav(){
   if((profile?.role!=='admin')&&a)a.remove();
  }else{if(userBtn)userBtn.remove();if(d)d.remove();if(a)a.remove()}
 }
-async function logout(){await db.auth.signOut();session=null;profile=null;nav();msg('Signed out');load()}
-function publish(){if(!session){requirePiAuth(publish);return}
+async function logout(){await db.auth.signOut();ppSession=null;profile=null;nav();msg('Signed out');load()}
+function publish(){if(!ppSession){requirePiAuth(publish);return}
  const markup=`<div class="notice">Listings are reviewed before publication. Rural and remote locations are welcome: city is optional for land. Only declare documents you actually hold; document declarations are not legal verification.</div>
  <form id="pf" class="form">
  <div class="full"><label>Property title *</label><input name="title" required maxlength="110" placeholder="5 hectares of farmland near [village]"></div>
@@ -600,24 +600,24 @@ async function submit(e){
  e.preventDefault();const f=e.target,d=new FormData(f),v=Object.fromEntries(d.entries());
  const isLand=v.property_type==='land',areaValue=Number(v.area_value||0),areaM2=areaValue>0?areaValue*(v.area_unit==='ha'?10000:1):null;
  if(isLand&&!v.locality.trim()){msg('Please enter the village or locality for this land.');return}
- const p={owner_id:session.user.id,title:v.title,description:v.description,transaction_type:v.transaction_type,property_type:v.property_type,price:Number(v.price),currency:currencyForCountry(v.country_code),country_code:v.country_code,city:v.city?.trim()||null,neighborhood:v.neighborhood||null,bedrooms:v.bedrooms===''?null:Number(v.bedrooms),bathrooms:v.bathrooms===''?null:Number(v.bathrooms),area_m2:areaM2,status:'pending_review'};
+ const p={owner_id:ppSession.user.id,title:v.title,description:v.description,transaction_type:v.transaction_type,property_type:v.property_type,price:Number(v.price),currency:currencyForCountry(v.country_code),country_code:v.country_code,city:v.city?.trim()||null,neighborhood:v.neighborhood||null,bedrooms:v.bedrooms===''?null:Number(v.bedrooms),bathrooms:v.bathrooms===''?null:Number(v.bathrooms),area_m2:areaM2,status:'pending_review'};
  if(isLand){Object.assign(p,{land_subtype:v.land_subtype,region:v.region||null,district:v.district||null,commune:v.commune||null,locality:v.locality||null,land_use:v.land_use||null,water_access:v.water_access||null,road_access:v.road_access||null,electricity_available:v.electricity_available===''?null:v.electricity_available==='true',zoning_status:v.zoning_status||null,document_status:v.document_status||'not_declared',gps_latitude:v.gps_latitude===''?null:Number(v.gps_latitude),gps_longitude:v.gps_longitude===''?null:Number(v.gps_longitude)});}
  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Submitting…';
  const r=await db.from('listings').insert(p).select().single();
  if(r.error){msg(r.error.message);btn.disabled=false;btn.textContent='Submit for review';return}
  const files=f.elements.photos.files;let failed=0;
- for(let i=0;i<Math.min(files.length,8);i++){const file=files[i];if(file.size>8*1024*1024){failed++;continue}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=session.user.id+'/'+r.data.id+'/'+crypto.randomUUID()+'.'+ext;const up=await db.storage.from('listing-images').upload(path,file,{contentType:file.type});if(!up.error)await db.from('listing_images').insert({listing_id:r.data.id,storage_path:path,alt_text:v.title,sort_order:i});else failed++}
+ for(let i=0;i<Math.min(files.length,8);i++){const file=files[i];if(file.size>8*1024*1024){failed++;continue}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=ppSession.user.id+'/'+r.data.id+'/'+crypto.randomUUID()+'.'+ext;const up=await db.storage.from('listing-images').upload(path,file,{contentType:file.type});if(!up.error)await db.from('listing_images').insert({listing_id:r.data.id,storage_path:path,alt_text:v.title,sort_order:i});else failed++}
  close();msg('Listing submitted for review.'+(failed?' Some photos failed to upload.':''));load();dashboard();
 }
-async function enquiry(id){if(!session){requirePiAuth(()=>enquiry(id));return}modal('Contact property owner','<form id="ef"><div class="notice">Never share your Pi wallet passphrase, passwords or sensitive payment details.</div><label>Your message *</label><textarea name="message" required minlength="10" style="width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:9px"></textarea><p><label>Phone (optional)</label><input name="phone" placeholder="+229…" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px"></p><div class="actions"><button class="btn gold">Send enquiry</button></div></form>');document.getElementById('ef').onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),r=await db.from('enquiries').insert({listing_id:id,sender_id:session.user.id,message:d.get('message'),contact_phone:d.get('phone')||null});if(r.error){msg(r.error.message);return}close();msg('Enquiry sent to the property owner.')}}
-async function favorite(id){if(!session){requirePiAuth(()=>favorite(id));return}let r=await db.from('favorites').upsert({user_id:session.user.id,listing_id:id});msg(r.error?r.error.message:'Saved to favourites.')}
-async function dashboard(){if(!session){requirePiAuth(dashboard);return}
- if(!session){requirePiAuth(()=>uploadVerificationDocument(listingId));return}await getProfile();
+async function enquiry(id){if(!ppSession){requirePiAuth(()=>enquiry(id));return}modal('Contact property owner','<form id="ef"><div class="notice">Never share your Pi wallet passphrase, passwords or sensitive payment details.</div><label>Your message *</label><textarea name="message" required minlength="10" style="width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:9px"></textarea><p><label>Phone (optional)</label><input name="phone" placeholder="+229…" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px"></p><div class="actions"><button class="btn gold">Send enquiry</button></div></form>');document.getElementById('ef').onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),r=await db.from('enquiries').insert({listing_id:id,sender_id:ppSession.user.id,message:d.get('message'),contact_phone:d.get('phone')||null});if(r.error){msg(r.error.message);return}close();msg('Enquiry sent to the property owner.')}}
+async function favorite(id){if(!ppSession){requirePiAuth(()=>favorite(id));return}let r=await db.from('favorites').upsert({user_id:ppSession.user.id,listing_id:id});msg(r.error?r.error.message:'Saved to favourites.')}
+async function dashboard(){if(!ppSession){requirePiAuth(dashboard);return}
+ if(!ppSession){requirePiAuth(()=>uploadVerificationDocument(listingId));return}await getProfile();
  const [l,q,f,docs]=await Promise.all([
-  db.from('listings').select('*').eq('owner_id',session.user.id).order('created_at',{ascending:false}),
-  db.from('enquiries').select('*,listings(title)').eq('sender_id',session.user.id).order('created_at',{ascending:false}),
-  db.from('favorites').select('*,listings(title,price)').eq('user_id',session.user.id),
-  db.from('verification_documents').select('*,listings(title)').eq('submitted_by',session.user.id).order('created_at',{ascending:false})
+  db.from('listings').select('*').eq('owner_id',ppSession.user.id).order('created_at',{ascending:false}),
+  db.from('enquiries').select('*,listings(title)').eq('sender_id',ppSession.user.id).order('created_at',{ascending:false}),
+  db.from('favorites').select('*,listings(title,price)').eq('user_id',ppSession.user.id),
+  db.from('verification_documents').select('*,listings(title)').eq('submitted_by',ppSession.user.id).order('created_at',{ascending:false})
  ]);
  const listingRows=(l.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replace('_',' '))+' · '+esc(x.verification_status||'unverified')+'</div></div><button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Upload documents</button></div>').join('')||'<p class="muted">No listings yet.</p>';
  const docRows=(docs.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.document_type.replaceAll('_',' '))+'</b><div class="muted" style="font-size:11px">'+esc(x.listings?.title||'Property')+'</div></div><span class="status">'+esc(x.status)+'</span></div>').join('')||'<p class="muted">No supporting documents submitted yet.</p>';
@@ -625,19 +625,19 @@ async function dashboard(){if(!session){requirePiAuth(dashboard);return}
  modal('My PiProperty space',h);window.dashData={l:l.data||[],q:q.data||[],f:f.data||[],docs:docs.data||[]};
 }
 async function uploadVerificationDocument(listingId){
- if(!session){requirePiAuth(()=>uploadVerificationDocument(listingId));return}
+ if(!ppSession){requirePiAuth(()=>uploadVerificationDocument(listingId));return}
  const own=await db.from('listings').select('id,owner_id,title').eq('id',listingId).single();
- if(own.error||own.data?.owner_id!==session.user.id){msg('You can only submit documents for your own listing.');return}
+ if(own.error||own.data?.owner_id!==ppSession.user.id){msg('You can only submit documents for your own listing.');return}
  modal('Upload private supporting document','<div class="notice">Files are stored in a private bucket. PDF, JPG or PNG only; maximum 10 MB. Avoid uploading unnecessary personal information.</div><form id="docForm"><label>Document type</label><select name="document_type" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:7px 0 14px"><option value="title_deed">Title deed / land title</option><option value="land_certificate">Land certificate / attestation</option><option value="survey_plan">Survey plan / cadastral plan</option><option value="sale_authorization">Sale authorization / mandate</option><option value="other">Other supporting document</option></select><label>Choose file</label><input name="document" type="file" accept="application/pdf,image/jpeg,image/png" required style="display:block;width:100%;margin:8px 0 18px"><div class="actions"><button type="button" class="btn light" onclick="close()">Cancel</button><button class="btn gold">Upload securely</button></div></form>');
  document.getElementById('docForm').onsubmit=async e=>{
   e.preventDefault();const f=e.target,file=f.elements.document.files[0],type=f.elements.document_type.value;
   if(!file)return;if(file.size>10*1024*1024){msg('File exceeds the 10 MB limit.');return}
   if(!['application/pdf','image/jpeg','image/png'].includes(file.type)){msg('Only PDF, JPG and PNG files are accepted.');return}
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Uploading…';
-  const ext=file.type==='application/pdf'?'pdf':file.type==='image/png'?'png':'jpg',path=session.user.id+'/'+listingId+'/'+crypto.randomUUID()+'.'+ext;
+  const ext=file.type==='application/pdf'?'pdf':file.type==='image/png'?'png':'jpg',path=ppSession.user.id+'/'+listingId+'/'+crypto.randomUUID()+'.'+ext;
   const up=await db.storage.from('verification-documents').upload(path,file,{contentType:file.type,upsert:false});
   if(up.error){msg(up.error.message);btn.disabled=false;btn.textContent='Upload securely';return}
-  const saved=await db.from('verification_documents').insert({listing_id:listingId,submitted_by:session.user.id,document_type:type,storage_path:path}).select().single();
+  const saved=await db.from('verification_documents').insert({listing_id:listingId,submitted_by:ppSession.user.id,document_type:type,storage_path:path}).select().single();
   if(saved.error){await db.storage.from('verification-documents').remove([path]);msg(saved.error.message);btn.disabled=false;btn.textContent='Upload securely';return}
   await db.from('listings').update({verification_status:'pending'}).eq('id',listingId);
   close();msg('Private document submitted for platform review.');dashboard();
@@ -652,7 +652,7 @@ function dashTab(t){
 }
 function legal(t){modal(t==='privacy'?'Privacy policy':'Terms of use','<div style="line-height:1.7"><h3>PiProperty Africa</h3>'+(t==='privacy'?'<p>We process Pi account identifiers, usernames, profile details, listings, photos, favourites and enquiry messages to provide the service. Pi identity is verified through the Pi Network API. Data is stored in Supabase infrastructure. We do not sell personal data. You may request correction or deletion by contacting hello@piproperty.africa.</p><p>Private verification documents are restricted to authorised reviewers and submitters. Do not upload unnecessary sensitive information.</p>':'<p>Users must provide accurate information and be authorised to publish any property. Listings may be moderated, rejected or removed.</p><p>PiProperty Africa is not a land registry, real estate agency, legal adviser or title insurer. A published listing is not proof of ownership or title validity. Independently inspect the property, verify original documents with competent authorities and seek qualified advice before signing or paying. Do not send deposits to unknown persons based only on an online listing.</p>')+'<p>Contact: hello@piproperty.africa · Last updated 30 December 2026.</p></div>')}
 async function adminDashboard(){
- if(!session||profile?.role!=='admin'){msg('Administrator access required.');return}
+ if(!ppSession||profile?.role!=='admin'){msg('Administrator access required.');return}
  const [r,dr]=await Promise.all([
   db.from('listings').select('*').eq('status','pending_review').order('created_at',{ascending:true}),
   db.from('verification_documents').select('*,listings(title,owner_id)').eq('status','pending').order('created_at',{ascending:true})
@@ -667,23 +667,23 @@ async function adminDashboard(){
  modal('Administrator · trust and moderation','<p class="notice">Platform review confirms that a document was examined by a moderator. It does not authenticate title with a land registry or guarantee ownership.</p><h3>Listings awaiting publication</h3>'+listings+'<h3 style="margin-top:22px">Private documents awaiting review</h3>'+(docs.join('')||'<p class="muted">No supporting documents awaiting review.</p>'));
 }
 async function reviewDocument(id,listingId,status){
- if(!session||profile?.role!=='admin'){msg('Administrator access required.');return}
- const r=await db.from('verification_documents').update({status,reviewed_by:session.user.id,reviewed_at:new Date().toISOString()}).eq('id',id);
+ if(!ppSession||profile?.role!=='admin'){msg('Administrator access required.');return}
+ const r=await db.from('verification_documents').update({status,reviewed_by:ppSession.user.id,reviewed_at:new Date().toISOString()}).eq('id',id);
  if(r.error){msg(r.error.message);return}
  const v=status==='verified'?'verified':'rejected';
  const l=await db.from('listings').update({verification_status:v,verified_at:v==='verified'?new Date().toISOString():null}).eq('id',listingId);
  if(l.error){msg('Document updated, but listing status could not be updated: '+l.error.message);return}
- await db.from('moderation_actions').insert({listing_id:listingId,moderator_id:session.user.id,action:v==='verified'?'verify':'unverify',note:v==='verified'?'Supporting document reviewed by platform moderator.':'Supporting document rejected by platform moderator.'});
+ await db.from('moderation_actions').insert({listing_id:listingId,moderator_id:ppSession.user.id,action:v==='verified'?'verify':'unverify',note:v==='verified'?'Supporting document reviewed by platform moderator.':'Supporting document rejected by platform moderator.'});
  msg(v==='verified'?'Document marked as reviewed.':'Document rejected.');adminDashboard();load();
 }
 async function moderateListing(id,status){
  const r=await db.from('listings').update({status:status,published_at:status==='published'?new Date().toISOString():null}).eq('id',id);
  if(r.error){msg(r.error.message);return}
- await db.from('moderation_actions').insert({listing_id:id,moderator_id:session.user.id,action:status==='published'?'approve':'reject'});
+ await db.from('moderation_actions').insert({listing_id:id,moderator_id:ppSession.user.id,action:status==='published'?'approve':'reject'});
  msg('Listing '+(status==='published'?'approved':'rejected')+'.');adminDashboard();load();
 }
 populateCountries();renderRegions();
-db.auth.onAuthStateChange(async(e,s)=>{session=s;if(s)await getProfile();else profile=null;nav()});
+db.auth.onAuthStateChange(async(e,s)=>{ppSession=s;if(s)await getProfile();else profile=null;nav()});
 let autoPiAuthStarted=false;
 /* Initialize the Pi SDK on page load, but NEVER request user authentication until the Pioneer presses the sign-in button. */
 function showListingsBootError(error){
@@ -709,8 +709,8 @@ function safeBootStep(label,fn){
  try{
   r=await Promise.race([db.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Supabase session lookup timed out; starting Pi sign-in anyway.')),3000))]);
  }catch(e){console.warn('[Pi auth] Initial session lookup:',e);authMsg('Starting Pi authentication…')}
- if(r?.data?.session)session=r.data.session;
- if(session){
+ if(r?.data?.session)ppSession=r.data.session;
+ if(ppSession){
   try{await Promise.race([getProfile(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Profile lookup timed out')),5000))])}
   catch(error){console.error('[Pi auth] Profile lookup failed:',error)}
  }
