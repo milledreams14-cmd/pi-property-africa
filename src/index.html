@@ -111,7 +111,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 <footer class="footer"><b>⌂ PiProperty Africa</b><span style="float:right"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@piproperty.africa">Contact</a></span><p style="font-size:11px;color:#92a4b5">Benin · Africa · Pi-powered property discovery</p></footer>
 <div class="modalbg" id="bg" onclick="if(event.target===this)close()"><div class="modal"><div class="modalhead"><h2 id="mt">PiProperty Africa</h2><button class="close" onclick="close()">×</button></div><div id="mb"></div></div></div><div class="toast" id="toast"></div>
 <script>
-window.__ppSession=null;window.__ppPiAuthBusy=false;window.__ppLanguage='fr';window.__ppUI_FR=window.__ppUI_FR||{};window.__ppAfricanCountries=window.__ppAfricanCountries||[];try{window.__ppLanguage=localStorage.getItem('pp-language')||'fr'}catch{}
+window.__ppSession=null;window.__ppPiAuthBusy=false;window.__ppLanguage='fr';window.__ppUI_FR=window.__ppUI_FR||{};window.__ppAfricanCountries=window.__ppAfricanCountries||[];window.__ppPiSdkState=window.__ppPiSdkState||{ready:false,pendingAction:null,loadPromise:null,initPromise:null,url:'https://sdk.minepi.com/pi-sdk.js'};try{window.__ppLanguage=localStorage.getItem('pp-language')||'fr'}catch{}
 const URL='https://urokmwermscderevzlyd.supabase.co',KEY='sb_publishable_JxZdb3Welf2TzbOTy_lZKA_-lfxbkC8',db=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
 if(!db){const g=document.getElementById('grid'),c=document.getElementById('count');if(g)g.innerHTML='<div class="empty"><h3>Listings service could not start</h3><p>The database connection library did not load. Check your connection and reload.</p></div>';if(c)c.textContent='Database client unavailable.';throw new Error('Supabase JavaScript client did not load from the primary or fallback CDN.');}
 let profile=null,rows=[],filter='';
@@ -474,13 +474,13 @@ function detail(id){
  const body=gallery+'<div class="detail-layout"><section><div class="detail-price">'+fmt(l.price,l.currency||'XOF')+(rent?' <small style="font-size:13px">/ month</small>':'')+'</div>'+gcvLabel(l.price,l.currency||'XOF')+'<h2 class="detail-title">'+esc(l.title)+'</h2><p class="muted">⌖ '+(location||'Location to be confirmed')+'</p><div class="detail-meta"><span class="pill">'+esc(propertyLabel(l))+'</span><span class="pill">'+(l.verification_status==='verified'?'✓ Documents reviewed by platform':l.verification_status==='pending'?'Document review pending':'Verification not confirmed')+'</span><span class="pill">'+(rent?'Rental':'For sale')+'</span></div><div class="detail-facts">'+facts.map(x=>'<div class="detail-fact"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'+landInfo+'<h3 style="font:800 16px Manrope;color:var(--n)">About this property</h3><p class="detail-description">'+esc(l.description||'No description provided.')+'</p></section><aside class="detail-side"><b style="font:800 16px Manrope;color:var(--n)">Interested in this property?</b><p class="muted" style="font-size:12px;line-height:1.6">Send a message to the owner or agent to ask questions, request more photos or arrange a visit.</p>'+contact+'<p class="notice">A published listing is not proof of title or ownership. Inspect the property and verify original documents with the relevant authorities before paying.</p>'+(l.sample?'':'<p class="muted" style="font-size:11px">Never send money based only on an online listing.</p>')+'</aside></div>';
  modal('Property details',body);
 }
-let piSdkReady=false;let pendingPiAction=null;function requirePiAuth(action){if(window.__ppSession){if(typeof action==='function')action();return}pendingPiAction=typeof action==='function'?action:null;const login=document.getElementById('piLoginBtn');if(login){login.classList.remove('hidden');login.focus()}msg(window.__ppLanguage==='fr'?'Connectez-vous avec le bouton « Se connecter avec Pi » pour continuer.':'Please use the “Sign in with Pi” button to continue.');}
-let piSdkLoadPromise=null,piSdkInitPromise=null;
-const PI_SDK_URL='https://sdk.minepi.com/pi-sdk.js';
+function requirePiAuth(action){if(window.__ppSession){if(typeof action==='function')action();return}window.__ppPiSdkState.pendingAction=typeof action==='function'?action:null;const login=document.getElementById('piLoginBtn');if(login){login.classList.remove('hidden');login.focus()}msg(window.__ppLanguage==='fr'?'Connectez-vous avec le bouton « Se connecter avec Pi » pour continuer.':'Please use the “Sign in with Pi” button to continue.');}
+
+
 function ensurePiSdk(){
  if(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function')return Promise.resolve(window.Pi);
- if(piSdkLoadPromise)return piSdkLoadPromise;
- piSdkLoadPromise=new Promise((resolve,reject)=>{
+ if(window.__ppPiSdkState.loadPromise)return window.__ppPiSdkState.loadPromise;
+ window.__ppPiSdkState.loadPromise=new Promise((resolve,reject)=>{
   let attempts=0,settled=false,timer=null;
   const usable=()=>!!(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function');
   const finish=(error)=>{if(settled)return;settled=true;if(timer)clearTimeout(timer);if(error)reject(error);else resolve(window.Pi)};
@@ -490,24 +490,24 @@ function ensurePiSdk(){
    script.addEventListener('error',()=>retryOrFail('The Pi SDK could not be downloaded. Check the Pi Browser connection and retry.'),{once:true});
    timer=setTimeout(()=>{if(usable())finish();else retryOrFail('The Pi SDK did not become ready within 12 seconds. Please retry inside Pi Browser.')},12000);
   };
-  const inject=()=>{attempts++;const script=document.createElement('script');script.src=PI_SDK_URL;script.async=true;script.dataset.ppPiSdkAttempt=String(attempts);watch(script);document.head.appendChild(script)};
-  const existing=document.querySelector('script[src="'+PI_SDK_URL+'"]');
+  const inject=()=>{attempts++;const script=document.createElement('script');script.src=window.__ppPiSdkState.url;script.async=true;script.dataset.ppPiSdkAttempt=String(attempts);watch(script);document.head.appendChild(script)};
+  const existing=document.querySelector('script[src="'+window.__ppPiSdkState.url+'"]');
   if(usable()){finish();return}
   if(existing){const state=existing.dataset.ppLoadState;if(state==='loaded'||state==='error')inject();else{attempts=1;watch(existing)}}else inject();
- }).finally(()=>{piSdkLoadPromise=null});
- return piSdkLoadPromise;
+ }).finally(()=>{window.__ppPiSdkState.loadPromise=null});
+ return window.__ppPiSdkState.loadPromise;
 }
 async function initializePiSdk(){
- if(piSdkReady&&window.Pi?.authenticate)return window.Pi;
- if(piSdkInitPromise)return piSdkInitPromise;
- piSdkInitPromise=(async()=>{
+ if(window.__ppPiSdkState.ready&&window.Pi?.authenticate)return window.Pi;
+ if(window.__ppPiSdkState.initPromise)return window.__ppPiSdkState.initPromise;
+ window.__ppPiSdkState.initPromise=(async()=>{
   const pi=await ensurePiSdk();
   let initTimer;
   try{await Promise.race([Promise.resolve().then(()=>pi.init({version:'2.0',sandbox:false})),new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error('Pi.init did not finish within 8 seconds.')),8000)})]);}
   finally{if(initTimer)clearTimeout(initTimer)}
-  piSdkReady=true;return pi;
- })().finally(()=>{piSdkInitPromise=null});
- return piSdkInitPromise;
+  window.__ppPiSdkState.ready=true;return pi;
+ })().finally(()=>{window.__ppPiSdkState.initPromise=null});
+ return window.__ppPiSdkState.initPromise;
 }
 async function signIn(){
  if(window.__ppSession)return;
@@ -538,7 +538,7 @@ async function signIn(){
   if(verified.error)throw new Error('Pi identity verified, but account session creation failed: '+verified.error.message);
   window.__ppSession=verified.data.session;await getProfile();
   if(!window.__ppSession)throw new Error('The secure account session could not be established.');
-  nav();authMsg('Connected successfully with Pi as @'+(profile?.pi_username||data.username||auth.user?.username||'Pioneer'));load();if(pendingPiAction){const next=pendingPiAction;pendingPiAction=null;Promise.resolve().then(()=>next()).catch(error=>{console.error('[PiProperty action] Resume failed:',error);msg(error?.message||'The requested action could not be opened.')})}
+  nav();authMsg('Connected successfully with Pi as @'+(profile?.pi_username||data.username||auth.user?.username||'Pioneer'));load();if(window.__ppPiSdkState.pendingAction){const next=window.__ppPiSdkState.pendingAction;window.__ppPiSdkState.pendingAction=null;Promise.resolve().then(()=>next()).catch(error=>{console.error('[PiProperty action] Resume failed:',error);msg(error?.message||'The requested action could not be opened.')})}
  }catch(x){console.error('Pi sign-in error:',x);authMsg('Pi authentication stopped: '+(x?.message||'unknown error')+' · Tap “Sign in with Pi” to retry after checking Pi Browser.')}
  finally{window.__ppPiAuthBusy=false;if(button){button.disabled=false;button.textContent=window.__ppSession?'@'+(profile?.pi_username||'Pi user'):'Se connecter avec Pi'}}
 }
