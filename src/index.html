@@ -516,7 +516,7 @@ async function initializePiSdk(){
  })().finally(()=>{window.__ppPiSdkState.initPromise=null});
  return window.__ppPiSdkState.initPromise;
 }
-function signIn(){
+async function signIn(){
  if(window.__ppSession)return;
  if(window.__ppPiAuthBusy){authMsg('Pi authentication is already running. Please wait for the current request to finish.');return}
  const button=document.getElementById('piLoginBtn');
