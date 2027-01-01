@@ -1,0 +1,721 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c4b"><title>PiProperty Africa</title><meta name="description" content="Discover homes, land and commercial spaces across 54 African countries."><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><script async src="https://sdk.minepi.com/pi-sdk.js" onload="this.dataset.ppLoadState='loaded';window.__ppPiSdkScriptLoaded=true" onerror="this.dataset.ppLoadState='error';window.__ppPiSdkScriptError='Pi SDK script failed to load'"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>if(!window.supabase||!window.supabase.createClient){document.write('<scr'+'ipt src="https://unpkg.com/@supabase/supabase-js@2"><'+'/scr'+'ipt>')}</script>
+<style>
+:root{--n:#102c4b;--b:#1c527d;--g:#d9ad56;--bg:#f6f8fa;--ink:#1b2a3b;--m:#6e7d8c;--line:#e4eaf0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--n);color:#dce6ef;padding:9px 5vw;font-size:11px;display:flex;justify-content:space-between}.nav{background:#fff;height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}.brand{font:800 20px Manrope;color:var(--n);text-decoration:none}.mark{display:inline-grid;place-items:center;background:var(--n);color:var(--g);border-radius:12px;width:38px;height:38px;margin-right:8px}.nav button{margin-left:8px}.btn{background:var(--n);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:800}.gold{background:var(--g);color:var(--n)}.light{background:#fff;color:var(--n);border:1px solid var(--line)}.small{padding:9px 13px;font-size:12px}.hero{padding:75px 5vw 65px;color:white;background:linear-gradient(110deg,#0c2948f2,#174a70d9),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85') center/cover}.inner{max-width:1180px;margin:auto}.eyebrow{color:var(--g);font-size:11px;letter-spacing:2px;font-weight:900;text-transform:uppercase}.hero h1{font:800 clamp(40px,6vw,66px)/1.06 Manrope;margin:16px 0;max-width:720px}.hero p{color:#d5e0e9;max-width:590px;line-height:1.7}.search{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr auto;background:#fff;padding:10px;border-radius:15px;margin-top:30px;gap:6px;max-width:1100px}.field{padding:8px 12px;border-right:1px solid var(--line)}.field label{display:block;color:#81909d;font-size:10px;font-weight:900;text-transform:uppercase;margin-bottom:7px}.field input,.field select{border:0;outline:0;width:100%;background:white;color:var(--ink);font-weight:700}.wrap{max-width:1180px;margin:auto;padding:55px 5vw}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.head h2{font:800 30px Manrope;color:var(--n);margin:8px 0}.muted{color:var(--m)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{border:1px solid var(--line);background:#fff;color:#637486;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:800}.chip.active{background:var(--n);color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo{height:205px;position:relative;background:#e5ebf0}.photo img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:12px;left:12px;background:white;color:var(--n);padding:6px 9px;border-radius:7px;font-size:10px;font-weight:900}.body{padding:17px}.price{font:800 20px Manrope;color:var(--n)}.body h3{font:800 16px Manrope;margin:9px 0}.meta,.stats{font-size:12px;color:var(--m)}.stats{display:flex;gap:13px;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.pill{font-size:10px;font-weight:900;background:#eef3f6;color:var(--n);border-radius:20px;padding:6px 9px}.trust{background:#eaf0f5}.trustgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.trustcard{background:white;border:1px solid var(--line);border-radius:14px;padding:23px}.trustcard h3{font:800 17px Manrope;color:var(--n)}.trustcard p{font-size:13px;line-height:1.7;color:var(--m)}.cta{background:var(--n);color:white;border-radius:18px;padding:36px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{font:800 27px Manrope;margin:0 0 7px}.cta p{color:#cbd9e5}.footer{background:#0a2038;color:#cdd8e2;padding:38px 5vw}.footer a{color:#cdd8e2;margin-left:18px;text-decoration:none;font-size:12px}.modalbg{display:none;position:fixed;inset:0;background:#06182bd9;z-index:20;align-items:center;justify-content:center;padding:16px}.modalbg.show{display:flex}.modal{background:white;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:17px;padding:25px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{font:800 23px Manrope;color:var(--n);margin:0}.close{border:0;background:#eef2f5;border-radius:50%;width:34px;height:34px;font-size:20px}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form label{font-size:12px;font-weight:800;color:#5c6c7c;display:block;margin-bottom:6px}.form input,.form select,.form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px}.full{grid-column:1/-1}.form textarea{min-height:100px}.notice{background:#f0f4f7;padding:12px;border-radius:10px;font-size:12px;color:#586c7f;line-height:1.6;margin:12px 0}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.empty{background:white;border:1px dashed #cbd5de;border-radius:14px;padding:35px;text-align:center;color:var(--m);grid-column:1/-1}.toast{display:none;position:fixed;top:82px;left:50%;transform:translateX(-50%);width:min(92vw,620px);background:#102c4b;color:white;padding:14px 18px;border-radius:10px;z-index:50;box-shadow:0 8px 28px #102c4b33;text-align:center;font-size:14px;line-height:1.45}.toast.show{display:block}.row{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.status{font-size:10px;font-weight:900;text-transform:uppercase;padding:6px 9px;background:#eef2f5;border-radius:20px}.status.published{background:#e2f3eb;color:#237252}.hidden{display:none!important}.dash{display:grid;grid-template-columns:190px 1fr;gap:15px}.dashnav,.dashpanel{border:1px solid var(--line);border-radius:12px;padding:15px}.dashnav button{display:block;width:100%;text-align:left;border:0;background:white;padding:10px;border-radius:7px;color:var(--m);font-weight:800}.dashnav button.active{background:#edf2f6;color:var(--n)}.dashpanel h3{font:800 18px Manrope;color:var(--n)}@media(max-width:850px){.search{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}.trustgrid{grid-template-columns:1fr}.navlinks a{display:none}}@media(max-width:560px){.grid{grid-template-columns:1fr}.search{grid-template-columns:1fr 1fr}.head{display:block}.cta{display:block}.cta button{margin-top:12px}.form{grid-template-columns:1fr}.full{grid-column:auto}.dash{grid-template-columns:1fr}.wrap{padding:40px 5vw}.hero{padding:55px 5vw}.nav{height:64px}}
+</style>
+<!-- PiProperty Africa — responsive usability refinement -->
+<style id="pp-responsive-refinement">
+:root{--n:#102c4b;--b:#1c527d;--g:#d9ad56;--bg:#f6f8fa;--ink:#1b2a3b;--m:#6e7d8c;--line:#e4eaf0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.nav{gap:14px}.navlinks{display:flex;align-items:center;gap:8px}.navlinks a{color:#536579;text-decoration:none;font-size:13px;font-weight:800;padding:9px 10px;border-radius:8px}.navlinks a:hover{background:#f0f4f7;color:var(--n)}
+.btn{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #102c4b20}.chip{transition:background .15s ease,color .15s ease}.card{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #102c4b12}
+.field:focus-within{background:#f8fafc;border-radius:9px}.field input:focus,.field select:focus{outline:2px solid #d9ad5680;outline-offset:4px;border-radius:4px}
+.photo img{display:block}.tag{box-shadow:0 2px 8px #102c4b16}.pill{letter-spacing:.15px}.empty h3{color:var(--n)}
+@media(max-width:850px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 5vw;gap:10px}.navlinks{width:100%;max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 5px;scrollbar-width:thin}.navlinks a{display:inline-flex!important;white-space:nowrap;background:#f4f6f8;padding:9px 11px}.navlinks button{margin:0;white-space:nowrap}.hero{padding-top:52px}.wrap{padding-top:42px;padding-bottom:42px}}
+@media(max-width:560px){.nav{align-items:flex-start}.brand{font-size:18px}.mark{width:34px;height:34px}.navlinks{gap:6px}.navlinks a,.navlinks button{font-size:11px!important;padding:9px 10px!important}.hero h1{font-size:clamp(36px,10vw,48px);line-height:1.08}.hero p{font-size:14px}.search{grid-template-columns:1fr 1fr;gap:4px;padding:8px}.search .field{min-width:0;padding:9px 8px}.search .field:nth-child(3){grid-column:1/-1}.search .field label{font-size:9px}.search .field input,.search .field select{font-size:13px}.search>button{grid-column:1/-1;width:100%;padding:13px}.head h2{font-size:25px}.grid{gap:14px}.photo{height:215px}.body{padding:15px}.price{font-size:19px}.cta{padding:25px}.cta h2{font-size:23px}.modal{padding:18px;border-radius:14px}.modal #mb>div[style*="grid-template-columns"]{grid-template-columns:1fr!important}.modal #mb img{height:210px!important}.footer span[style*="float:right"]{float:none!important;display:flex;gap:14px;flex-wrap:wrap;margin-top:15px}.footer a{margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip,.card{transition:none}}
+</style><style id="pp-africa-gcv">
+.search{grid-template-columns:1fr 1fr 1fr 1.4fr 1fr auto}
+.gcv-line{font-size:12px;font-weight:800;color:#237252;margin-top:5px}.gcv-line span{font-size:10px;color:#718194;text-transform:uppercase;letter-spacing:.6px;margin-left:3px}
+.gcv-explainer{font-size:12px;line-height:1.6;max-width:780px;margin-top:5px}.gcv-explainer a{color:var(--b);font-weight:700}
+@media(max-width:850px){.search{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.search{grid-template-columns:1fr 1fr}.search .field:nth-child(4){grid-column:1/-1}}
+
+/* Africa-wide country directory */
+.region-intro{max-width:720px;color:var(--m);line-height:1.65;font-size:14px;margin:8px 0 24px}
+.region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.region-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px}
+.region-card h3{font:800 17px Manrope;color:var(--n);margin:0 0 6px}
+.region-card p{font-size:12px;color:var(--m);margin:0 0 13px}
+.country-links{display:flex;flex-wrap:wrap;gap:7px}
+.country-link{border:1px solid var(--line);background:#f8fafc;color:#31465b;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.country-link:hover,.country-link:focus{background:var(--n);border-color:var(--n);color:#fff}
+@media(max-width:850px){.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.region-grid{grid-template-columns:1fr}.region-card{padding:16px}}
+
+</style><style id="pp-property-detail-upgrade">
+.detail-gallery{display:grid;gap:9px}.detail-hero{width:100%;height:clamp(220px,38vw,360px);object-fit:cover;border-radius:13px;background:#e9eef2;display:block}.detail-thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 6px}.detail-thumb{border:2px solid transparent;padding:0;border-radius:9px;overflow:hidden;background:#edf1f4;flex:0 0 76px;height:58px}.detail-thumb.active{border-color:var(--g)}.detail-thumb img{width:100%;height:100%;object-fit:cover;display:block}.detail-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.8fr);gap:22px;margin-top:20px}.detail-title{font:800 clamp(21px,3vw,27px)/1.2 Manrope;color:var(--n);margin:12px 0 8px}.detail-price{font:800 clamp(23px,3vw,30px) Manrope;color:var(--n)}.detail-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}.detail-fact{background:#f4f7f9;border:1px solid var(--line);border-radius:11px;padding:12px}.detail-fact b{display:block;font:800 17px Manrope;color:var(--n)}.detail-fact span{display:block;font-size:10px;color:var(--m);margin-top:4px;text-transform:uppercase;font-weight:800;letter-spacing:.4px}.detail-description{line-height:1.75;color:#425366;white-space:pre-line}.detail-side{background:#f7f9fb;border:1px solid var(--line);border-radius:13px;padding:17px;height:max-content}.detail-contact{width:100%;margin-top:12px;padding:14px}.detail-meta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.detail-meta .pill{padding:7px 10px}@media(max-width:620px){.detail-layout{grid-template-columns:1fr;gap:14px}.detail-side{order:2}.detail-facts{gap:6px}.detail-fact{padding:10px 8px}.detail-fact b{font-size:15px}.detail-fact span{font-size:9px}.detail-hero{height:225px}}</style><style id="pp-land-experience">
+.search{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+.search .field{min-width:0}
+.land-search-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;padding:13px;background:#ffffffed;border:1px solid var(--line);border-radius:12px}
+.land-search-extra label{display:block;font-size:10px;font-weight:900;text-transform:uppercase;color:#718194;margin-bottom:6px}
+.land-search-extra input,.land-search-extra select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}
+#landFields{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px}
+#landFields .form{gap:11px}
+@media(max-width:850px){.search{grid-template-columns:repeat(3,minmax(0,1fr))}.land-search-extra{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.search{grid-template-columns:1fr 1fr}.search .field:nth-child(4){grid-column:auto}.search .field:nth-child(6){grid-column:1/-1}.search>button{grid-column:1/-1}.land-search-extra{grid-template-columns:1fr}.land-search-extra>div{min-width:0}}
+</style><style id="pp-private-document-review">.dashpanel .row{align-items:center}.dashpanel .row button{white-space:nowrap}.dashpanel h3{margin:12px 0}.detail-side .notice{font-size:11px}</style><style id="pp-professional-rework">
+/* Compact, consistent search and country navigation */
+.hero{padding:58px 5vw 48px}.hero h1{font-size:clamp(36px,5vw,58px);max-width:650px}.hero p{max-width:620px}
+.search{display:grid;grid-template-columns:1fr 1.15fr 1.35fr 1.3fr 1fr auto;align-items:center;gap:4px;padding:8px;max-width:1160px;border:1px solid #ffffff65;box-shadow:0 14px 40px #06182b45;border-radius:14px}
+.search .field{min-width:0;padding:7px 9px;border-right:1px solid #e9edf1}.search .field label{font-size:9px;letter-spacing:.45px}.search .field input,.search .field select{font-size:12px;min-width:0}.search-submit{padding:11px 15px;font-size:12px;white-space:nowrap}
+.search-tools{max-width:1160px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 0;color:#d9e4ec;font-size:11px}
+.advanced-toggle{border:1px solid #ffffff55;background:#ffffff16;color:#fff;border-radius:8px;padding:7px 11px;font-size:11px;font-weight:800}.advanced-toggle span{margin-left:7px;color:var(--g)}
+.advanced-search{max-width:1160px;margin-top:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 10px 25px #06182b20}
+.advanced-search>.field{max-width:320px;border:0}.advanced-search .field label{font-size:9px}
+.land-search-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.land-search-extra .field{border:0;min-width:0}.land-search-extra .field input,.land-search-extra .field select{border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px}
+.filters{gap:6px;margin-bottom:17px}.chip{padding:7px 11px;font-size:11px}
+.region-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.region-card{padding:0;overflow:hidden;border-radius:12px}
+.region-card summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;cursor:pointer}
+.region-card summary::-webkit-details-marker{display:none}
+.region-card summary b{display:block;color:var(--n);font:800 15px Manrope}
+.region-card summary small{display:block;color:var(--m);font-size:11px;margin-top:4px}
+.region-card summary i{font-style:normal;color:var(--n);font-size:18px;background:#f2f5f8;border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.region-card[open] summary{border-bottom:1px solid var(--line)}
+.region-card[open] summary i{transform:rotate(45deg)}
+.region-content{padding:14px 18px 17px}
+.country-links{gap:6px}.country-link,.city-link{padding:6px 9px;font-size:10px;border-radius:7px}
+.city-heading{font-size:10px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--m);margin:15px 0 8px}
+.city-links{display:flex;flex-wrap:wrap;gap:6px}.city-link{border:1px solid var(--line);background:#fff;color:#536579;border-radius:7px;cursor:pointer}
+.nav{height:66px}.navlinks{gap:5px}.navlinks a{font-size:11px;padding:7px 8px}.navlinks .btn{padding:8px 11px;font-size:11px}
+@media(max-width:950px){.search{grid-template-columns:repeat(3,minmax(0,1fr))}.search-submit{min-height:40px}.land-search-extra{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{padding:42px 5vw 34px}.hero h1{font-size:38px}.search{grid-template-columns:1fr 1fr;gap:4px}.search .field{border:1px solid #e8edf1;border-radius:8px;padding:8px}.search .field:nth-child(3),.search .field:nth-child(4){grid-column:span 2}.search .field input,.search .field select{font-size:12px}.search-submit{grid-column:span 2;width:100%}.search-tools{align-items:flex-start;flex-direction:column}.advanced-search>.field{max-width:none}.land-search-extra{grid-template-columns:1fr}.region-card summary{padding:13px}.region-content{padding:12px}}
+#regionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.region-card{display:block;padding:18px;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:visible}
+.region-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.region-heading h3{font:800 16px Manrope;color:var(--n);margin:0}
+.region-heading span{font-size:10px;font-weight:900;color:#65788a;background:#f0f4f7;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.region-card>p{font-size:11px;color:var(--m);margin:0 0 12px}
+.region-card .country-links{display:flex;flex-wrap:wrap;gap:7px}
+.region-card .country-link{border:1px solid var(--line);background:#f8fafc;color:#31465b;border-radius:8px;padding:8px 10px;font-size:11px;font-weight:800}
+.region-card .country-link:hover,.region-card .country-link:focus{background:var(--n);border-color:var(--n);color:#fff}
+@media(max-width:700px){#regionGrid{grid-template-columns:1fr}.region-card{padding:15px}}
+.country-directory-search{width:min(420px,100%);margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}#countrySearch{width:100%;padding:9px;border:0;outline:0;color:var(--ink)}.navlinks{flex-wrap:wrap}@media(max-width:600px){.navlinks{gap:5px}.navlinks .btn{padding:8px 9px!important}}
+.search{position:relative;overflow:visible;z-index:20}.country-field{position:relative;z-index:60}.country-picker{position:absolute;z-index:1000;top:calc(100% + 5px);left:0;right:0;max-height:310px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 14px 34px #06182b30;padding:7px;display:grid;grid-template-columns:1fr 1fr;gap:4px}.country-picker.hidden{display:none}.country-picker button{border:0;background:#f7f9fb;color:var(--ink);border-radius:7px;padding:9px 8px;text-align:left;font-size:11px;font-weight:700;min-width:0}.country-picker button:hover,.country-picker button:focus{background:var(--n);color:#fff}@media(max-width:560px){.country-picker{grid-template-columns:1fr 1fr;max-height:270px}.country-picker button{font-size:10px;padding:8px 6px}}
+</style></head><body>
+<header class="nav"><a class="brand" href="#"><span class="mark">⌂</span>PiProperty <span style="color:#d9ad56">Africa</span></a><div class="navlinks"><a href="#listings" data-i18n="Explore">Explore</a><button id="piLoginBtn" class="btn light small" onclick="signIn()">Se connecter avec Pi</button><button class="btn gold small" onclick="publish()" data-i18n="List a property">List a property</button><button id="langToggle" class="btn light small" onclick="toggleLanguage()">EN</button></div></header>
+<section class="hero"><div class="inner"><div class="eyebrow">A smarter property journey</div><h1>Find a place to<br><span style="color:#d9ad56">belong in Africa.</span></h1><p>From city homes to village plots, remote farmland and commercial spaces, discover property across Africa and connect directly with owners and agents.</p><div class="search">
+ <div class="field"><label>Transaction</label><select id="type"><option value="">Buy or rent</option><option value="sale">For sale</option><option value="rent">For rent</option></select></div>
+ <div class="field country-field"><label>Country</label><input id="countrySearch" list="africanCountryOptions" placeholder="Search a country…" autocomplete="off" onfocus="showCountryPicker()" onclick="showCountryPicker()" oninput="filterCountryPicker(this.value)" aria-controls="countryPicker" aria-expanded="false"><datalist id="africanCountryOptions"></datalist><div id="countryPicker" class="country-picker hidden" role="listbox" aria-label="African countries"></div><select id="country" class="hidden"><option value="">All African countries</option></select></div>
+ <div class="field"><label>Property type</label><select id="kind" onchange="toggleLandSearch()"><option value="">All property types</option><option value="house">Houses</option><option value="apartment">Apartments</option><option value="building">Buildings / apartment blocks</option><option value="villa">Villas</option><option value="office">Offices</option><option value="commercial">Commercial property</option><option value="land">Land / plots</option><option value="other">Other property</option></select></div>
+ <div class="field"><label>City / village</label><input id="city" placeholder="City, village or locality"></div>
+ <div class="field"><label>Maximum budget</label><input id="budget" type="number" placeholder="Any budget"></div>
+ <button class="btn gold search-submit" onclick="load()">Search</button>
+</div>
+<div class="search-tools"><button type="button" class="advanced-toggle" onclick="toggleAdvancedSearch()" aria-expanded="false" id="advancedToggle">More filters <span>＋</span></button><span>54 African countries · Urban and rural properties</span></div>
+<div class="advanced-search hidden" id="advancedSearch">
+ <div class="field"><label>Region / province</label><input id="regionFilter" placeholder="Region or province"></div>
+ <div class="land-search-extra hidden" id="landSearchExtra">
+  <div class="field"><label>Land category</label><select id="landSubtype"><option value="">Any land category</option><option value="agricultural">Agricultural</option><option value="buildable_residential">Buildable / residential</option><option value="industrial">Industrial</option><option value="commercial">Commercial</option><option value="urban_plot">Urban plot</option><option value="rural_village">Rural / village</option><option value="estate">Large estate</option><option value="other">Other land</option></select></div>
+  <div class="field"><label>Minimum area (hectares)</label><input id="minAreaHa" type="number" min="0" step="0.1" placeholder="e.g. 2"></div>
+  <div class="field"><label>Maximum price per hectare</label><input id="maxPriceHa" type="number" min="0" placeholder="Select a country"></div>
+  <div class="field"><label>Water access</label><select id="waterFilter"><option value="">Any water access</option><option value="permanent">Permanent water</option><option value="seasonal">Seasonal water</option><option value="borehole">Borehole</option><option value="well">Well</option><option value="river">River / lake</option><option value="piped">Piped water</option><option value="none">No water access</option></select></div>
+ </div>
+</div></div></section>
+<main><section class="wrap" id="listings"><div class="head"><div><div class="eyebrow">Discover opportunities</div><h2>Explore properties</h2><p class="muted">Explore property opportunities across African countries.</p><p class="muted gcv-explainer">Local asking prices are shown alongside an indicative GCV equivalent (1 Pi = 314,159 USD). GCV is a reference convention, not a market exchange rate or a payment quote. <span id="fxFreshness"></span>FX rates are refreshed daily by <a href="https://www.exchangerate-api.com/docs/free" target="_blank" rel="noopener">ExchangeRate-API</a>.</p></div><button class="btn light small" onclick="load()">↻ Refresh</button></div><div class="filters"><button class="chip active" onclick="setFilter(this,'')">All</button><button class="chip" onclick="setFilter(this,'sale')">For sale</button><button class="chip" onclick="setFilter(this,'rent')">For rent</button><button class="chip" onclick="setFilter(this,'land')">Land</button><button class="chip" onclick="setFilter(this,'house')">Houses</button><button class="chip" onclick="setFilter(this,'apartment')">Apartments</button></div><div class="grid" id="grid"><div class="empty">Loading listings…</div></div><p class="muted" id="count" style="font-size:12px;margin-top:16px"></p></section>
+<section class="wrap" id="markets"><div class="head"><div><div class="eyebrow">One continent · 54 markets</div><h2 data-i18n="Explore Africa by region">Explore Africa by region</h2><p class="region-intro" data-i18n="Browse countries across North, West, Central, East and Southern Africa. Choose a country to filter available properties and discover local opportunities. You can also search any city or neighbourhood.">Browse countries across North, West, Central, East and Southern Africa. Choose a country to filter available properties and discover local opportunities. You can also search any city or neighbourhood.</p><input id="directoryCountrySearch" class="country-directory-search" type="search" placeholder="Find a country in the directory…" oninput="renderRegions()"></div><button type="button" class="btn light small hidden" id="showAllCountries" onclick="clearCountrySelection()">Show all 54 countries</button></div><div class="region-grid" id="regionGrid"></div></section>
+<section class="trust" id="trust"><div class="wrap"><div class="eyebrow">Built around confidence</div><h2 style="font:800 30px Manrope;color:var(--n)">Property discovery, with trust.</h2><div class="trustgrid"><article class="trustcard"><h3>Transparent listings</h3><p>Publication and verification statuses are visible. A published listing is not automatically proof of legal ownership.</p></article><article class="trustcard"><h3>Direct enquiries</h3><p>Contact property owners and agents through in-app messages. Keep your due diligence documented.</p></article><article class="trustcard"><h3>Human review</h3><p>Listings enter a moderation queue. Verify original title documents with competent authorities before any payment.</p></article></div></div></section>
+<section class="wrap"><div class="cta"><div><h2>Have a property to share?</h2><p>Reach people looking for a home, land or business space.</p></div><button class="btn gold" onclick="publish()">Publish a listing →</button></div></section></main>
+<footer class="footer"><b>⌂ PiProperty Africa</b><span style="float:right"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@piproperty.africa">Contact</a></span><p style="font-size:11px;color:#92a4b5">Benin · Africa · Pi-powered property discovery</p></footer>
+<div class="modalbg" id="bg" onclick="if(event.target===this)close()"><div class="modal"><div class="modalhead"><h2 id="mt">PiProperty Africa</h2><button class="close" onclick="close()">×</button></div><div id="mb"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const URL='https://urokmwermscderevzlyd.supabase.co',KEY='sb_publishable_JxZdb3Welf2TzbOTy_lZKA_-lfxbkC8',db=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
+if(!db){const g=document.getElementById('grid'),c=document.getElementById('count');if(g)g.innerHTML='<div class="empty"><h3>Listings service could not start</h3><p>The database connection library did not load. Check your connection and reload.</p></div>';if(c)c.textContent='Database client unavailable.';throw new Error('Supabase JavaScript client did not load from the primary or fallback CDN.');}
+let session=null,profile=null,rows=[],filter='';
+const AFRICAN_COUNTRIES=[["DZ","Algeria","DZD"],["AO","Angola","AOA"],["BJ","Benin","XOF"],["BW","Botswana","BWP"],["BF","Burkina Faso","XOF"],["BI","Burundi","BIF"],["CV","Cabo Verde","CVE"],["CM","Cameroon","XAF"],["CF","Central African Republic","XAF"],["TD","Chad","XAF"],["KM","Comoros","KMF"],["CG","Republic of the Congo","XAF"],["CD","DR Congo","CDF"],["CI","Côte d’Ivoire","XOF"],["DJ","Djibouti","DJF"],["EG","Egypt","EGP"],["GQ","Equatorial Guinea","XAF"],["ER","Eritrea","ERN"],["SZ","Eswatini","SZL"],["ET","Ethiopia","ETB"],["GA","Gabon","XAF"],["GM","The Gambia","GMD"],["GH","Ghana","GHS"],["GN","Guinea","GNF"],["GW","Guinea-Bissau","XOF"],["KE","Kenya","KES"],["LS","Lesotho","LSL"],["LR","Liberia","LRD"],["LY","Libya","LYD"],["MG","Madagascar","MGA"],["MW","Malawi","MWK"],["ML","Mali","XOF"],["MR","Mauritania","MRU"],["MU","Mauritius","MUR"],["MA","Morocco","MAD"],["MZ","Mozambique","MZN"],["NA","Namibia","NAD"],["NE","Niger","XOF"],["NG","Nigeria","NGN"],["RW","Rwanda","RWF"],["ST","São Tomé and Príncipe","STN"],["SN","Senegal","XOF"],["SC","Seychelles","SCR"],["SL","Sierra Leone","SLE"],["SO","Somalia","SOS"],["ZA","South Africa","ZAR"],["SS","South Sudan","SSP"],["SD","Sudan","SDG"],["TZ","Tanzania","TZS"],["TG","Togo","XOF"],["TN","Tunisia","TND"],["UG","Uganda","UGX"],["ZM","Zambia","ZMW"],["ZW","Zimbabwe","ZWG"]];
+const GCV_USD_PER_PI=314159;
+const UI_FR={'Explore':'Découvrir','List a property':'Déposer une annonce','A smarter property journey':'L’immobilier africain, autrement','Find a place to':'Trouvez votre place','belong in Africa.':'partout en Afrique.','From city homes to village plots, remote farmland and commercial spaces, discover property across Africa and connect directly with owners and agents.':'Des logements en ville aux terrains de village, des terres agricoles isolées aux espaces commerciaux, découvrez des biens partout en Afrique et contactez directement propriétaires et agents.','Transaction':'Transaction','Buy or rent':'Acheter ou louer','For sale':'À vendre','For rent':'À louer','Country':'Pays','Property type':'Type de bien','All property types':'Tous les types de biens','City / village':'Ville / village','City, village or locality':'Ville, village ou localité','Maximum budget':'Budget maximum','Any budget':'Tout budget','Search':'Rechercher','More filters':'Plus de filtres','54 African countries · Urban and rural properties':'54 pays africains · Biens urbains et ruraux','Discover opportunities':'Découvrez les opportunités','Explore properties':'Explorer les biens','Explore property opportunities across African countries.':'Explorez les opportunités immobilières dans les pays africains.','Explore Africa by region':'Explorer l’Afrique par région','One continent · 54 markets':'Un continent · 54 marchés','Find a country in the directory…':'Rechercher un pays dans la liste…','Show all 54 countries':'Afficher les 54 pays','Built around confidence':'La confiance au cœur du service','Property discovery, with trust.':'L’immobilier en toute confiance.','Transparent listings':'Des annonces transparentes','Direct enquiries':'Contact direct','Human review':'Modération humaine','Have a property to share?':'Vous avez un bien à proposer ?','Reach people looking for a home, land or business space.':'Touchez des personnes à la recherche d’un logement, d’un terrain ou d’un local professionnel.','Publish a listing →':'Publier une annonce →','Privacy':'Confidentialité','Terms':'Conditions','Contact':'Contact','No country matches your search.':'Aucun pays ne correspond à votre recherche.','Loading listings…':'Chargement des annonces…'};
+
+Object.assign(UI_FR,{"Se connecter avec Pi":"Se connecter avec Pi","Find a place to":"Trouvez votre place","A smarter property journey":"L’immobilier africain, autrement","belong in Africa.":"partout en Afrique.","Transaction":"Transaction","Buy or rent":"Acheter ou louer","For sale":"À vendre","For rent":"À louer","Country":"Pays","Property type":"Type de bien","All property types":"Tous les types de biens","Houses":"Maisons","Apartments":"Appartements","Buildings / apartment blocks":"Immeubles","Villas":"Villas","Offices":"Bureaux","Commercial property":"Bien commercial","Land / plots":"Terrains","Other property":"Autres biens","City / village":"Ville / village","City, village or locality":"Ville, village ou localité","Maximum budget":"Budget maximum","Any budget":"Tout budget","Search":"Rechercher","More filters":"Plus de filtres","54 African countries · Urban and rural properties":"54 pays africains · Biens urbains et ruraux","Region / province":"Région / province","Region or province":"Région ou province","Land category":"Catégorie de terrain","Any land category":"Toutes catégories","Agricultural":"Agricole","Buildable / residential":"Constructible / résidentiel","Industrial":"Industriel","Commercial":"Commercial","Urban plot":"Terrain urbain","Rural / village":"Rural / village","Large estate":"Grande propriété","Other land":"Autre terrain","Minimum area (hectares)":"Superficie minimale (hectares)","e.g. 2":"ex. 2","Maximum price per hectare":"Prix maximum par hectare","Select a country":"Sélectionner un pays","Water access":"Accès à l’eau","Any water access":"Tout type d’accès à l’eau","Permanent water":"Eau permanente","Seasonal water":"Eau saisonnière","Borehole":"Forage","Well":"Puits","River / lake":"Rivière / lac","Piped water":"Eau courante","No water access":"Aucun accès à l’eau","Discover opportunities":"Découvrez les opportunités","Explore properties":"Explorer les biens","Explore property opportunities across African countries.":"Explorez les opportunités immobilières dans les pays africains.","Local asking prices are shown alongside an indicative GCV equivalent (1 Pi = 314,159 USD). GCV is a reference convention, not a market exchange rate or a payment quote.":"Les prix locaux sont accompagnés d’une équivalence GCV indicative (1 Pi = 314 159 USD). La GCV est une convention de référence, pas un taux de change du marché ni une offre de paiement.","FX rates are refreshed daily by":"Les taux de change sont actualisés chaque jour par","Refresh":"Actualiser","All":"Tous","Loading listings…":"Chargement des annonces…","No country matches your search.":"Aucun pays ne correspond à votre recherche.","Explore Africa by region":"Explorer l’Afrique par région","One continent · 54 markets":"Un continent · 54 marchés","Find a country in the directory…":"Rechercher un pays dans la liste…","Browse countries across North, West, Central, East and Southern Africa. Choose a country to filter available properties and discover local opportunities. You can also search any city or neighbourhood.":"Parcourez les pays d’Afrique du Nord, de l’Ouest, du Centre, de l’Est et australe. Choisissez un pays pour filtrer les biens et découvrir les opportunités locales. Vous pouvez aussi rechercher une ville ou un quartier.","Show all 54 countries":"Afficher les 54 pays","Built around confidence":"La confiance au cœur du service","Property discovery, with trust.":"L’immobilier en toute confiance.","Transparent listings":"Des annonces transparentes","Publication and verification statuses are visible. A published listing is not automatically proof of legal ownership.":"Les statuts de publication et de vérification sont visibles. Une annonce publiée ne constitue pas une preuve de propriété légale.","Direct enquiries":"Contact direct","Contact property owners and agents through in-app messages. Keep your due diligence documented.":"Contactez les propriétaires et agents par messagerie. Conservez une trace de vos vérifications.","Human review":"Vérification humaine","Listings enter a moderation queue. Verify original title documents with competent authorities before any payment.":"Les annonces sont modérées. Vérifiez les titres fonciers originaux auprès des autorités compétentes avant tout paiement.","Have a property to share?":"Vous avez un bien à proposer ?","Reach people looking for a home, land or business space.":"Touchez des personnes à la recherche d’un logement, d’un terrain ou d’un local professionnel.","Publish a listing →":"Publier une annonce →","Privacy":"Confidentialité","Terms":"Conditions","Contact":"Contact","Benin · Africa · Pi-powered property discovery":"Bénin · Afrique · Immobilier propulsé par Pi","North Africa":"Afrique du Nord","West Africa":"Afrique de l’Ouest","Central Africa":"Afrique centrale","East Africa":"Afrique de l’Est","Southern Africa":"Afrique australe","countries":"pays","country":"pays","No listings found":"Aucune annonce trouvée","Area not specified":"Superficie non précisée","Location to be confirmed":"Localisation à confirmer","Documents reviewed":"Documents examinés","Review pending":"Vérification en attente","Unverified":"Non vérifié","Details →":"Détails →","beds":"chambres","baths":"salles de bain","/ month":"/ mois","Land / plot":"Terrain","Agricultural land":"Terrain agricole","Buildable land":"Terrain constructible","Industrial land":"Terrain industriel","Commercial land":"Terrain commercial","Rural / village land":"Terrain rural / village","House":"Maison","Apartment":"Appartement","Building / apartment block":"Immeuble","Villa":"Villa","Office":"Bureau","Property":"Bien immobilier"});
+/* PP_FULL_BILINGUAL_V1 */
+Object.assign(UI_FR,{"List a property":"Déposer une annonce","For sale":"À vendre","Property type":"Type de bien","All property types":"Tous les types de biens","Property":"Bien immobilier","House":"Maison","Apartment":"Appartement","Building / apartment block":"Immeuble / bloc d’appartements","Commercial property":"Bien commercial","Other property":"Autre bien","Land / plot":"Terrain","Urban plot":"Terrain urbain","Large estate":"Grande propriété","Other land":"Autre terrain","City / village":"Ville / village","City, village or locality":"Ville, village ou localité","Maximum budget":"Budget maximum","Any budget":"Tout budget","More filters":"Plus de filtres","Search":"Rechercher","Refresh":"Actualiser","All":"Tous","For rent":"À louer","Houses":"Maisons","Apartments":"Appartements","Land":"Terrains","No matching properties yet":"Aucun bien correspondant pour le moment","Try a different search or publish the first listing.":"Essayez une autre recherche ou publiez la première annonce.","Select a country to apply price filters in its local currency.":"Sélectionnez un pays pour appliquer les filtres de prix dans sa devise locale.","Choose a country so prices are compared in the correct currency.":"Choisissez un pays afin de comparer les prix dans la bonne devise.","Live listings are temporarily unavailable. Refresh to try again.":"Les annonces en direct sont temporairement indisponibles. Actualisez pour réessayer.","Illustrative examples only — no real property offers are represented.":"Exemples illustratifs uniquement — aucune offre immobilière réelle n’est représentée.","matching live listing(s) across Africa":"annonce(s) réelle(s) correspondante(s) en Afrique","Location to be confirmed":"Localisation à confirmer","Water not specified":"Accès à l’eau non précisé","Not specified":"Non précisé","Area not specified":"Superficie non précisée","Documents reviewed":"Documents examinés","Documents reviewed by platform":"Documents examinés par la plateforme","Review pending":"Vérification en attente","Document review pending":"Vérification des documents en attente","Verification not confirmed":"Vérification non confirmée","Illustrative sample":"Exemple illustratif","Unverified":"Non vérifié","Declared by seller":"Déclaré par le vendeur","Not declared":"Non déclaré","Not shared":"Non communiqué","Available":"Disponible","Not available":"Non disponible","Land area":"Superficie du terrain","Price per hectare":"Prix par hectare","Water access":"Accès à l’eau","Bedrooms":"Chambres","Bathrooms":"Salles de bain","Area":"Superficie","Intended use":"Usage prévu","Road access":"Accès routier","Electricity":"Électricité","Zoning":"Zonage","Land documents":"Documents fonciers","GPS coordinates":"Coordonnées GPS","About this property":"À propos de ce bien","Property details":"Détails du bien","Interested in this property?":"Ce bien vous intéresse ?","Send a message to the owner or agent to ask questions, request more photos or arrange a visit.":"Envoyez un message au propriétaire ou à l’agent pour poser vos questions, demander des photos supplémentaires ou organiser une visite.","Contact owner / agent →":"Contacter le propriétaire / l’agent →","Save this property":"Enregistrer ce bien","Sign in to contact":"Connectez-vous pour contacter le vendeur","This is an illustrative sample, not a real offer. Contact is disabled.":"Ceci est un exemple illustratif, pas une offre réelle. Le contact est désactivé.","Rental":"Location","No description provided.":"Aucune description fournie.","A published listing is not proof of title or ownership. Inspect the property and verify original documents with the relevant authorities before paying.":"Une annonce publiée ne constitue pas une preuve de titre ou de propriété. Visitez le bien et vérifiez les documents originaux auprès des autorités compétentes avant tout paiement.","Never send money based only on an online listing.":"N’envoyez jamais d’argent sur la seule base d’une annonce en ligne.","Listings are reviewed before publication. Rural and remote locations are welcome: city is optional for land. Only declare documents you actually hold; document declarations are not legal verification.":"Les annonces sont examinées avant publication. Les zones rurales et isolées sont acceptées : la ville est facultative pour les terrains. Déclarez uniquement les documents que vous détenez réellement ; une déclaration ne vaut pas vérification juridique.","Property title *":"Titre du bien *","5 hectares of farmland near [village]":"5 hectares de terres agricoles près de [village]","Offer type":"Type d’offre","Price (XOF) *":"Prix (XOF) *","Country *":"Pays *","City (optional for rural land)":"Ville (facultative pour un terrain rural)","City or nearest town":"Ville ou localité la plus proche","Neighbourhood":"Quartier","Neighbourhood / area":"Quartier / secteur","Surface":"Superficie","Bedrooms (if applicable)":"Chambres (si applicable)","Bathrooms (if applicable)":"Salles de bain (si applicable)","Land information":"Informations sur le terrain","include the village and administrative area even when there is no street address.":"indiquez le village et la zone administrative même en l’absence d’adresse de rue.","Land category *":"Catégorie de terrain *","Agricultural land":"Terrain agricole","Buildable / residential":"Constructible / résidentiel","Industrial land":"Terrain industriel","Commercial land":"Terrain commercial","Rural / village land":"Terrain rural / village","Large estate / domain":"Grande propriété / domaine","Region / province":"Région / province","Region or province":"Région ou province","Department / district":"Département / district","Department or district":"Département ou district","Commune / municipality":"Commune / municipalité","Village / locality *":"Village / localité *","Village, hamlet or locality":"Village, hameau ou localité","Crops, livestock, housing…":"Cultures, élevage, habitation…","Permanent water":"Eau permanente","Seasonal water":"Eau saisonnière","Borehole":"Forage","Well":"Puits","River / lake":"Rivière / lac","Piped water":"Eau courante","No water access":"Aucun accès à l’eau","Paved road":"Route goudronnée","Gravel road":"Route en gravier","Dirt track":"Piste en terre","Seasonal access":"Accès saisonnier","Footpath only":"Sentier piéton uniquement","No direct road access":"Aucun accès routier direct","Electricity available?":"Électricité disponible ?","Yes":"Oui","No":"Non","Zoning / land-use status":"Zonage / statut d’utilisation du sol","Declared zoning or planning status":"Statut de zonage ou d’urbanisme déclaré","Seller declares documents available":"Le vendeur déclare disposer de documents","GPS latitude (optional)":"Latitude GPS (facultatif)","GPS longitude (optional)":"Longitude GPS (facultatif)","A seller declaration is not proof of ownership. PiProperty Africa does not certify land title through this form.":"Une déclaration du vendeur ne constitue pas une preuve de propriété. PiProperty Africa ne certifie pas les titres fonciers au moyen de ce formulaire.","Photos (max 8, 8MB each)":"Photos (8 maximum, 8 Mo chacune)","Description *":"Description *","Describe the property, access, boundaries, nearby services and any important conditions.":"Décrivez le bien, son accès, ses limites, les services à proximité et toute condition importante.","I confirm I am authorised to publish this property and its photos.":"Je confirme être autorisé à publier ce bien et ses photos.","Cancel":"Annuler","Submit for review":"Soumettre pour examen","Submitting…":"Envoi en cours…","Listing submitted for review.":"Annonce soumise pour examen.","Some photos failed to upload.":"Certaines photos n’ont pas pu être téléversées.","Please enter the village or locality for this land.":"Veuillez indiquer le village ou la localité de ce terrain.","Sign in with Pi to publish.":"Connectez-vous avec Pi pour publier une annonce.","Pi authentication is already running. Please wait for the current request to finish.":"L’authentification Pi est déjà en cours. Veuillez patienter jusqu’à la fin de la tentative actuelle.","Connecting…":"Connexion en cours…","Step 1/4 · Loading the Pi Browser connection…":"Étape 1/4 · Chargement de la connexion Pi Browser…","Step 2/4 · Pi SDK detected. Initializing production authentication…":"Étape 2/4 · SDK Pi détecté. Initialisation de l’authentification de production…","Step 3/4 · Requesting your Pi username permission. Approve the Pi popup if it appears.":"Étape 3/4 · Demande d’autorisation pour votre nom d’utilisateur Pi. Acceptez la fenêtre Pi si elle apparaît.","Step 4/4 · Pi identity received. Verifying it securely with Pi and creating your account session…":"Étape 4/4 · Identité Pi reçue. Vérification sécurisée auprès de Pi et création de votre session…","Connected successfully with Pi as":"Connexion Pi réussie en tant que","Pi authentication stopped:":"Authentification Pi interrompue :","Tap “Sign in with Pi” to retry after checking Pi Browser.":"Appuyez sur « Se connecter avec Pi » pour réessayer après avoir vérifié Pi Browser.","Signed out":"Déconnecté","My space":"Mon espace","My PiProperty space":"Mon espace PiProperty","My listings":"Mes annonces","My enquiries":"Mes demandes","Favourites":"Favoris","Sign out":"Se déconnecter","My submitted documents":"Mes documents soumis","No listings yet.":"Aucune annonce pour le moment.","No supporting documents submitted yet.":"Aucun document justificatif soumis pour le moment.","Documents are private. Uploading them does not establish ownership or guarantee legal validity. Only authorised reviewers can access them.":"Les documents sont privés. Leur dépôt ne prouve pas la propriété et ne garantit pas leur validité juridique. Seuls les examinateurs autorisés peuvent y accéder.","Upload documents":"Déposer des documents","Upload private supporting document":"Déposer un document justificatif privé","Files are stored in a private bucket. PDF, JPG or PNG only; maximum 10 MB. Avoid uploading unnecessary personal information.":"Les fichiers sont stockés dans un espace privé. PDF, JPG ou PNG uniquement ; 10 Mo maximum. Évitez de transmettre des données personnelles inutiles.","Document type":"Type de document","Title deed / land title":"Titre foncier / titre de propriété","Land certificate / attestation":"Certificat foncier / attestation","Survey plan / cadastral plan":"Plan de bornage / plan cadastral","Sale authorization / mandate":"Autorisation de vente / mandat","Other supporting document":"Autre document justificatif","Choose file":"Choisir un fichier","Upload securely":"Téléverser en toute sécurité","File exceeds the 10 MB limit.":"Le fichier dépasse la limite de 10 Mo.","Only PDF, JPG and PNG files are accepted.":"Seuls les fichiers PDF, JPG et PNG sont acceptés.","Uploading…":"Téléversement en cours…","Private document submitted for platform review.":"Document privé transmis pour examen par la plateforme.","You can only submit documents for your own listing.":"Vous ne pouvez soumettre des documents que pour votre propre annonce.","Nothing here yet.":"Rien à afficher pour le moment.","Privacy policy":"Politique de confidentialité","Terms of use":"Conditions d’utilisation","Administrator access required.":"Accès administrateur requis.","Administrator · trust and moderation":"Administration · confiance et modération","Listings awaiting publication":"Annonces en attente de publication","No listings awaiting publication review.":"Aucune annonce en attente d’examen avant publication.","Private documents awaiting review":"Documents privés en attente d’examen","No supporting documents awaiting review.":"Aucun document justificatif en attente d’examen.","Open private file · 5 min":"Ouvrir le fichier privé · 5 min","File unavailable":"Fichier indisponible","Mark reviewed":"Marquer comme examiné","Reject document":"Rejeter le document","Approve listing":"Approuver l’annonce","Reject":"Rejeter","Document marked as reviewed.":"Document marqué comme examiné.","Document rejected.":"Document rejeté.","Listing approved":"Annonce approuvée","Listing rejected":"Annonce rejetée","Document updated, but listing status could not be updated:":"Document mis à jour, mais le statut de l’annonce n’a pas pu être mis à jour :","Platform review confirms that a document was examined by a moderator. It does not authenticate title with a land registry or guarantee ownership.":"L’examen par la plateforme confirme qu’un modérateur a consulté le document. Il ne certifie pas le titre auprès du service foncier et ne garantit pas la propriété.","You must be signed in to continue.":"Vous devez être connecté pour continuer.","Contact property owner":"Contacter le propriétaire","Your message *":"Votre message *","Phone (optional)":"Téléphone (facultatif)","Send enquiry":"Envoyer la demande","Never share your Pi wallet passphrase, passwords or sensitive payment details.":"Ne communiquez jamais votre phrase secrète de portefeuille Pi, vos mots de passe ou des informations de paiement sensibles.","Enquiry sent to the property owner.":"Demande envoyée au propriétaire.","Saved to favourites.":"Ajouté aux favoris.","Contact owner / agent":"Contacter le propriétaire / l’agent","Privacy":"Confidentialité","Terms":"Conditions","Contact":"Contact","Last updated: 30 December 2026":"Dernière mise à jour : 30 décembre 2026","The service is temporarily unavailable.":"Le service est temporairement indisponible.","Sample":"Exemple","beds":"chambres","baths":"salles de bain","/ month":"/ mois","/ha":"/ha","Property photo":"Photo du bien","View photo":"Voir la photo","Please wait":"Veuillez patienter","Authentication":"Authentification","Preparing Pi authentication…":"Préparation de l’authentification Pi…","Location not supplied":"Localisation non renseignée","unverified":"non vérifié","pending_review":"en attente d’examen","published":"publiée","rejected":"rejetée","verified":"vérifié","pending":"en attente","not_funded":"non financé","seller_declared":"déclaré par le vendeur"});
+/* PP_TRANSLATION_PREFIX_V1 */
+Object.assign(UI_FR,{"Publish a property":"Publier un bien","Price (":"Prix (","Price/ha —":"Prix/ha —","Price/ha":"Prix/ha","Pi user":"Utilisateur Pi","pending review":"en attente d’examen","not specified":"non précisé","permanent":"permanente","seasonal":"saisonnière","borehole":"forage","well":"puits","river":"rivière","piped":"eau courante","none":"aucun","paved":"goudronnée","gravel":"gravier","dirt":"piste en terre","footpath":"sentier piéton","title deed":"titre foncier","land title":"titre de propriété","land certificate":"certificat foncier","attestation":"attestation","survey plan":"plan de bornage","cadastral plan":"plan cadastral","sale authorization":"autorisation de vente","mandate":"mandat","other supporting document":"autre document justificatif","title_deed":"titre foncier","land_certificate":"certificat foncier","survey_plan":"plan de bornage","sale_authorization":"autorisation de vente","Other":"Autre","View photo ":"Voir la photo ","Property photo ":"Photo du bien ","Signed in with Pi. Click to sign out.":"Connecté avec Pi. Cliquez pour vous déconnecter.","Sign in with Pi":"Se connecter avec Pi","My PiProperty space":"Mon espace PiProperty","My enquiries":"Mes demandes","No listings yet.":"Aucune annonce pour le moment.","No matching properties yet":"Aucun bien correspondant pour le moment.","All African countries":"Tous les pays africains","Search a country…":"Rechercher un pays…","Find a country in the directory…":"Rechercher un pays dans la liste…","Land / plots":"Terrains","Land / plot":"Terrain","No country matches your search.":"Aucun pays ne correspond à votre recherche.","Water not specified":"Accès à l’eau non précisé","Location to be confirmed":"Localisation à confirmer","Review pending":"Vérification en attente","Documents reviewed":"Documents examinés","Unverified":"Non vérifié","Illustrative sample":"Exemple illustratif","No description provided.":"Aucune description fournie.","Contact property owner":"Contacter le propriétaire","Phone (optional)":"Téléphone (facultatif)","Send enquiry":"Envoyer la demande","Favourites":"Favoris","My listings":"Mes annonces","Sign out":"Se déconnecter","Administrator access required.":"Accès administrateur requis.","My submitted documents":"Mes documents soumis","Upload documents":"Déposer des documents","No supporting documents submitted yet.":"Aucun document justificatif soumis pour le moment.","No supporting documents awaiting review.":"Aucun document justificatif en attente d’examen.","Listings awaiting publication":"Annonces en attente de publication","No listings awaiting publication review.":"Aucune annonce en attente d’examen avant publication.","Mark reviewed":"Marquer comme examiné","Reject document":"Rejeter le document","Approve listing":"Approuver l’annonce","Open private file · 5 min":"Ouvrir le fichier privé · 5 min","File unavailable":"Fichier indisponible","Nothing here yet.":"Rien à afficher pour le moment.","Upload securely":"Téléverser en toute sécurité","Cancel":"Annuler","Other land":"Autre terrain","Large estate / domain":"Grande propriété / domaine","Urban plot":"Terrain urbain","Buildable land":"Terrain constructible","Industrial land":"Terrain industriel","Commercial land":"Terrain commercial","Rural / village land":"Terrain rural / village","Land information":"Informations sur le terrain","Village, hamlet or locality":"Village, hameau ou localité","Property details":"Détails du bien","About this property":"À propos de ce bien","Interested in this property?":"Ce bien vous intéresse ?","Send a message to the owner or agent to ask questions, request more photos or arrange a visit.":"Envoyez un message au propriétaire ou à l’agent pour poser vos questions, demander des photos supplémentaires ou organiser une visite.","Contact owner / agent →":"Contacter le propriétaire / l’agent →","Save this property":"Enregistrer ce bien","Sign in to contact":"Connectez-vous pour contacter le vendeur","A published listing is not proof of title or ownership. Inspect the property and verify original documents with the relevant authorities before paying.":"Une annonce publiée ne constitue pas une preuve de titre ou de propriété. Visitez le bien et vérifiez les documents originaux auprès des autorités compétentes avant tout paiement.","Never send money based only on an online listing.":"N’envoyez jamais d’argent sur la seule base d’une annonce en ligne.","My space":"Mon espace","Admin":"Administration","Sample":"Exemple","No":"Non","Yes":"Oui","Upload":"Téléverser","Review":"Examiner","Rejection":"Rejet","Published":"Publiée","Rejected":"Rejetée","Pending":"En attente","Verified":"Vérifié"});
+
+/* PP_CENTRAL_I18N_FR_V2 — complete common interface, account, listing and moderation vocabulary */
+Object.assign(UI_FR,{
+"All African countries":"Tous les pays africains","All property types":"Tous les types de biens",
+"Sign in with Pi":"Se connecter avec Pi","Sign in":"Connexion","Sign out":"Se déconnecter",
+"Connect with Pi":"Se connecter avec Pi","My space":"Mon espace","My PiProperty space":"Mon espace PiProperty",
+"My listings":"Mes annonces","My enquiries":"Mes demandes","Favourites":"Favoris","My submitted documents":"Mes documents soumis",
+"No listings yet.":"Aucune annonce pour le moment.","No supporting documents submitted yet.":"Aucun document justificatif soumis pour le moment.",
+"Upload documents":"Déposer des documents","Upload private supporting document":"Déposer un document justificatif privé",
+"Document type":"Type de document","Title deed / land title":"Titre foncier / titre de propriété",
+"Land certificate / attestation":"Certificat foncier / attestation","Survey plan / cadastral plan":"Plan de bornage / plan cadastral",
+"Sale authorization / mandate":"Autorisation de vente / mandat","Other supporting document":"Autre document justificatif",
+"Choose file":"Choisir un fichier","Upload securely":"Téléverser en toute sécurité","Cancel":"Annuler",
+"File exceeds the 10 MB limit.":"Le fichier dépasse la limite de 10 Mo.",
+"Only PDF, JPG and PNG files are accepted.":"Seuls les fichiers PDF, JPG et PNG sont acceptés.",
+"Uploading…":"Téléversement en cours…","Private document submitted for platform review.":"Document privé transmis pour examen par la plateforme.",
+"You can only submit documents for your own listing.":"Vous ne pouvez soumettre des documents que pour votre propre annonce.",
+"Nothing here yet.":"Rien à afficher pour le moment.","Nothing here yet":"Rien à afficher pour le moment.",
+"Administrator access required.":"Accès administrateur requis.","Administrator · trust and moderation":"Administration · confiance et modération",
+"Listings awaiting publication":"Annonces en attente de publication","No listings awaiting publication review.":"Aucune annonce en attente d’examen avant publication.",
+"Private documents awaiting review":"Documents privés en attente d’examen","No supporting documents awaiting review.":"Aucun document justificatif en attente d’examen.",
+"Open private file · 5 min":"Ouvrir le fichier privé · 5 min","File unavailable":"Fichier indisponible",
+"Mark reviewed":"Marquer comme examiné","Reject document":"Rejeter le document","Approve listing":"Approuver l’annonce","Reject":"Rejeter",
+"Document marked as reviewed.":"Document marqué comme examiné.","Document rejected.":"Document rejeté.",
+"Listing approved":"Annonce approuvée","Listing rejected":"Annonce rejetée",
+"Document updated, but listing status could not be updated: ":"Document mis à jour, mais le statut de l’annonce n’a pas pu être mis à jour : ",
+"Supporting document reviewed by platform moderator.":"Document justificatif examiné par un modérateur de la plateforme.",
+"Supporting document rejected by platform moderator.":"Document justificatif rejeté par un modérateur de la plateforme.",
+"You must be signed in to continue.":"Vous devez être connecté pour continuer.",
+"Contact owner":"Contacter le propriétaire","Contact the owner":"Contacter le propriétaire","Your message *":"Votre message *",
+"Send enquiry":"Envoyer la demande","Send message":"Envoyer le message","Enquiry sent to the property owner.":"Demande envoyée au propriétaire.",
+"Never share your Pi wallet passphrase, passwords or sensitive payment information.":"Ne communiquez jamais votre phrase secrète de portefeuille Pi, vos mots de passe ou des informations de paiement sensibles.",
+"Added to favourites.":"Ajouté aux favoris.","Contact owner / agent":"Contacter le propriétaire / l’agent",
+"Last updated: 30 December 2026":"Dernière mise à jour : 30 décembre 2026",
+"The service is temporarily unavailable.":"Le service est temporairement indisponible.",
+"Property photo":"Photo du bien","View photo":"Voir la photo","Please wait":"Veuillez patienter",
+"Preparing Pi authentication…":"Préparation de l’authentification Pi…",
+"Pi authentication is already in progress. Please wait for the current attempt to finish.":"L’authentification Pi est déjà en cours. Veuillez patienter jusqu’à la fin de la tentative actuelle.",
+"Connect with Pi to publish a listing.":"Connectez-vous avec Pi pour publier une annonce.",
+"Connecting…":"Connexion en cours…",
+"Step 1/4 · Loading Pi Browser sign-in…":"Étape 1/4 · Chargement de la connexion Pi Browser…",
+"Step 3/4 · Requesting permission for your Pi username. Accept the Pi prompt if it appears.":"Étape 3/4 · Demande d’autorisation pour votre nom d’utilisateur Pi. Acceptez la fenêtre Pi si elle apparaît.",
+"Step 4/4 · Pi identity received. Securely verifying with Pi and creating your session…":"Étape 4/4 · Identité Pi reçue. Vérification sécurisée auprès de Pi et création de votre session…",
+"Pi sign-in successful as":"Connexion Pi réussie en tant que","Pi authentication stopped: ":"Authentification Pi interrompue : ",
+"Pi sign-in error:":"Erreur de connexion Pi :","unknown error":"erreur inconnue",
+" · Tap “Sign in with Pi” to retry after checking Pi Browser.":" · Appuyez sur « Se connecter avec Pi » pour réessayer après avoir vérifié Pi Browser.",
+"Pi SDK unavailable after 12 seconds. Verify that this app is opened inside Pi Browser and that the SDK can load.":"SDK Pi indisponible après 12 secondes. Vérifiez que l’application est ouverte dans Pi Browser et que le SDK peut être chargé.",
+"Incomplete Pi payment callback":"Retour de paiement Pi incomplet",
+"Pi identity verification timed out after 20 seconds.":"La vérification de l’identité Pi a dépassé le délai de 20 secondes.",
+"Cannot reach the Pi verification server: ":"Impossible de joindre le serveur de vérification Pi : ",
+"network error":"erreur réseau","Pi verification server returned HTTP ":"Le serveur de vérification Pi a renvoyé le code HTTP ",
+"Pi identity was verified, but Supabase did not return a secure session token.":"L’identité Pi a été vérifiée, mais Supabase n’a pas renvoyé de jeton de session sécurisé.",
+"Pi identity verified, but account session creation failed: ":"Identité Pi vérifiée, mais la création de la session du compte a échoué : ",
+"The secure account session could not be established.":"La session sécurisée du compte n’a pas pu être établie.",
+"Connected successfully with Pi as @":"Connexion Pi réussie en tant que @",
+"Connected with Pi. Click to sign out.":"Connecté avec Pi. Cliquez pour vous déconnecter.",
+"Initial session lookup:":"Recherche initiale de session :","Starting Pi authentication…":"Démarrage de l’authentification Pi…",
+"Location not supplied":"Localisation non renseignée","Not verified":"Non vérifié","Pending review":"En attente d’examen",
+"Not funded":"Non financé","Declared by seller":"Déclaré par le vendeur","Not specified":"Non précisé",
+"Water not specified":"Accès à l’eau non précisé","No description provided.":"Aucune description fournie.",
+"Illustrative sample":"Exemple illustratif","Illustrative examples only — no real property offers are represented.":"Exemples illustratifs uniquement — aucune offre immobilière réelle n’est représentée.",
+"All African countries":"Tous les pays africains","All":"Tous","Country":"Pays","Property":"Bien immobilier",
+"Family home in Fidjrossè":"Maison familiale à Fidjrossè","Modern apartment in Haie Vive":"Appartement moderne à Haie Vive",
+"Residential land in Calavi":"Terrain résidentiel à Calavi"," ha":" ha"," m²":" m²",
+"✓ Documents reviewed":"✓ Documents examinés","✓ Documents reviewed by platform":"✓ Documents examinés par la plateforme",
+"Exchange rates last updated:":"Dernière actualisation des taux de change :",
+"Mediterranean, Sahara and Nile markets":"Marchés méditerranéens, sahariens et du Nil",
+"Coastal, Sahel and regional business hubs":"Littoral, Sahel et pôles économiques régionaux",
+"Atlantic coast, Congo Basin and central markets":"Côte atlantique, bassin du Congo et marchés d’Afrique centrale",
+"Great Lakes, Horn of Africa and Indian Ocean":"Grands Lacs, Corne de l’Afrique et océan Indien",
+"Southern growth corridors and regional centres":"Corridors de croissance et centres régionaux d’Afrique australe",
+"country":"pays","countries":"pays","beds":"chambres","baths":"salles de bain",
+"All property types":"Tous les types de biens","For sale":"À vendre","For rent":"À louer",
+"North Africa":"Afrique du Nord","West Africa":"Afrique de l’Ouest","Central Africa":"Afrique centrale",
+"East Africa":"Afrique de l’Est","Southern Africa":"Afrique australe"
+});
+const PP_COUNTRY_FR={"Algeria":"Algérie","Benin":"Bénin","Burkina Faso":"Burkina Faso","Cabo Verde":"Cap-Vert","Central African Republic":"République centrafricaine","Republic of the Congo":"République du Congo","DR Congo":"République démocratique du Congo","Côte d’Ivoire":"Côte d’Ivoire","Egypt":"Égypte","Equatorial Guinea":"Guinée équatoriale","The Gambia":"Gambie","Guinea":"Guinée","Guinea-Bissau":"Guinée-Bissau","Ivory Coast":"Côte d’Ivoire","Libya":"Libye","Madagascar":"Madagascar","Mauritania":"Mauritanie","Mauritius":"Maurice","Morocco":"Maroc","Niger":"Niger","Nigeria":"Nigéria","São Tomé and Príncipe":"São Tomé-et-Príncipe","Sierra Leone":"Sierra Leone","South Africa":"Afrique du Sud","South Sudan":"Soudan du Sud","Sudan":"Soudan","Tanzania":"Tanzanie","Tunisia":"Tunisie","Uganda":"Ouganda","Zambia":"Zambie","Zimbabwe":"Zimbabwe","Cameroon":"Cameroun","Chad":"Tchad","Comoros":"Comores","Djibouti":"Djibouti","Eritrea":"Érythrée","Eswatini":"Eswatini","Ethiopia":"Éthiopie","Gabon":"Gabon","Ghana":"Ghana","Kenya":"Kenya","Lesotho":"Lesotho","Liberia":"Libéria","Malawi":"Malawi","Mali":"Mali","Mozambique":"Mozambique","Namibia":"Namibie","Rwanda":"Rwanda","Senegal":"Sénégal","Somalia":"Somalie","Togo":"Togo","Botswana":"Botswana","Burundi":"Burundi","Angola":"Angola"};
+function ppTranslateCountry(name){if(currentLanguage!=='fr')return name;const item=AFRICAN_COUNTRIES.find(x=>x[1]===name);if(!item)return name;try{return PP_COUNTRY_FR[name]||new Intl.DisplayNames(['fr'],{type:'region'}).of(item[0])||name}catch{return PP_COUNTRY_FR[name]||name}}
+
+
+/* PP_BILINGUAL_COMPLETION_V2 — labels, dialogs, validation and dynamic messages */
+Object.assign(UI_FR,{
+ "Save this property":"Enregistrer ce bien",
+ "Sign in to contact":"Connectez-vous pour contacter le vendeur",
+ "No description provided.":"Aucune description fournie.",
+ "Never send money based only on an online listing.":"N’envoyez jamais d’argent sur la seule base d’une annonce en ligne.",
+ "Offer type":"Type d’offre",
+ "City (optional for rural land)":"Ville (facultative pour un terrain rural)",
+ "Neighbourhood / area":"Quartier / secteur",
+ "Bedrooms (if applicable)":"Chambres (si applicable)",
+ "Bathrooms (if applicable)":"Salles de bain (si applicable)",
+ "Land information":"Informations sur le terrain",
+ "Gravel road":"Route en gravier",
+ "Dirt track":"Piste en terre",
+ "Zoning / land-use status":"Zonage / statut d’utilisation du sol",
+ "GPS latitude (optional)":"Latitude GPS (facultatif)",
+ "GPS longitude (optional)":"Longitude GPS (facultatif)",
+ "Photos (max 8, 8MB each)":"Photos (8 maximum, 8 Mo chacune)",
+ "Submit for review":"Soumettre pour examen",
+ "Submitting…":"Envoi en cours…",
+ "Listing submitted for review.":"Annonce soumise pour examen.",
+ "Sign in with Pi to publish.":"Connectez-vous avec Pi pour publier une annonce.",
+ "Connecting…":"Connexion en cours…",
+ "Pi authentication stopped:":"Authentification Pi interrompue :",
+ "My space":"Mon espace",
+ "My PiProperty space":"Mon espace PiProperty",
+ "My listings":"Mes annonces",
+ "My enquiries":"Mes demandes",
+ "My submitted documents":"Mes documents soumis",
+ "No listings yet.":"Aucune annonce pour le moment.",
+ "No supporting documents submitted yet.":"Aucun document justificatif soumis pour le moment.",
+ "Document type":"Type de document",
+ "Title deed / land title":"Titre foncier / titre de propriété",
+ "Land certificate / attestation":"Certificat foncier / attestation",
+ "Survey plan / cadastral plan":"Plan de bornage / plan cadastral",
+ "Sale authorization / mandate":"Autorisation de vente / mandat",
+ "Other supporting document":"Autre document justificatif",
+ "Choose file":"Choisir un fichier",
+ "You can only submit documents for your own listing.":"Vous ne pouvez soumettre des documents que pour votre propre annonce.",
+ "Terms of use":"Conditions d’utilisation",
+ "Listings awaiting publication":"Annonces en attente de publication",
+ "No listings awaiting publication review.":"Aucune annonce en attente d’examen avant publication.",
+ "No supporting documents awaiting review.":"Aucun document justificatif en attente d’examen.",
+ "File unavailable":"Fichier indisponible",
+ "Reject document":"Rejeter le document",
+ "Approve listing":"Approuver l’annonce",
+ "Send enquiry":"Envoyer la demande",
+ "The service is temporarily unavailable.":"Le service est temporairement indisponible.",
+ "Property photo":"Photo du bien",
+ "View photo":"Voir la photo",
+ "Please wait":"Veuillez patienter",
+ "Pending review":"En attente d’examen",
+ "Pending":"En attente",
+ "Publish a property":"Publier un bien",
+ "Price (":"Prix (",
+ "Price/ha —":"Prix/ha —",
+ "Pi user":"Utilisateur Pi",
+ "All African countries":"Tous les pays africains",
+ "Search a country…":"Rechercher un pays…",
+ "Send message":"Envoyer le message",
+ "Incomplete Pi payment callback":"Retour de paiement Pi incomplet",
+ "Initial session lookup:":"Recherche initiale de session :",
+ "South Africa":"Afrique du Sud",
+ "South Sudan":"Soudan du Sud",
+ "Pi SDK loaded without its authentication methods.":"Le SDK Pi est chargé, mais ses fonctions d’authentification sont indisponibles.",
+ "Unable to load the Pi SDK. Open PiProperty Africa in Pi Browser and check your connection.":"Impossible de charger le SDK Pi. Ouvrez PiProperty Africa dans Pi Browser et vérifiez votre connexion.",
+ "Pi SDK loading timed out after 10 seconds.":"Le chargement du SDK Pi a dépassé 10 secondes.",
+ "Pi SDK initialization timed out after 8 seconds.":"L’initialisation du SDK Pi a dépassé 8 secondes.",
+ "Pi authentication timed out after 45 seconds.":"L’authentification Pi a dépassé 45 secondes. Vérifiez Pi Browser et réessayez.",
+ "Pi returned no access token. The permission request may have been cancelled or refused.":"Pi n’a renvoyé aucun jeton d’accès. La demande d’autorisation a peut-être été annulée ou refusée.",
+ "Pi identity verification timed out after 20 seconds.":"La vérification de l’identité Pi a dépassé 20 secondes.",
+ "Pi identity was verified, but Supabase did not return a secure session token.":"L’identité Pi a été vérifiée, mais Supabase n’a pas renvoyé de jeton de session sécurisé.",
+ "The secure account session could not be established.":"La session sécurisée du compte n’a pas pu être établie.",
+ "Administrator access required.":"Accès administrateur requis.",
+ "Only PDF, JPG and PNG files are accepted.":"Seuls les fichiers PDF, JPG et PNG sont acceptés.",
+ "File exceeds the 10 MB limit.":"Le fichier dépasse la limite de 10 Mo.",
+ "You can only submit documents for your own listing.":"Vous ne pouvez soumettre des documents que pour votre propre annonce.",
+ "No matching properties yet":"Aucun bien correspondant pour le moment",
+ "Try a different search or publish the first listing.":"Essayez une autre recherche ou publiez la première annonce.",
+ "Select a country to apply price filters in its local currency.":"Sélectionnez un pays pour appliquer les filtres de prix dans sa devise locale.",
+ "Choose a country so prices are compared in the correct currency.":"Choisissez un pays afin de comparer les prix dans la bonne devise.",
+ "Live listings are temporarily unavailable. Refresh to try again.":"Les annonces en direct sont temporairement indisponibles. Actualisez pour réessayer.",
+ "Illustrative examples only — no real property offers are represented.":"Exemples illustratifs uniquement — aucune offre immobilière réelle n’est représentée.",
+ "Water not specified":"Accès à l’eau non précisé",
+ "Not specified":"Non précisé",
+ "Not available":"Non disponible",
+ "Land area":"Superficie du terrain",
+ "Price per hectare":"Prix par hectare",
+ "Documents reviewed by platform":"Documents examinés par la plateforme",
+ "Document review pending":"Vérification des documents en attente",
+ "Verification not confirmed":"Vérification non confirmée",
+ "Declared by seller":"Déclaré par le vendeur",
+ "Not declared":"Non déclaré",
+ "Not shared":"Non communiqué",
+ "About this property":"À propos de ce bien",
+ "Interested in this property?":"Ce bien vous intéresse ?",
+ "Send a message to the owner or agent to ask questions, request more photos or arrange a visit.":"Envoyez un message au propriétaire ou à l’agent pour poser vos questions, demander des photos supplémentaires ou organiser une visite.",
+ "Contact owner / agent →":"Contacter le propriétaire / l’agent →",
+ "A published listing is not proof of title or ownership. Inspect the property and verify original documents with the relevant authorities before paying.":"Une annonce publiée ne constitue pas une preuve de titre ou de propriété. Visitez le bien et vérifiez les documents originaux auprès des autorités compétentes avant tout paiement.",
+ "Documents shown here are seller declarations only. They have not been legally authenticated by PiProperty Africa.":"Les documents présentés ici sont de simples déclarations du vendeur. Ils n’ont pas été authentifiés juridiquement par PiProperty Africa.",
+ "FX rates are refreshed daily by":"Les taux de change sont actualisés chaque jour par",
+ "Exchange rates last updated: ":"Dernière mise à jour des taux de change : ",
+ "GCV equivalent temporarily unavailable":"Équivalence GCV temporairement indisponible"
+});
+
+function ppTranslate(value){
+ if(Object.prototype.hasOwnProperty.call(UI_FR,value))return UI_FR[value];
+ if(currentLanguage==='fr'&&typeof AFRICAN_COUNTRIES!=='undefined'){
+  const country=AFRICAN_COUNTRIES.find(x=>x[1]===value);
+  if(country){const localized=PP_COUNTRY_FR[value]||(()=>{try{return new Intl.DisplayNames(['fr'],{type:'region'}).of(country[0])}catch{return value}})();if(localized)return localized;}
+ }
+ const keys=Object.keys(UI_FR).filter(k=>k.length>2).sort((a,b)=>b.length-a.length);
+ for(const k of keys){if(value.startsWith(k))return UI_FR[k]+value.slice(k.length)}
+ return value
+}
+Object.assign(UI_FR,{
+ "Property title *":"Titre du bien *","House":"Maison","Apartment":"Appartement","Building / apartment block":"Immeuble / résidence","Land / plot":"Terrain / parcelle","Industrial land":"Terrain industriel","Commercial land":"Terrain commercial","Urban plot":"Parcelle urbaine","Rural / village land":"Terrain rural / villageois","Large estate / domain":"Grand domaine","Country *":"Pays *","Neighbourhood":"Quartier","Area":"Superficie","Land category *":"Catégorie du terrain *","Region / province":"Région / province","Department / district":"Département / district","Commune / municipality":"Commune / municipalité","Village / locality *":"Village / localité *","Intended use":"Usage prévu","Water access":"Accès à l’eau","Road access":"Accès routier","Electricity available?":"Électricité disponible ?","Paved road":"Route goudronnée","Seasonal access":"Accès saisonnier","Footpath only":"Sentier uniquement","No direct road access":"Aucun accès routier direct","Not specified":"Non précisé","Seller declares documents available":"Le vendeur déclare disposer de documents","Land documents":"Documents fonciers","Description *":"Description *","Cancel":"Annuler","Property details":"Détails du bien","Interested in this property?":"Intéressé par ce bien ?","Contact property owner":"Contacter le propriétaire","Contact owner / agent →":"Contacter le propriétaire / l’agent →","Send a message to the owner or agent to ask questions, request more photos or arrange a visit.":"Envoyez un message au propriétaire ou à l’agent pour poser vos questions, demander des photos ou organiser une visite.","Message *":"Message *","Phone (optional)":"Téléphone (facultatif)","Send enquiry":"Envoyer la demande","Please use the “Sign in with Pi” button to continue.":"Utilisez le bouton « Se connecter avec Pi » pour continuer.","No country found.":"Aucun pays trouvé.","Search a country…":"Rechercher un pays…","Find a country in the directory…":"Rechercher un pays dans la liste…","Buy or rent":"Acheter ou louer","For sale":"À vendre","For rent":"À louer","City / village":"Ville / village","Maximum budget":"Budget maximum","More filters":"Plus de filtres","Fewer filters":"Moins de filtres","Publish a property":"Publier un bien","List a property":"Déposer une annonce","Submit for review":"Soumettre pour examen","Submitting…":"Envoi en cours…","Listing submitted for review.":"Annonce soumise pour examen."
+});
+let currentLanguage='fr';try{currentLanguage=localStorage.getItem('pp-language')||'fr'}catch{}
+function applyLanguage(){
+ const fr=currentLanguage==='fr';document.documentElement.lang=currentLanguage;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const target=fr?(UI_FR[k]||k):k;if(el.textContent!==target)el.textContent=target;});
+ // Translate ordinary static text nodes too, not only elements carrying data-i18n.
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+  const parent=node.parentElement;
+  if(!parent||parent.closest('[data-i18n]')||['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName))continue;
+  if(node.__ppEnglish===undefined)node.__ppEnglish=node.nodeValue;
+  const original=node.__ppEnglish;
+  const trimmed=original.trim();
+  if(!trimmed)continue;
+  const translated=fr?(ppTranslate(trimmed)):trimmed;
+  if(translated!==trimmed){const lead=original.match(/^\\s*/)?.[0]||'';const tail=original.match(/\\s*$/)?.[0]||'';node.nodeValue=lead+translated+tail;}
+  else if(!fr)node.nodeValue=original;
+ }
+ document.querySelectorAll('input[placeholder],textarea[placeholder],select[aria-label],button[title],img[alt],[aria-label]').forEach(el=>{['placeholder','title','aria-label','alt'].forEach(attr=>{const val=el.getAttribute(attr);if(val){el.__ppAttrOriginal=el.__ppAttrOriginal||{};if(el.__ppAttrOriginal[attr]===undefined)el.__ppAttrOriginal[attr]=val;const original=el.__ppAttrOriginal[attr];const translated=fr?(ppTranslate(original)):original;if(val!==translated)el.setAttribute(attr,translated);}});});
+ const btn=document.getElementById('langToggle');if(btn)btn.textContent=fr?'FR':'EN';
+ const ci=document.getElementById('countrySearch');if(ci)ci.placeholder=fr?'Rechercher un pays…':'Search a country…';
+ const di=document.getElementById('directoryCountrySearch');if(di)di.placeholder=fr?'Rechercher un pays dans la liste…':'Find a country in the directory…';
+ document.querySelectorAll('#country option,#publishCountry option,#africanCountryOptions option').forEach(o=>{if(!o.dataset.ppCountryOriginal)o.dataset.ppCountryOriginal=o.textContent;const raw=o.dataset.ppCountryOriginal.replace(/\s+·\s+[A-Z]{3}$/,'');const suffix=(o.dataset.ppCountryOriginal.match(/\s+·\s+[A-Z]{3}$/)||[''])[0];o.textContent=(fr?ppTranslateCountry(raw):raw)+suffix;});
+ const m={'North Africa':'Afrique du Nord','West Africa':'Afrique de l’Ouest','Central Africa':'Afrique centrale','East Africa':'Afrique de l’Est','Southern Africa':'Afrique australe'};
+ document.querySelectorAll('.region-heading h3').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.textContent;const target=fr?(m[el.dataset.en]||el.dataset.en):el.dataset.en;if(el.textContent!==target)el.textContent=target;});
+}
+function toggleLanguage(){currentLanguage=currentLanguage==='en'?'fr':'en';try{localStorage.setItem('pp-language',currentLanguage)}catch{}applyLanguage();}
+
+
+// Keep dynamically rendered listings, country cards and dialogs in the selected language.
+let ppLanguageObserver;
+function watchLanguageContent(){if(ppLanguageObserver)ppLanguageObserver.disconnect();ppLanguageObserver=new MutationObserver(()=>{if(window.__ppTranslating)return;window.__ppTranslating=true;try{applyLanguage()}finally{window.__ppTranslating=false}});ppLanguageObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt']});}
+let fxRates={USD:1},fxUpdated=null;
+
+const AFRICAN_REGIONS=[{"name":"North Africa","codes":["DZ","EG","LY","MA","SD","TN"],"note":"Mediterranean, Sahara and Nile markets","cities":[["EG","Cairo"],["EG","Alexandria"],["MA","Casablanca"],["MA","Marrakech"],["DZ","Algiers"],["TN","Tunis"],["LY","Tripoli"],["SD","Khartoum"]]},{"name":"West Africa","codes":["BJ","BF","CV","CI","GM","GH","GN","GW","LR","ML","MR","NE","NG","SN","SL","TG"],"note":"Coastal, Sahel and regional business hubs","cities":[["NG","Lagos"],["NG","Abuja"],["GH","Accra"],["GH","Kumasi"],["CI","Abidjan"],["SN","Dakar"],["BJ","Cotonou"],["BJ","Porto-Novo"],["TG","Lomé"],["BF","Ouagadougou"],["ML","Bamako"],["GN","Conakry"],["SL","Freetown"],["LR","Monrovia"],["GM","Banjul"],["NE","Niamey"],["CV","Praia"],["GW","Bissau"]]},{"name":"Central Africa","codes":["AO","CM","CF","TD","CG","CD","GQ","GA","ST"],"note":"Atlantic coast, Congo Basin and central markets","cities":[["CM","Douala"],["CM","Yaoundé"],["CD","Kinshasa"],["CD","Lubumbashi"],["CG","Brazzaville"],["GA","Libreville"],["AO","Luanda"],["GQ","Malabo"],["TD","N’Djamena"],["CF","Bangui"],["ST","São Tomé"]]},{"name":"East Africa","codes":["BI","KM","DJ","ER","ET","KE","MG","MU","RW","SC","SO","SS","TZ","UG"],"note":"Great Lakes, Horn of Africa and Indian Ocean","cities":[["KE","Nairobi"],["KE","Mombasa"],["ET","Addis Ababa"],["TZ","Dar es Salaam"],["TZ","Zanzibar City"],["UG","Kampala"],["RW","Kigali"],["BI","Bujumbura"],["SO","Mogadishu"],["DJ","Djibouti City"],["ER","Asmara"],["MG","Antananarivo"],["KM","Moroni"]]},{"name":"Southern Africa","codes":["BW","LS","MW","MZ","NA","ZA","SZ","ZM","ZW"],"note":"Southern growth corridors and regional centres","cities":[["ZA","Johannesburg"],["ZA","Cape Town"],["ZA","Durban"],["ZA","Pretoria"],["BW","Gaborone"],["NA","Windhoek"],["MZ","Maputo"],["ZM","Lusaka"],["ZW","Harare"],["MW","Lilongwe"],["LS","Maseru"],["SZ","Mbabane"]]}];
+function browseCity(code,city){const country=document.getElementById('country');if(country)country.value=code;document.getElementById('city').value=city;document.getElementById('budget').value='';load();document.getElementById('listings').scrollIntoView({behavior:'smooth'});}
+let selectedCountryCode='';
+function renderRegions(){
+ const host=document.getElementById('regionGrid');if(!host)return;
+ const term=(document.getElementById('directoryCountrySearch')?.value||'').trim().toLowerCase();
+ const groups=AFRICAN_REGIONS.map(region=>{
+  const matched=region.codes.filter(code=>{const item=AFRICAN_COUNTRIES.find(x=>x[0]===code);return item&&(!selectedCountryCode||code===selectedCountryCode)&&(!term||item[1].toLowerCase().includes(term)||code.toLowerCase()===term)});
+  if(!matched.length)return '';
+  const countries=matched.map(code=>{const item=AFRICAN_COUNTRIES.find(x=>x[0]===code);return '<button class="country-link" type="button" onclick="browseCountry(&quot;'+code+'&quot;)">'+esc(item[1])+'</button>'}).join('');
+  return '<article class="region-card"><div class="region-heading"><h3>'+esc(region.name)+'</h3><span>'+matched.length+' '+(matched.length===1?'country':'countries')+'</span></div><p>'+esc(region.note)+'</p><div class="country-links">'+countries+'</div></article>';
+ }).filter(Boolean);
+ host.innerHTML=groups.join('')||'<div class="empty">No country matches your search.</div>';
+ const show=document.getElementById('showAllCountries');if(show)show.classList.toggle('hidden',!selectedCountryCode);
+}
+function clearCountrySelection(){selectedCountryCode='';const a=document.getElementById('countrySearch');if(a)a.value='';const b=document.getElementById('directoryCountrySearch');if(b)b.value='';const c=document.getElementById('country');if(c)c.value='';renderRegions();load();}
+
+function browseCountry(code){hideCountryPicker();
+ selectedCountryCode=code;const item=AFRICAN_COUNTRIES.find(x=>x[0]===code);
+ const country=document.getElementById('country');if(country)country.value=code;
+ const input=document.getElementById('countrySearch');if(input&&item)input.value=item[1];
+ const directory=document.getElementById('directoryCountrySearch');if(directory)directory.value='';
+ const city=document.getElementById('city');if(city)city.value='';
+ const budget=document.getElementById('budget');if(budget)budget.value='';
+ renderRegions();load();const listings=document.getElementById('listings');if(listings)listings.scrollIntoView({behavior:'smooth'});
+}
+
+function currencyForCountry(code){return (AFRICAN_COUNTRIES.find(x=>x[0]===code)||[])[2]||'USD'}
+function renderCountryPicker(term=''){
+ const host=document.getElementById('countryPicker');if(!host)return;
+ const q=String(term||'').trim().toLocaleLowerCase();
+ const items=AFRICAN_COUNTRIES.filter(x=>!q||x[1].toLocaleLowerCase().includes(q)||x[0].toLowerCase()===q);
+ host.innerHTML=items.map(x=>'<button type="button" role="option" onclick="browseCountry(&quot;'+x[0]+'&quot;)" aria-label="'+esc(x[1])+'">'+esc(ppTranslateCountry(x[1]))+'</button>').join('')||'<div class="muted" style="padding:10px;font-size:12px">No country found.</div>';
+}
+function showCountryPicker(){
+ renderCountryPicker(document.getElementById('countrySearch')?.value||'');
+ const host=document.getElementById('countryPicker'),input=document.getElementById('countrySearch');
+ if(host)host.classList.remove('hidden');if(input)input.setAttribute('aria-expanded','true');
+}
+function filterCountryPicker(term){
+ renderCountryPicker(term);const host=document.getElementById('countryPicker'),input=document.getElementById('countrySearch');
+ if(host)host.classList.remove('hidden');if(input)input.setAttribute('aria-expanded','true');
+}
+function hideCountryPicker(){
+ const host=document.getElementById('countryPicker'),input=document.getElementById('countrySearch');
+ if(host)host.classList.add('hidden');if(input)input.setAttribute('aria-expanded','false');
+}
+function populateCountries(){
+ const opts='<option value="">All African countries</option>'+AFRICAN_COUNTRIES.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');const s=document.getElementById('country');if(s)s.innerHTML=opts;
+ const dl=document.getElementById('africanCountryOptions');if(dl)dl.innerHTML=AFRICAN_COUNTRIES.map(x=>'<option value="'+esc(x[1])+'"></option>').join('');
+ const input=document.getElementById('countrySearch');if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('change',()=>{const x=AFRICAN_COUNTRIES.find(v=>v[1].toLowerCase()===input.value.trim().toLowerCase()||v[0].toLowerCase()===input.value.trim().toLowerCase());if(x)browseCountry(x[0]);else{selectedCountryCode='';if(s)s.value='';renderRegions();}});}
+ const p=document.getElementById('publishCountry');if(p)p.innerHTML=AFRICAN_COUNTRIES.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
+}
+async function loadFxRates(){try{const r=await fetch('https://open.er-api.com/v6/latest/USD');if(!r.ok)throw Error('FX request failed');const d=await r.json();if(d.result!=='success'||!d.rates)throw Error('FX feed unavailable');fxRates=d.rates;fxUpdated=d.time_last_update_utc||null;const freshness=document.getElementById('fxFreshness');if(freshness)freshness.textContent='Exchange rates last updated: '+fxUpdated+'. ';load();}catch(e){console.warn('GCV conversion temporarily unavailable',e)}}
+function gcvValue(amount,currency){const rate=fxRates[currency];if(!Number.isFinite(Number(amount))||!rate||!Number.isFinite(rate))return null;return Number(amount)/rate/GCV_USD_PER_PI}
+function gcvLabel(amount,currency){const v=gcvValue(amount,currency);if(v===null)return '<div class="gcv-line">GCV equivalent temporarily unavailable</div>';return '<div class="gcv-line">≈ '+new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:8}).format(v)+' π <span>GCV</span></div>'}
+
+const samples=[
+{id:'sample1',title:'Family home in Fidjrossè',transaction_type:'sale',property_type:'house',price:85000000,country_code:'BJ',currency:'XOF',city:'Cotonou',neighborhood:'Fidjrossè',bedrooms:4,bathrooms:3,area_m2:240,image:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'},
+{id:'sample2',title:'Modern apartment in Haie Vive',transaction_type:'rent',property_type:'apartment',price:350000,country_code:'BJ',currency:'XOF',city:'Cotonou',neighborhood:'Haie Vive',bedrooms:2,bathrooms:2,area_m2:110,image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80'},
+{id:'sample3',title:'Residential land in Calavi',transaction_type:'sale',property_type:'land',price:18000000,country_code:'BJ',currency:'XOF',land_subtype:'buildable_residential',city:'Abomey-Calavi',neighborhood:'Zinvié',area_m2:500,image:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80'}];
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n,c='XOF'){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:0}).format(n||0)}catch(e){return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n||0)+' '+c}}
+let toastTimer=null;function ppUserMessage(s){if(currentLanguage!=='fr')return String(s);const translated=ppTranslate(String(s));return translated===String(s)?String(s):translated}
+function msg(s){let e=document.getElementById('toast');e.textContent=ppUserMessage(s);e.classList.add('show');e.setAttribute('role','status');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),5000)}function authMsg(s){const e=document.getElementById('toast');e.textContent=ppUserMessage(s);e.classList.add('show');e.setAttribute('role','alert');e.setAttribute('aria-live','assertive');clearTimeout(toastTimer)}
+/* PP_LOCALIZED_TOASTS_V1 */
+function modal(t,h){document.getElementById('mt').textContent=t;document.getElementById('mb').innerHTML=h;document.getElementById('bg').classList.add('show');if(typeof applyLanguage==='function')applyLanguage()}
+function close(){document.getElementById('bg').classList.remove('show')}
+function setFilter(el,v){filter=v;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');load()}
+function image(l){return l.image_url||l.image||'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'}
+function propertyLabel(l){if(l.property_type==='land'){const m={agricultural:'Agricultural land',buildable_residential:'Buildable land',industrial:'Industrial land',commercial:'Commercial land',urban_plot:'Urban plot',rural_village:'Rural / village land',estate:'Large estate',other:'Other land'};return m[l.land_subtype]||'Land / plot'}return ({house:'House',apartment:'Apartment',building:'Building / apartment block',commercial:'Commercial property',villa:'Villa',office:'Office',other:'Property'})[l.property_type]||'Property'}
+function areaText(l){if(!l.area_m2)return 'Area not specified';const m2=Number(l.area_m2);return m2>=10000?(m2/10000).toLocaleString('en-US',{maximumFractionDigits:2})+' ha':m2.toLocaleString('en-US')+' m²'}
+function locationText(l){return [l.locality,l.commune,l.district,l.region,l.neighborhood,l.city].filter(Boolean).join(', ')}
+function card(l){const land=l.property_type==='land',ha=land&&l.area_m2?Number(l.area_m2)/10000:null,perHa=ha&&ha>0?Number(l.price)/ha:null;return '<article class="card"><div class="photo"><img loading="lazy" src="'+image(l)+'" alt="Property"><span class="tag">'+(l.transaction_type==='rent'?'For rent':'For sale')+'</span>'+(l.sample?'<span class="tag" style="left:auto;right:10px;background:#fff0cf">Sample</span>':'')+'</div><div class="body"><div class="price">'+fmt(l.price,l.currency||'XOF')+(l.transaction_type==='rent'?' <small>/ month</small>':'')+' '+gcvLabel(l.price,l.currency||'XOF')+'</div><h3>'+esc(l.title)+'</h3><div class="meta">⌖ '+esc(locationText(l)||'Location to be confirmed')+' · '+esc(propertyLabel(l))+'</div><div class="stats">'+(land?'<span>'+esc(areaText(l))+'</span><span>'+(l.water_access?esc(l.water_access.replace('_',' ')):'Water not specified')+'</span><span>'+(perHa?fmt(perHa,l.currency||'XOF')+'/ha':'Price/ha —')+'</span>':'<span>'+(l.bedrooms??'—')+' beds</span><span>'+(l.bathrooms??'—')+' baths</span><span>'+esc(areaText(l))+'</span>')+'</div><div class="cardfoot"><span class="pill">'+(l.verification_status==='verified'?'✓ Documents reviewed':l.verification_status==='pending'?'Review pending':l.sample?'Illustrative sample':'Unverified')+'</span><button class="btn light small" onclick="detail(\''+l.id+'\')">Details →</button></div></div></article>'}
+async function load(){
+ let q=db.from('listings').select('*,listing_images(*)').eq('status','published').order('published_at',{ascending:false}).limit(60);
+ const t=document.getElementById('type').value,k=document.getElementById('kind').value,c=document.getElementById('city').value.trim(),b=Number(document.getElementById('budget').value),country=document.getElementById('country')?.value||'',landSubtype=document.getElementById('landSubtype')?.value||'',region=(document.getElementById('regionFilter')?.value||'').trim(),minHa=Number(document.getElementById('minAreaHa')?.value||0),maxPerHa=Number(document.getElementById('maxPriceHa')?.value||0),water=document.getElementById('waterFilter')?.value||'';
+ const f=filter||t;if(f==='sale'||f==='rent')q=q.eq('transaction_type',f);else if(f)q=q.eq('property_type',f);
+ if(t&&filter==='')q=q.eq('transaction_type',t);if(k)q=q.eq('property_type',k);if(country)q=q.eq('country_code',country);
+ if(c){const term=c.replace(/[(),]/g,' ').trim();q=q.or('city.ilike.%'+term+'%,neighborhood.ilike.%'+term+'%,locality.ilike.%'+term+'%,commune.ilike.%'+term+'%,district.ilike.%'+term+'%');}
+ if(region){const term=region.replace(/[(),]/g,' ').trim();q=q.ilike('region','%'+term+'%');}
+ if(landSubtype)q=q.eq('land_subtype',landSubtype);if(water)q=q.eq('water_access',water);if(minHa>0)q=q.gte('area_m2',minHa*10000);
+ if((b>0||maxPerHa>0)&&!country){document.getElementById('grid').innerHTML='<div class="empty">Select a country to apply price filters in its local currency.</div>';document.getElementById('count').textContent='Choose a country so prices are compared in the correct currency.';return}
+ if(b>0)q=q.lte('price',b);
+ let result;
+ const showFallback=(reason)=>{
+  if(reason)console.error('[PiProperty listings] Live query failed:',reason);
+  rows=[];
+  const canShowSamples=!landSubtype&&!region&&!minHa&&!maxPerHa&&!water;
+  const demo=canShowSamples?samples.filter(l=>(!country||l.country_code===country)&&(!filter||filter===l.transaction_type||filter===l.property_type)&&(!t||t===l.transaction_type)&&(!k||k===l.property_type)&&(!c||(l.city+' '+l.neighborhood).toLowerCase().includes(c.toLowerCase()))&&(!b||l.price<=b)).map(l=>({...l,sample:true})):[];
+  document.getElementById('grid').innerHTML=demo.length?demo.map(card).join(''):'<div class="empty"><h3>Live listings are temporarily unavailable</h3><p>Please check your connection and retry.</p><button class="btn light" type="button" onclick="load()">Retry</button></div>';
+  document.getElementById('count').textContent='Illustrative examples only — no real property offers are represented. Live database response unavailable.';
+ };
+ try{
+  result=await Promise.race([q,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Listings request timed out after 7 seconds.')),12000))]);
+ }catch(requestError){showFallback(requestError);return}
+ const {data,error}=result;
+ if(error){showFallback(error);return}
+ rows=(data||[]).map(l=>{const im=(l.listing_images||[]).sort((a,b)=>a.sort_order-b.sort_order)[0];return {...l,image_url:im?db.storage.from('listing-images').getPublicUrl(im.storage_path).data.publicUrl:null}});
+ let shown=rows.filter(l=>!maxPerHa||!(l.property_type==='land'&&l.area_m2)||Number(l.price)/(Number(l.area_m2)/10000)<=maxPerHa);
+ if(!rows.length){const canShowSamples=!landSubtype&&!region&&!minHa&&!maxPerHa&&!water;shown=canShowSamples?samples.filter(l=>(!country||l.country_code===country)&&(!filter||filter===l.transaction_type||filter===l.property_type)&&(!t||t===l.transaction_type)&&(!k||k===l.property_type)&&(!c||(l.city+' '+l.neighborhood).toLowerCase().includes(c.toLowerCase()))&&(!b||l.price<=b)).map(l=>({...l,sample:true})):[];}
+ document.getElementById('grid').innerHTML=shown.length?shown.map(card).join(''):'<div class="empty"><h3>No matching properties yet</h3><p>Try a different search or publish the first listing.</p><button class="btn gold" onclick="publish()">List a property</button></div>';
+ document.getElementById('count').textContent=rows.length?shown.length+' matching live listing(s) across Africa': 'Illustrative examples only — no real property offers are represented.';
+}
+function setDetailImage(src,button){const hero=document.getElementById('detailHero');if(hero)hero.src=src;document.querySelectorAll('.detail-thumb').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active')}
+function detail(id){
+ const l=rows.find(x=>x.id===id)||samples.find(x=>x.id===id);if(!l)return;
+ const pics=(l.listing_images||[]).slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)).map(x=>db.storage.from('listing-images').getPublicUrl(x.storage_path).data.publicUrl).filter(Boolean);
+ if(!pics.length)pics.push(l.image_url||image(l));
+ const country=(AFRICAN_COUNTRIES||[]).find(x=>x[0]===l.country_code),location=[l.locality,l.commune,l.district,l.region,l.neighborhood,l.city,country?.[1]].filter(Boolean).map(esc).join(', '),rent=l.transaction_type==='rent',land=l.property_type==='land';
+ const facts=land?[['Land area',areaText(l)],['Price per hectare',l.area_m2?fmt(Number(l.price)/(Number(l.area_m2)/10000),l.currency||'XOF'):'—'],['Water access',l.water_access?l.water_access.replace('_',' '):'Not specified']]:[['Bedrooms',l.bedrooms??'—'],['Bathrooms',l.bathrooms??'—'],['Area',areaText(l)]];
+ const thumbs=pics.length>1?'<div class="detail-thumbs">'+pics.map((p,i)=>'<button type="button" class="detail-thumb '+(i===0?'active':'')+'" data-src="'+esc(p)+'" onclick="setDetailImage(this.dataset.src,this)" aria-label="View photo '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="Property photo '+(i+1)+'"></button>').join('')+'</div>':'';
+ const gallery='<div class="detail-gallery"><div style="position:relative"><img id="detailHero" class="detail-hero" src="'+esc(pics[0])+'" alt="'+esc(l.title)+'"><span class="tag">'+(rent?'For rent':'For sale')+'</span></div>'+thumbs+'</div>';
+ const contact=l.sample?'<p class="notice">This is an illustrative sample, not a real offer. Contact is disabled.</p>':session?'<button class="btn gold detail-contact" onclick="enquiry(\''+l.id+'\')">Contact owner / agent →</button><button class="btn light detail-contact" onclick="favorite(\''+l.id+'\')">♡ Save this property</button>':'<button class="btn detail-contact" onclick="requirePiAuth(()=>enquiry(\''+l.id+'\'))">Sign in to contact</button>';
+ const landInfo=land?'<h3 style="font:800 16px Manrope;color:var(--n)">Land information</h3><div class="detail-facts"><div class="detail-fact"><b>'+esc(l.land_use||'Not specified')+'</b><span>Intended use</span></div><div class="detail-fact"><b>'+esc(l.road_access||'Not specified')+'</b><span>Road access</span></div><div class="detail-fact"><b>'+esc(l.electricity_available===true?'Available':l.electricity_available===false?'Not available':'Not specified')+'</b><span>Electricity</span></div><div class="detail-fact"><b>'+esc(l.zoning_status||'Not specified')+'</b><span>Zoning</span></div><div class="detail-fact"><b>'+esc(l.document_status==='seller_declared'?'Declared by seller':'Not declared')+'</b><span>Land documents</span></div><div class="detail-fact"><b>'+((l.gps_latitude!==null&&l.gps_longitude!==null)?Number(l.gps_latitude).toFixed(5)+', '+Number(l.gps_longitude).toFixed(5):'Not shared')+'</b><span>GPS coordinates</span></div></div><p class="notice">Documents shown here are seller declarations only. They have not been legally authenticated by PiProperty Africa.</p>':'';
+ const body=gallery+'<div class="detail-layout"><section><div class="detail-price">'+fmt(l.price,l.currency||'XOF')+(rent?' <small style="font-size:13px">/ month</small>':'')+'</div>'+gcvLabel(l.price,l.currency||'XOF')+'<h2 class="detail-title">'+esc(l.title)+'</h2><p class="muted">⌖ '+(location||'Location to be confirmed')+'</p><div class="detail-meta"><span class="pill">'+esc(propertyLabel(l))+'</span><span class="pill">'+(l.verification_status==='verified'?'✓ Documents reviewed by platform':l.verification_status==='pending'?'Document review pending':'Verification not confirmed')+'</span><span class="pill">'+(rent?'Rental':'For sale')+'</span></div><div class="detail-facts">'+facts.map(x=>'<div class="detail-fact"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'+landInfo+'<h3 style="font:800 16px Manrope;color:var(--n)">About this property</h3><p class="detail-description">'+esc(l.description||'No description provided.')+'</p></section><aside class="detail-side"><b style="font:800 16px Manrope;color:var(--n)">Interested in this property?</b><p class="muted" style="font-size:12px;line-height:1.6">Send a message to the owner or agent to ask questions, request more photos or arrange a visit.</p>'+contact+'<p class="notice">A published listing is not proof of title or ownership. Inspect the property and verify original documents with the relevant authorities before paying.</p>'+(l.sample?'':'<p class="muted" style="font-size:11px">Never send money based only on an online listing.</p>')+'</aside></div>';
+ modal('Property details',body);
+}
+let piAuthBusy=false,piSdkReady=false;let pendingPiAction=null;function requirePiAuth(action){if(session){if(typeof action==='function')action();return}pendingPiAction=typeof action==='function'?action:null;const login=document.getElementById('piLoginBtn');if(login){login.classList.remove('hidden');login.focus()}msg(currentLanguage==='fr'?'Connectez-vous avec le bouton « Se connecter avec Pi » pour continuer.':'Please use the “Sign in with Pi” button to continue.');}
+let piSdkLoadPromise=null,piSdkInitPromise=null;
+const PI_SDK_URL='https://sdk.minepi.com/pi-sdk.js';
+function ensurePiSdk(){
+ if(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function')return Promise.resolve(window.Pi);
+ if(piSdkLoadPromise)return piSdkLoadPromise;
+ piSdkLoadPromise=new Promise((resolve,reject)=>{
+  let attempts=0,settled=false,timer=null;
+  const usable=()=>!!(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function');
+  const finish=(error)=>{if(settled)return;settled=true;if(timer)clearTimeout(timer);if(error)reject(error);else resolve(window.Pi)};
+  const retryOrFail=(message)=>{if(settled)return;if(timer){clearTimeout(timer);timer=null}if(usable()){finish();return}if(attempts<2){inject();return}finish(new Error(message))};
+  const watch=(script)=>{
+   script.addEventListener('load',()=>{if(usable())finish();else retryOrFail('The Pi SDK script loaded, but its authentication methods are unavailable. Open PiProperty Africa inside Pi Browser and retry.')},{once:true});
+   script.addEventListener('error',()=>retryOrFail('The Pi SDK could not be downloaded. Check the Pi Browser connection and retry.'),{once:true});
+   timer=setTimeout(()=>{if(usable())finish();else retryOrFail('The Pi SDK did not become ready within 12 seconds. Please retry inside Pi Browser.')},12000);
+  };
+  const inject=()=>{attempts++;const script=document.createElement('script');script.src=PI_SDK_URL;script.async=true;script.dataset.ppPiSdkAttempt=String(attempts);watch(script);document.head.appendChild(script)};
+  const existing=document.querySelector('script[src="'+PI_SDK_URL+'"]');
+  if(usable()){finish();return}
+  if(existing){const state=existing.dataset.ppLoadState;if(state==='loaded'||state==='error')inject();else{attempts=1;watch(existing)}}else inject();
+ }).finally(()=>{piSdkLoadPromise=null});
+ return piSdkLoadPromise;
+}
+async function initializePiSdk(){
+ if(piSdkReady&&window.Pi?.authenticate)return window.Pi;
+ if(piSdkInitPromise)return piSdkInitPromise;
+ piSdkInitPromise=(async()=>{
+  const pi=await ensurePiSdk();
+  let initTimer;
+  try{await Promise.race([Promise.resolve().then(()=>pi.init({version:'2.0',sandbox:false})),new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error('Pi.init did not finish within 8 seconds.')),8000)})]);}
+  finally{if(initTimer)clearTimeout(initTimer)}
+  piSdkReady=true;return pi;
+ })().finally(()=>{piSdkInitPromise=null});
+ return piSdkInitPromise;
+}
+async function signIn(){
+ if(session)return;
+ if(piAuthBusy){authMsg('Pi authentication is already running. Please wait for the current request to finish.');return}
+ piAuthBusy=true;
+ const button=document.getElementById('piLoginBtn');
+ if(button){button.disabled=true;button.textContent='Connecting…'}
+ authMsg('Step 1/4 · Loading the Pi Browser connection…');
+ try{
+  const pi=await initializePiSdk();
+  authMsg('Step 2/4 · Pi SDK detected. Initializing production authentication…');
+  authMsg('Step 3/4 · Requesting your Pi username permission. Approve the Pi popup if it appears.');
+  let authTimer;
+  const auth=await Promise.race([
+   pi.authenticate(['username'],payment=>{console.warn('[Pi auth] Incomplete payment callback detected',Boolean(payment?.identifier))}),
+   new Promise((_,reject)=>{authTimer=setTimeout(()=>reject(new Error('Pi authentication timed out after 45 seconds.')),45000)})
+  ]).finally(()=>clearTimeout(authTimer));
+  if(!auth||!auth.accessToken)throw new Error('Pi returned no access token. The permission request may have been cancelled or refused.');
+  authMsg('Step 4/4 · Pi identity received. Verifying it securely with Pi and creating your account session…');
+  const controller=new AbortController(),requestTimer=setTimeout(()=>controller.abort(),20000);let response;
+  try{response=await fetch(URL+'/functions/v1/verify-pi-user',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({accessToken:auth.accessToken}),signal:controller.signal})}
+  catch(x){if(x.name==='AbortError')throw new Error('Pi identity verification timed out after 20 seconds.');throw new Error('Cannot reach the Pi verification server: '+(x.message||'network error'))}
+  finally{clearTimeout(requestTimer)}
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok)throw new Error(data.error||('Pi verification server returned HTTP '+response.status));
+  if(!data.token_hash)throw new Error('Pi identity was verified, but Supabase did not return a secure session token.');
+  const verified=await db.auth.verifyOtp({token_hash:data.token_hash,type:'magiclink'});
+  if(verified.error)throw new Error('Pi identity verified, but account session creation failed: '+verified.error.message);
+  session=verified.data.session;await getProfile();
+  if(!session)throw new Error('The secure account session could not be established.');
+  nav();authMsg('Connected successfully with Pi as @'+(profile?.pi_username||data.username||auth.user?.username||'Pioneer'));load();if(pendingPiAction){const next=pendingPiAction;pendingPiAction=null;Promise.resolve().then(()=>next()).catch(error=>{console.error('[PiProperty action] Resume failed:',error);msg(error?.message||'The requested action could not be opened.')})}
+ }catch(x){console.error('Pi sign-in error:',x);authMsg('Pi authentication stopped: '+(x?.message||'unknown error')+' · Tap “Sign in with Pi” to retry after checking Pi Browser.')}
+ finally{piAuthBusy=false;if(button){button.disabled=false;button.textContent=session?'@'+(profile?.pi_username||'Pi user'):'Se connecter avec Pi'}}
+}
+async function getProfile(){if(!session)return;let r=await db.from('profiles').select('*').eq('id',session.user.id).maybeSingle();profile=r.data}
+function nav(){
+ const login=document.getElementById("piLoginBtn");if(login)login.classList.toggle("hidden",!!session);
+ const links=document.querySelector('.navlinks');if(!links)return;
+ const publishBtn=links.querySelector('button[onclick="publish()"]');
+ let userBtn=document.getElementById('piUserBtn'),d=document.getElementById('dashBtn'),a=document.getElementById('adminBtn');
+ if(session){
+  if(!userBtn){userBtn=document.createElement('button');userBtn.id='piUserBtn';userBtn.className='btn light small';userBtn.title='Signed in with Pi. Click to sign out.';userBtn.onclick=logout;links.insertBefore(userBtn,publishBtn||null)}
+  userBtn.textContent='@'+(profile?.pi_username||'Pioneer');
+  if(!d){d=document.createElement('button');d.id='dashBtn';d.className='btn light small';d.textContent='My space';d.onclick=dashboard;links.insertBefore(d,publishBtn||null)}
+  if(profile?.role==='admin'&&!a){a=document.createElement('button');a.id='adminBtn';a.className='btn light small';a.textContent='Admin';a.onclick=adminDashboard;links.insertBefore(a,publishBtn||null)}
+  if((profile?.role!=='admin')&&a)a.remove();
+ }else{if(userBtn)userBtn.remove();if(d)d.remove();if(a)a.remove()}
+}
+async function logout(){await db.auth.signOut();session=null;profile=null;nav();msg('Signed out');load()}
+function publish(){if(!session){requirePiAuth(publish);return}
+ const markup=`<div class="notice">Listings are reviewed before publication. Rural and remote locations are welcome: city is optional for land. Only declare documents you actually hold; document declarations are not legal verification.</div>
+ <form id="pf" class="form">
+ <div class="full"><label>Property title *</label><input name="title" required maxlength="110" placeholder="5 hectares of farmland near [village]"></div>
+ <div><label>Offer type</label><select name="transaction_type"><option value="sale">For sale</option><option value="rent">For rent</option></select></div>
+ <div><label>Property type</label><select name="property_type" id="publishType" onchange="toggleLandFields()"><option value="house">House</option><option value="apartment">Apartment</option><option value="building">Building / apartment block</option><option value="land">Land / plot</option><option value="commercial">Commercial property</option><option value="villa">Villa</option><option value="office">Office</option><option value="other">Other</option></select></div>
+ <div><label id="priceLabel">Price (XOF) *</label><input name="price" type="number" min="1" required></div>
+ <div><label>Country *</label><select name="country_code" id="publishCountry" required onchange="updatePriceCurrency()"></select></div>
+ <div><label>City (optional for rural land)</label><input name="city" placeholder="City or nearest town"></div>
+ <div><label>Neighbourhood</label><input name="neighborhood" placeholder="Neighbourhood / area"></div>
+ <div><label>Area</label><div style="display:flex;gap:6px"><input name="area_value" type="number" min="0.01" step="any" placeholder="Surface" style="min-width:0"><select name="area_unit" style="max-width:100px"><option value="m2">m²</option><option value="ha">ha</option></select></div></div>
+ <div><label>Bedrooms (if applicable)</label><input name="bedrooms" type="number" min="0"></div>
+ <div><label>Bathrooms (if applicable)</label><input name="bathrooms" type="number" min="0"></div>
+ <div id="landFields" class="full hidden"><div class="notice"><b>Land information</b> — include the village and administrative area even when there is no street address.</div><div class="form">
+ <div><label>Land category *</label><select name="land_subtype"><option value="agricultural">Agricultural land</option><option value="buildable_residential">Buildable / residential</option><option value="industrial">Industrial land</option><option value="commercial">Commercial land</option><option value="urban_plot">Urban plot</option><option value="rural_village">Rural / village land</option><option value="estate">Large estate / domain</option><option value="other">Other</option></select></div>
+ <div><label>Region / province</label><input name="region" placeholder="Region or province"></div>
+ <div><label>Department / district</label><input name="district" placeholder="Department or district"></div>
+ <div><label>Commune / municipality</label><input name="commune" placeholder="Commune / municipality"></div>
+ <div><label>Village / locality *</label><input name="locality" placeholder="Village, hamlet or locality"></div>
+ <div><label>Intended use</label><input name="land_use" placeholder="Crops, livestock, housing…"></div>
+ <div><label>Water access</label><select name="water_access"><option value="">Not specified</option><option value="permanent">Permanent water</option><option value="seasonal">Seasonal water</option><option value="borehole">Borehole</option><option value="well">Well</option><option value="river">River / lake</option><option value="piped">Piped water</option><option value="none">No water access</option><option value="other">Other</option></select></div>
+ <div><label>Road access</label><select name="road_access"><option value="">Not specified</option><option value="paved">Paved road</option><option value="gravel">Gravel road</option><option value="dirt">Dirt track</option><option value="seasonal">Seasonal access</option><option value="footpath">Footpath only</option><option value="none">No direct road access</option></select></div>
+ <div><label>Electricity available?</label><select name="electricity_available"><option value="">Not specified</option><option value="true">Yes</option><option value="false">No</option></select></div>
+ <div><label>Zoning / land-use status</label><input name="zoning_status" placeholder="Declared zoning or planning status"></div>
+ <div><label>Land documents</label><select name="document_status"><option value="not_declared">Not declared</option><option value="seller_declared">Seller declares documents available</option></select></div>
+ <div><label>GPS latitude (optional)</label><input name="gps_latitude" type="number" min="-90" max="90" step="any" placeholder="e.g. 6.3703"></div>
+ <div><label>GPS longitude (optional)</label><input name="gps_longitude" type="number" min="-180" max="180" step="any" placeholder="e.g. 2.3912"></div>
+ </div><p class="muted" style="font-size:11px">A seller declaration is not proof of ownership. PiProperty Africa does not certify land title through this form.</p></div>
+ <div class="full"><label>Photos (max 8, 8MB each)</label><input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+ <div class="full"><label>Description *</label><textarea name="description" required minlength="30" placeholder="Describe the property, access, boundaries, nearby services and any important conditions."></textarea></div>
+ <div class="full"><label><input name="authority" type="checkbox" required style="width:auto"> I confirm I am authorised to publish this property and its photos.</label></div>
+ <div class="full actions"><button type="button" class="btn light" onclick="close()">Cancel</button><button class="btn gold" type="submit">Submit for review</button></div></form>`;
+ modal('Publish a property',markup);
+ const p=document.getElementById('publishCountry');p.innerHTML=AFRICAN_COUNTRIES.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
+ updatePriceCurrency();toggleLandFields();document.getElementById('pf').onsubmit=submit;
+}
+function toggleLandFields(){const t=document.getElementById('publishType'),box=document.getElementById('landFields'),isLand=!!t&&t.value==='land';if(box)box.classList.toggle('hidden',!isLand);const area=document.querySelector('#pf [name=area_value]'),locality=document.querySelector('#pf [name=locality]');if(area)area.required=isLand;if(locality)locality.required=isLand;}
+function toggleLandSearch(){const k=document.getElementById('kind'),box=document.getElementById('landSearchExtra');if(box)box.classList.toggle('hidden',!k||k.value!=='land');}
+function toggleAdvancedSearch(){const box=document.getElementById('advancedSearch'),btn=document.getElementById('advancedToggle');if(!box||!btn)return;const opening=box.classList.contains('hidden');box.classList.toggle('hidden',!opening);btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'Fewer filters <span>−</span>':'More filters <span>＋</span>';}
+function updatePriceCurrency(){const c=document.getElementById('publishCountry')?.value||'BJ';const l=document.getElementById('priceLabel');if(l)l.textContent='Price ('+currencyForCountry(c)+') *';}
+async function submit(e){
+ e.preventDefault();const f=e.target,d=new FormData(f),v=Object.fromEntries(d.entries());
+ const isLand=v.property_type==='land',areaValue=Number(v.area_value||0),areaM2=areaValue>0?areaValue*(v.area_unit==='ha'?10000:1):null;
+ if(isLand&&!v.locality.trim()){msg('Please enter the village or locality for this land.');return}
+ const p={owner_id:session.user.id,title:v.title,description:v.description,transaction_type:v.transaction_type,property_type:v.property_type,price:Number(v.price),currency:currencyForCountry(v.country_code),country_code:v.country_code,city:v.city?.trim()||null,neighborhood:v.neighborhood||null,bedrooms:v.bedrooms===''?null:Number(v.bedrooms),bathrooms:v.bathrooms===''?null:Number(v.bathrooms),area_m2:areaM2,status:'pending_review'};
+ if(isLand){Object.assign(p,{land_subtype:v.land_subtype,region:v.region||null,district:v.district||null,commune:v.commune||null,locality:v.locality||null,land_use:v.land_use||null,water_access:v.water_access||null,road_access:v.road_access||null,electricity_available:v.electricity_available===''?null:v.electricity_available==='true',zoning_status:v.zoning_status||null,document_status:v.document_status||'not_declared',gps_latitude:v.gps_latitude===''?null:Number(v.gps_latitude),gps_longitude:v.gps_longitude===''?null:Number(v.gps_longitude)});}
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Submitting…';
+ const r=await db.from('listings').insert(p).select().single();
+ if(r.error){msg(r.error.message);btn.disabled=false;btn.textContent='Submit for review';return}
+ const files=f.elements.photos.files;let failed=0;
+ for(let i=0;i<Math.min(files.length,8);i++){const file=files[i];if(file.size>8*1024*1024){failed++;continue}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=session.user.id+'/'+r.data.id+'/'+crypto.randomUUID()+'.'+ext;const up=await db.storage.from('listing-images').upload(path,file,{contentType:file.type});if(!up.error)await db.from('listing_images').insert({listing_id:r.data.id,storage_path:path,alt_text:v.title,sort_order:i});else failed++}
+ close();msg('Listing submitted for review.'+(failed?' Some photos failed to upload.':''));load();dashboard();
+}
+async function enquiry(id){if(!session){requirePiAuth(()=>enquiry(id));return}modal('Contact property owner','<form id="ef"><div class="notice">Never share your Pi wallet passphrase, passwords or sensitive payment details.</div><label>Your message *</label><textarea name="message" required minlength="10" style="width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:9px"></textarea><p><label>Phone (optional)</label><input name="phone" placeholder="+229…" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px"></p><div class="actions"><button class="btn gold">Send enquiry</button></div></form>');document.getElementById('ef').onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),r=await db.from('enquiries').insert({listing_id:id,sender_id:session.user.id,message:d.get('message'),contact_phone:d.get('phone')||null});if(r.error){msg(r.error.message);return}close();msg('Enquiry sent to the property owner.')}}
+async function favorite(id){if(!session){requirePiAuth(()=>favorite(id));return}let r=await db.from('favorites').upsert({user_id:session.user.id,listing_id:id});msg(r.error?r.error.message:'Saved to favourites.')}
+async function dashboard(){if(!session){requirePiAuth(dashboard);return}
+ if(!session){requirePiAuth(()=>uploadVerificationDocument(listingId));return}await getProfile();
+ const [l,q,f,docs]=await Promise.all([
+  db.from('listings').select('*').eq('owner_id',session.user.id).order('created_at',{ascending:false}),
+  db.from('enquiries').select('*,listings(title)').eq('sender_id',session.user.id).order('created_at',{ascending:false}),
+  db.from('favorites').select('*,listings(title,price)').eq('user_id',session.user.id),
+  db.from('verification_documents').select('*,listings(title)').eq('submitted_by',session.user.id).order('created_at',{ascending:false})
+ ]);
+ const listingRows=(l.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replace('_',' '))+' · '+esc(x.verification_status||'unverified')+'</div></div><button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Upload documents</button></div>').join('')||'<p class="muted">No listings yet.</p>';
+ const docRows=(docs.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.document_type.replaceAll('_',' '))+'</b><div class="muted" style="font-size:11px">'+esc(x.listings?.title||'Property')+'</div></div><span class="status">'+esc(x.status)+'</span></div>').join('')||'<p class="muted">No supporting documents submitted yet.</p>';
+ const h='<div class="dash"><aside class="dashnav"><b>@'+esc(profile?.pi_username||'Pi user')+'</b><button class="active" onclick="dashTab(\'listings\')">My listings</button><button onclick="dashTab(\'enquiries\')">My enquiries</button><button onclick="dashTab(\'favourites\')">Favourites</button><button onclick="logout();close()">Sign out</button></aside><div class="dashpanel" id="dp"><h3>My listings</h3>'+listingRows+'<h3 style="margin-top:24px">My submitted documents</h3>'+docRows+'<p class="notice">Documents are private. Uploading them does not establish ownership or guarantee legal validity. Only authorised reviewers can access them.</p></div></div>';
+ modal('My PiProperty space',h);window.dashData={l:l.data||[],q:q.data||[],f:f.data||[],docs:docs.data||[]};
+}
+async function uploadVerificationDocument(listingId){
+ if(!session){requirePiAuth(()=>uploadVerificationDocument(listingId));return}
+ const own=await db.from('listings').select('id,owner_id,title').eq('id',listingId).single();
+ if(own.error||own.data?.owner_id!==session.user.id){msg('You can only submit documents for your own listing.');return}
+ modal('Upload private supporting document','<div class="notice">Files are stored in a private bucket. PDF, JPG or PNG only; maximum 10 MB. Avoid uploading unnecessary personal information.</div><form id="docForm"><label>Document type</label><select name="document_type" required style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:7px 0 14px"><option value="title_deed">Title deed / land title</option><option value="land_certificate">Land certificate / attestation</option><option value="survey_plan">Survey plan / cadastral plan</option><option value="sale_authorization">Sale authorization / mandate</option><option value="other">Other supporting document</option></select><label>Choose file</label><input name="document" type="file" accept="application/pdf,image/jpeg,image/png" required style="display:block;width:100%;margin:8px 0 18px"><div class="actions"><button type="button" class="btn light" onclick="close()">Cancel</button><button class="btn gold">Upload securely</button></div></form>');
+ document.getElementById('docForm').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,file=f.elements.document.files[0],type=f.elements.document_type.value;
+  if(!file)return;if(file.size>10*1024*1024){msg('File exceeds the 10 MB limit.');return}
+  if(!['application/pdf','image/jpeg','image/png'].includes(file.type)){msg('Only PDF, JPG and PNG files are accepted.');return}
+  const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Uploading…';
+  const ext=file.type==='application/pdf'?'pdf':file.type==='image/png'?'png':'jpg',path=session.user.id+'/'+listingId+'/'+crypto.randomUUID()+'.'+ext;
+  const up=await db.storage.from('verification-documents').upload(path,file,{contentType:file.type,upsert:false});
+  if(up.error){msg(up.error.message);btn.disabled=false;btn.textContent='Upload securely';return}
+  const saved=await db.from('verification_documents').insert({listing_id:listingId,submitted_by:session.user.id,document_type:type,storage_path:path}).select().single();
+  if(saved.error){await db.storage.from('verification-documents').remove([path]);msg(saved.error.message);btn.disabled=false;btn.textContent='Upload securely';return}
+  await db.from('listings').update({verification_status:'pending'}).eq('id',listingId);
+  close();msg('Private document submitted for platform review.');dashboard();
+ };
+}
+function dashTab(t){
+ const d=window.dashData||{},a=t==='listings'?d.l:t==='enquiries'?d.q:d.f;
+ let html='<h3>'+({listings:'My listings',enquiries:'My enquiries',favourites:'Favourites'}[t])+'</h3>';
+ if(t==='listings')html+=(a||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replace('_',' '))+'</div></div><button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Upload documents</button></div>').join('');
+ else html+=(a||[]).map(x=>'<div class="row"><div><b>'+esc(x.title||x.listings?.title||'Property')+'</b><div class="muted" style="font-size:12px">'+esc(x.message||'')+'</div></div><span class="status">'+esc(x.status||fmt(x.listings?.price||0))+'</span></div>').join('');
+ document.getElementById('dp').innerHTML=html||'<p class="muted">Nothing here yet.</p>';
+}
+function legal(t){modal(t==='privacy'?'Privacy policy':'Terms of use','<div style="line-height:1.7"><h3>PiProperty Africa</h3>'+(t==='privacy'?'<p>We process Pi account identifiers, usernames, profile details, listings, photos, favourites and enquiry messages to provide the service. Pi identity is verified through the Pi Network API. Data is stored in Supabase infrastructure. We do not sell personal data. You may request correction or deletion by contacting hello@piproperty.africa.</p><p>Private verification documents are restricted to authorised reviewers and submitters. Do not upload unnecessary sensitive information.</p>':'<p>Users must provide accurate information and be authorised to publish any property. Listings may be moderated, rejected or removed.</p><p>PiProperty Africa is not a land registry, real estate agency, legal adviser or title insurer. A published listing is not proof of ownership or title validity. Independently inspect the property, verify original documents with competent authorities and seek qualified advice before signing or paying. Do not send deposits to unknown persons based only on an online listing.</p>')+'<p>Contact: hello@piproperty.africa · Last updated 30 December 2026.</p></div>')}
+async function adminDashboard(){
+ if(!session||profile?.role!=='admin'){msg('Administrator access required.');return}
+ const [r,dr]=await Promise.all([
+  db.from('listings').select('*').eq('status','pending_review').order('created_at',{ascending:true}),
+  db.from('verification_documents').select('*,listings(title,owner_id)').eq('status','pending').order('created_at',{ascending:true})
+ ]);
+ if(r.error||dr.error){msg((r.error||dr.error).message);return}
+ const listings=(r.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:12px">'+esc(locationText(x)||'Location not supplied')+' · '+fmt(x.price,x.currency||'XOF')+' · '+esc(propertyLabel(x))+'</div></div><div><button class="btn gold small" onclick="moderateListing(&quot;'+x.id+'&quot;,&quot;published&quot;)">Approve listing</button> <button class="btn light small" onclick="moderateListing(&quot;'+x.id+'&quot;,&quot;rejected&quot;)">Reject</button></div></div>').join('')||'<p class="muted">No listings awaiting publication review.</p>';
+ const docs=await Promise.all((dr.data||[]).map(async x=>{
+  const signed=await db.storage.from('verification-documents').createSignedUrl(x.storage_path,300);
+  const link=signed.data?.signedUrl?'<a href="'+esc(signed.data.signedUrl)+'" target="_blank" rel="noopener">Open private file · 5 min</a>':'<span class="muted">File unavailable</span>';
+  return '<div class="row"><div><b>'+esc(x.document_type.replaceAll('_',' '))+'</b><div class="muted" style="font-size:12px">'+esc(x.listings?.title||'Property')+' · '+link+'</div></div><div><button class="btn gold small" onclick="reviewDocument(&quot;'+x.id+'&quot;,&quot;'+x.listing_id+'&quot;,&quot;verified&quot;)">Mark reviewed</button> <button class="btn light small" onclick="reviewDocument(&quot;'+x.id+'&quot;,&quot;'+x.listing_id+'&quot;,&quot;rejected&quot;)">Reject document</button></div></div>';
+ }));
+ modal('Administrator · trust and moderation','<p class="notice">Platform review confirms that a document was examined by a moderator. It does not authenticate title with a land registry or guarantee ownership.</p><h3>Listings awaiting publication</h3>'+listings+'<h3 style="margin-top:22px">Private documents awaiting review</h3>'+(docs.join('')||'<p class="muted">No supporting documents awaiting review.</p>'));
+}
+async function reviewDocument(id,listingId,status){
+ if(!session||profile?.role!=='admin'){msg('Administrator access required.');return}
+ const r=await db.from('verification_documents').update({status,reviewed_by:session.user.id,reviewed_at:new Date().toISOString()}).eq('id',id);
+ if(r.error){msg(r.error.message);return}
+ const v=status==='verified'?'verified':'rejected';
+ const l=await db.from('listings').update({verification_status:v,verified_at:v==='verified'?new Date().toISOString():null}).eq('id',listingId);
+ if(l.error){msg('Document updated, but listing status could not be updated: '+l.error.message);return}
+ await db.from('moderation_actions').insert({listing_id:listingId,moderator_id:session.user.id,action:v==='verified'?'verify':'unverify',note:v==='verified'?'Supporting document reviewed by platform moderator.':'Supporting document rejected by platform moderator.'});
+ msg(v==='verified'?'Document marked as reviewed.':'Document rejected.');adminDashboard();load();
+}
+async function moderateListing(id,status){
+ const r=await db.from('listings').update({status:status,published_at:status==='published'?new Date().toISOString():null}).eq('id',id);
+ if(r.error){msg(r.error.message);return}
+ await db.from('moderation_actions').insert({listing_id:id,moderator_id:session.user.id,action:status==='published'?'approve':'reject'});
+ msg('Listing '+(status==='published'?'approved':'rejected')+'.');adminDashboard();load();
+}
+populateCountries();renderRegions();
+db.auth.onAuthStateChange(async(e,s)=>{session=s;if(s)await getProfile();else profile=null;nav()});
+let autoPiAuthStarted=false;
+/* Initialize the Pi SDK on page load, but NEVER request user authentication until the Pioneer presses the sign-in button. */
+function showListingsBootError(error){
+ console.error('[PiProperty boot] Listings initialization failed:',error);
+ const grid=document.getElementById('grid');
+ const count=document.getElementById('count');
+ if(grid)grid.innerHTML='<div class="empty"><h3>Properties could not be loaded</h3><p>Please refresh the page. If the problem continues, contact support.</p><button class="btn light" type="button" onclick="load()">Retry</button></div>';
+ if(count)count.textContent='The listings service did not complete initialization.';
+}
+function safeBootStep(label,fn){
+ try{return fn()}catch(error){console.error('[PiProperty boot] '+label+' failed:',error);return null}
+}
+(async()=>{
+ Promise.resolve().then(()=>initializePiSdk()).then(()=>console.info('[Pi auth] Pi SDK initialized and ready for explicit sign-in.')).catch(error=>{window.__ppPiSdkBootError=error?.message||String(error);console.error('[Pi auth] SDK initialization on page load failed:',error)});
+ safeBootStep('country initialization',populateCountries);
+ safeBootStep('region directory initialization',renderRegions);
+ safeBootStep('language initialization',applyLanguage);
+ safeBootStep('language observer initialization',watchLanguageContent);
+ /* Public listings must not wait for Pi authentication or FX rates. */
+ Promise.resolve().then(()=>load()).catch(showListingsBootError);
+ Promise.resolve().then(()=>loadFxRates()).catch(error=>console.warn('[PiProperty boot] FX rates unavailable:',error));
+ let r=null;
+ try{
+  r=await Promise.race([db.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Supabase session lookup timed out; starting Pi sign-in anyway.')),3000))]);
+ }catch(e){console.warn('[Pi auth] Initial session lookup:',e);authMsg('Starting Pi authentication…')}
+ if(r?.data?.session)session=r.data.session;
+ if(session){
+  try{await Promise.race([getProfile(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Profile lookup timed out')),5000))])}
+  catch(error){console.error('[Pi auth] Profile lookup failed:',error)}
+ }
+ safeBootStep('navigation initialization',nav);renderCountryPicker('');
+ // Start Pi sign-in on entry unless a valid Supabase session already exists.
+ if(!session) await signIn();
+})();
+</script></body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_GZxTuDCa4y7wQiwrdRAQBuCwPmmA" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
