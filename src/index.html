@@ -516,26 +516,26 @@ async function initializePiSdk(){
  })().finally(()=>{window.__ppPiSdkState.initPromise=null});
  return window.__ppPiSdkState.initPromise;
 }
-async function signIn(){
+function signIn(){
  if(window.__ppSession)return;
  if(window.__ppPiAuthBusy){authMsg('Pi authentication is already running. Please wait for the current request to finish.');return}
  const button=document.getElementById('piLoginBtn');
+ const pi=window.Pi;
+ /* Pi.init() must already have completed during page boot. Do not await anything
+    before authenticate(): Pi Browser may require the native authorization call
+    to remain inside the Pioneer click's user-activation context. */
+ if(!window.__ppPiSdkState?.ready||!pi||typeof pi.authenticate!=='function'){
+  authMsg(window.__ppPiSdkBootError||'Pi SDK is still initializing. Wait until the page has finished loading, then tap Sign in with Pi again.');
+  return;
+ }
  window.__ppPiAuthBusy=true;
- if(button){button.disabled=true;button.textContent='Initialisation de Pi…'}
- let authStage='Pi.init() — SDK initialization';
- authMsg('Step 1/4 · Initialisation sécurisée du SDK Pi…');
+ if(button){button.disabled=true;button.textContent='Ouverture de Pi…'}
+ let authStage='Pi.authenticate() — Pi Browser authorization';
  try{
-  /* Pi's documented contract requires init() to finish before authenticate().
-     The page boot and this click share initializePiSdk()'s single in-flight promise. */
-  const pi=await initializePiSdk();
-  if(!pi||pi!==window.Pi||!window.__ppPiSdkState.ready||typeof pi.authenticate!=='function'){
-   throw new Error(window.__ppPiSdkBootError||'Pi.init did not complete successfully. Reload this app inside Pi Browser and retry.');
-  }
-  authStage='Pi.authenticate() — Pi Browser authorization';
-  if(button)button.textContent='Ouverture de Pi…';
   authMsg('Step 2/4 · SDK Pi initialisé. Demande de permission pour votre nom Pi…');
   authMsg('Step 3/4 · Validez la demande d’autorisation dans Pi Browser.');
   let authTimer;
+  /* Critical: invoke authenticate synchronously before the first await. */
   const authPromise=pi.authenticate(['username'],payment=>{console.warn('[Pi auth] Incomplete payment callback detected',Boolean(payment?.identifier))});
   const auth=await Promise.race([
    authPromise,
