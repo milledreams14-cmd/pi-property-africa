@@ -519,19 +519,29 @@ async function initializePiSdk(){
 async function signIn(){
  if(window.__ppSession)return;
  if(window.__ppPiAuthBusy){authMsg('Pi authentication is already running. Please wait for the current request to finish.');return}
- window.__ppPiAuthBusy=true;
  const button=document.getElementById('piLoginBtn');
+ /* Pi requires authenticate() to be invoked directly inside the Pioneer click
+    gesture. Do not await SDK initialization here: even an already-resolved
+    Promise yields the click activation before the native Pi permission bridge. */
+ const pi=window.Pi;
+ if(!window.__ppPiSdkState.ready||!pi||typeof pi.authenticate!=='function'){
+  authMsg('Pi connection is still initializing. Wait a moment, then tap “Sign in with Pi” again.');
+  if(button){button.disabled=false;button.textContent='Se connecter avec Pi'}
+  return;
+ }
+ window.__ppPiAuthBusy=true;
  if(button){button.disabled=true;button.textContent='Connecting…'}
- let authStage='Pi SDK initialization';
- authMsg('Step 1/4 · Loading the Pi Browser connection…');
+ let authStage='Pi.authenticate() — Pi Browser authorization';
+ authMsg('Step 1/4 · Pi connection ready. Requesting your Pi username permission…');
  try{
-  const pi=await initializePiSdk();
-  authStage='Pi.authenticate() — Pi Browser authorization';
-  authMsg('Step 2/4 · Pi SDK detected. Initializing production authentication…');
-  authMsg('Step 3/4 · Requesting your Pi username permission. Approve the Pi popup if it appears.');
+  authMsg('Step 2/4 · Opening the native Pi authorization request…');
+  authMsg('Step 3/4 · Approve the Pi permission popup to continue.');
   let authTimer;
+  /* Invoke synchronously before the first await so Pi Browser retains the
+     native user-activation context required to display its consent popup. */
+  const authPromise=pi.authenticate(['username'],payment=>{console.warn('[Pi auth] Incomplete payment callback detected',Boolean(payment?.identifier))});
   const auth=await Promise.race([
-   pi.authenticate(['username'],payment=>{console.warn('[Pi auth] Incomplete payment callback detected',Boolean(payment?.identifier))}),
+   authPromise,
    new Promise((_,reject)=>{authTimer=setTimeout(()=>reject(new Error('Pi authentication timed out after 45 seconds.')),45000)})
   ]).finally(()=>clearTimeout(authTimer));
   if(!auth||!auth.accessToken)throw new Error('Pi returned no access token. The permission request may have been cancelled or refused.');
