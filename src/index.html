@@ -431,41 +431,56 @@ function areaText(l){if(!l.area_m2)return 'Area not specified';const m2=Number(l
 function locationText(l){return [l.locality,l.commune,l.district,l.region,l.neighborhood,l.city].filter(Boolean).join(', ')}
 function card(l){const land=l.property_type==='land',ha=land&&l.area_m2?Number(l.area_m2)/10000:null,perHa=ha&&ha>0?Number(l.price)/ha:null;return '<article class="card"><div class="photo"><img loading="lazy" src="'+image(l)+'" alt="Property"><span class="tag">'+(l.transaction_type==='rent'?'For rent':'For sale')+'</span>'+(l.sample?'<span class="tag" style="left:auto;right:10px;background:#fff0cf">Sample</span>':'')+'</div><div class="body"><div class="price">'+fmt(l.price,l.currency||'XOF')+(l.transaction_type==='rent'?' <small>/ month</small>':'')+' '+gcvLabel(l.price,l.currency||'XOF')+'</div><h3>'+esc(l.title)+'</h3><div class="meta">⌖ '+esc(locationText(l)||'Location to be confirmed')+' · '+esc(propertyLabel(l))+'</div><div class="stats">'+(land?'<span>'+esc(areaText(l))+'</span><span>'+(l.water_access?esc(l.water_access.replace('_',' ')):'Water not specified')+'</span><span>'+(perHa?fmt(perHa,l.currency||'XOF')+'/ha':'Price/ha —')+'</span>':'<span>'+(l.bedrooms??'—')+' beds</span><span>'+(l.bathrooms??'—')+' baths</span><span>'+esc(areaText(l))+'</span>')+'</div><div class="cardfoot"><span class="pill">'+(l.verification_status==='verified'?'✓ Documents reviewed':l.verification_status==='pending'?'Review pending':l.sample?'Illustrative sample':'Unverified')+'</span><button class="btn light small" onclick="detail(\''+l.id+'\')">Details →</button></div></div></article>'}
 async function load(){
- let q=db.from('listings').select('*,listing_images(*)').eq('status','published').order('published_at',{ascending:false});
- const t=document.getElementById('type').value,k=document.getElementById('kind').value,c=document.getElementById('city').value.trim(),b=Number(document.getElementById('budget').value),country=document.getElementById('country')?.value||'',landSubtype=document.getElementById('landSubtype')?.value||'',region=(document.getElementById('regionFilter')?.value||'').trim(),minHa=Number(document.getElementById('minAreaHa')?.value||0),maxPerHa=Number(document.getElementById('maxPriceHa')?.value||0),water=document.getElementById('waterFilter')?.value||'';
- const f=filter||t;if(f==='sale'||f==='rent')q=q.eq('transaction_type',f);else if(f)q=q.eq('property_type',f);
- if(t&&filter==='')q=q.eq('transaction_type',t);if(k)q=q.eq('property_type',k);if(country)q=q.eq('country_code',country);
- if(c){const term=c.replace(/[(),]/g,' ').trim();q=q.or('city.ilike.%'+term+'%,neighborhood.ilike.%'+term+'%,locality.ilike.%'+term+'%,commune.ilike.%'+term+'%,district.ilike.%'+term+'%');}
- if(region){const term=region.replace(/[(),]/g,' ').trim();q=q.ilike('region','%'+term+'%');}
- if(landSubtype)q=q.eq('land_subtype',landSubtype);if(water)q=q.eq('water_access',water);if(minHa>0)q=q.gte('area_m2',minHa*10000);
- if((b>0||maxPerHa>0)&&!country){document.getElementById('grid').innerHTML='<div class="empty">Select a country to apply price filters in its local currency.</div>';document.getElementById('count').textContent='Choose a country so prices are compared in the correct currency.';return}
- if(b>0)q=q.lte('price',b);
- let result;
+ const grid=document.getElementById('grid'),count=document.getElementById('count');
+ if(!grid||!count)return;
  const showFallback=(reason)=>{
   if(reason)console.error('[PiProperty listings] Live query failed:',reason);
   rows=[];
   const canShowSamples=!landSubtype&&!region&&!minHa&&!maxPerHa&&!water;
   const demo=canShowSamples?samples.filter(l=>(!country||l.country_code===country)&&(!filter||filter===l.transaction_type||filter===l.property_type)&&(!t||t===l.transaction_type)&&(!k||k===l.property_type)&&(!c||(l.city+' '+l.neighborhood).toLowerCase().includes(c.toLowerCase()))&&(!b||l.price<=b)).map(l=>({...l,sample:true})):[];
-  document.getElementById('grid').innerHTML=demo.length?demo.map(card).join(''):'<div class="empty"><h3>Live listings are temporarily unavailable</h3><p>Please check your connection and retry.</p><button class="btn light" type="button" onclick="load()">Retry</button></div>';
-  document.getElementById('count').textContent='Illustrative examples only — no real property offers are represented. Live database response unavailable.';
+  grid.innerHTML=demo.length?demo.map(card).join(''):'<div class="empty"><h3>Live listings are temporarily unavailable</h3><p>Please check your connection and retry.</p><button class="btn light" type="button" onclick="load()">Retry</button></div>';
+  count.textContent='Illustrative examples only — no real property offers are represented. Live database response unavailable.';
  };
+ let t='',k='',c='',b=0,country='',landSubtype='',region='',minHa=0,maxPerHa=0,water='';
  try{
-  const pageSize=200,all=[];
-  while(all.length<5000){
-   const page=await Promise.race([q.range(all.length,all.length+pageSize-1),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Listings request timed out after 12 seconds.')),12000))]);
-   if(page.error)throw page.error;
-   all.push(...(page.data||[]));
-   if((page.data||[]).length<pageSize)break;
+  t=document.getElementById('type')?.value||'';
+  k=document.getElementById('kind')?.value||'';
+  c=document.getElementById('city')?.value.trim()||'';
+  b=Number(document.getElementById('budget')?.value||0);
+  country=document.getElementById('country')?.value||'';
+  landSubtype=document.getElementById('landSubtype')?.value||'';
+  region=(document.getElementById('regionFilter')?.value||'').trim();
+  minHa=Number(document.getElementById('minAreaHa')?.value||0);
+  maxPerHa=Number(document.getElementById('maxPriceHa')?.value||0);
+  water=document.getElementById('waterFilter')?.value||'';
+  if(!db?.from)throw new Error('Supabase client is unavailable. Check that the Supabase JavaScript library loaded.');
+  let q=db.from('listings').select('*,listing_images(*)').eq('status','published').order('published_at',{ascending:false});
+  const f=filter||t;
+  if(f==='sale'||f==='rent')q=q.eq('transaction_type',f);else if(f)q=q.eq('property_type',f);
+  if(t&&filter==='')q=q.eq('transaction_type',t);
+  if(k)q=q.eq('property_type',k);
+  if(country)q=q.eq('country_code',country);
+  if(c){const term=c.replace(/[(),]/g,' ').trim();q=q.or('city.ilike.%'+term+'%,neighborhood.ilike.%'+term+'%,locality.ilike.%'+term+'%,commune.ilike.%'+term+'%,district.ilike.%'+term+'%');}
+  if(region)q=q.ilike('region','%'+region.replace(/[(),]/g,' ').trim()+'%');
+  if(landSubtype)q=q.eq('land_subtype',landSubtype);
+  if(water)q=q.eq('water_access',water);
+  if(minHa>0)q=q.gte('area_m2',minHa*10000);
+  if((b>0||maxPerHa>0)&&!country){grid.innerHTML='<div class="empty">Select a country to apply price filters in its local currency.</div>';count.textContent='Choose a country so prices are compared in the correct currency.';return}
+  if(b>0)q=q.lte('price',b);
+  const page=await Promise.race([
+   q.range(0,199),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('Listings request timed out after 15 seconds.')),15000))
+  ]);
+  if(page.error)throw page.error;
+  rows=(page.data||[]).map(l=>{const im=(l.listing_images||[]).sort((a,b)=>a.sort_order-b.sort_order)[0];return {...l,image_url:im?db.storage.from('listing-images').getPublicUrl(im.storage_path).data.publicUrl:null}});
+  let shown=rows.filter(l=>!maxPerHa||!(l.property_type==='land'&&l.area_m2)||Number(l.price)/(Number(l.area_m2)/10000)<=maxPerHa);
+  if(!rows.length){
+   const canShowSamples=!landSubtype&&!region&&!minHa&&!maxPerHa&&!water;
+   shown=canShowSamples?samples.filter(l=>(!country||l.country_code===country)&&(!filter||filter===l.transaction_type||filter===l.property_type)&&(!t||t===l.transaction_type)&&(!k||k===l.property_type)&&(!c||(l.city+' '+l.neighborhood).toLowerCase().includes(c.toLowerCase()))&&(!b||l.price<=b)).map(l=>({...l,sample:true})):[];
   }
-  result={data:all,error:null};if(all.length>=5000)console.warn('[PiProperty listings] Search result capped at 5000 rows.');
- }catch(requestError){showFallback(requestError);return}
- const {data,error}=result;
- if(error){showFallback(error);return}
- rows=(data||[]).map(l=>{const im=(l.listing_images||[]).sort((a,b)=>a.sort_order-b.sort_order)[0];return {...l,image_url:im?db.storage.from('listing-images').getPublicUrl(im.storage_path).data.publicUrl:null}});
- let shown=rows.filter(l=>!maxPerHa||!(l.property_type==='land'&&l.area_m2)||Number(l.price)/(Number(l.area_m2)/10000)<=maxPerHa);
- if(!rows.length){const canShowSamples=!landSubtype&&!region&&!minHa&&!maxPerHa&&!water;shown=canShowSamples?samples.filter(l=>(!country||l.country_code===country)&&(!filter||filter===l.transaction_type||filter===l.property_type)&&(!t||t===l.transaction_type)&&(!k||k===l.property_type)&&(!c||(l.city+' '+l.neighborhood).toLowerCase().includes(c.toLowerCase()))&&(!b||l.price<=b)).map(l=>({...l,sample:true})):[];}
- document.getElementById('grid').innerHTML=shown.length?shown.map(card).join(''):'<div class="empty"><h3>No matching properties yet</h3><p>Try a different search or publish the first listing.</p><button class="btn gold" onclick="publish()">List a property</button></div>';
- document.getElementById('count').textContent=rows.length?shown.length+' matching live listing(s) across Africa': 'Illustrative examples only — no real property offers are represented.';
+  grid.innerHTML=shown.length?shown.map(card).join(''):'<div class="empty"><h3>No matching properties yet</h3><p>Try a different search or publish the first listing.</p><button class="btn gold" onclick="publish()">List a property</button></div>';
+  count.textContent=rows.length?shown.length+' matching live listing(s) across Africa':'Illustrative examples only — no real property offers are represented.';
+ }catch(error){showFallback(error)}
 }
 function setDetailImage(src,button){const hero=document.getElementById('detailHero');if(hero)hero.src=src;document.querySelectorAll('.detail-thumb').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active')}
 function detail(id){
@@ -485,22 +500,17 @@ function requirePiAuth(action){if(window.__ppSession){if(typeof action==='functi
 
 
 function ensurePiSdk(){
- if(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function')return Promise.resolve(window.Pi);
+ const usable=()=>!!(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function');
+ if(usable())return Promise.resolve(window.Pi);
  if(window.__ppPiSdkState.loadPromise)return window.__ppPiSdkState.loadPromise;
  window.__ppPiSdkState.loadPromise=new Promise((resolve,reject)=>{
-  let attempts=0,settled=false,timer=null;
-  const usable=()=>!!(window.Pi&&typeof window.Pi.init==='function'&&typeof window.Pi.authenticate==='function');
-  const finish=(error)=>{if(settled)return;settled=true;if(timer)clearTimeout(timer);if(error)reject(error);else resolve(window.Pi)};
-  const retryOrFail=(message)=>{if(settled)return;if(timer){clearTimeout(timer);timer=null}if(usable()){finish();return}if(attempts<2){inject();return}finish(new Error(message))};
-  const watch=(script)=>{
-   script.addEventListener('load',()=>{if(usable())finish();else retryOrFail('The Pi SDK script loaded, but its authentication methods are unavailable. Open PiProperty Africa inside Pi Browser and retry.')},{once:true});
-   script.addEventListener('error',()=>retryOrFail('The Pi SDK could not be downloaded. Check the Pi Browser connection and retry.'),{once:true});
-   timer=setTimeout(()=>{if(usable())finish();else retryOrFail('The Pi SDK did not become ready within 12 seconds. Please retry inside Pi Browser.')},12000);
-  };
-  const inject=()=>{attempts++;const script=document.createElement('script');script.src=window.__ppPiSdkState.url;script.async=true;script.dataset.ppPiSdkAttempt=String(attempts);watch(script);document.head.appendChild(script)};
-  const existing=document.querySelector('script[src="'+window.__ppPiSdkState.url+'"]');
-  if(usable()){finish();return}
-  if(existing){const state=existing.dataset.ppLoadState;if(state==='loaded'||state==='error')inject();else{attempts=1;watch(existing)}}else inject();
+  const script=document.querySelector('script[src="'+window.__ppPiSdkState.url+'"]');
+  const started=Date.now();
+  const poll=setInterval(()=>{
+   if(usable()){clearInterval(poll);resolve(window.Pi);return}
+   if(script?.dataset.ppLoadState==='error'||window.__ppPiSdkScriptError){clearInterval(poll);reject(new Error(window.__ppPiSdkScriptError||'The Pi SDK script failed to load.'));return}
+   if(Date.now()-started>=15000){clearInterval(poll);reject(new Error('Pi SDK did not expose window.Pi within 15 seconds. Check that this page is open in the official Pi Browser and that sdk.minepi.com is reachable.'))}
+  },100);
  }).finally(()=>{window.__ppPiSdkState.loadPromise=null});
  return window.__ppPiSdkState.loadPromise;
 }
@@ -509,11 +519,22 @@ async function initializePiSdk(){
  if(window.__ppPiSdkState.initPromise)return window.__ppPiSdkState.initPromise;
  window.__ppPiSdkState.initPromise=(async()=>{
   const pi=await ensurePiSdk();
-  let initTimer;
-  try{await Promise.race([Promise.resolve().then(()=>pi.init({version:'2.0',sandbox:false})),new Promise((_,reject)=>{initTimer=setTimeout(()=>reject(new Error('Pi.init did not finish within 8 seconds.')),8000)})]);}
-  finally{if(initTimer)clearTimeout(initTimer)}
-  window.__ppPiSdkState.ready=true;return pi;
- })().finally(()=>{window.__ppPiSdkState.initPromise=null});
+  let timer;
+  try{
+   await Promise.race([
+    Promise.resolve(pi.init({version:'2.0',sandbox:false})),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Pi.init did not finish within 12 seconds.')),12000)})
+   ]);
+  }finally{if(timer)clearTimeout(timer)}
+  if(!window.Pi||typeof window.Pi.authenticate!=='function')throw new Error('Pi.init completed but Pi.authenticate is unavailable.');
+  window.__ppPiSdkState.ready=true;
+  window.__ppPiSdkBootError=null;
+  return pi;
+ })().catch(error=>{
+  window.__ppPiSdkState.ready=false;
+  window.__ppPiSdkBootError=error?.message||String(error);
+  throw error;
+ }).finally(()=>{window.__ppPiSdkState.initPromise=null});
  return window.__ppPiSdkState.initPromise;
 }
 async function signIn(){
