@@ -111,11 +111,11 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 <footer class="footer"><b>⌂ PiProperty Africa</b><span style="float:right"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@piproperty.africa">Contact</a></span><p style="font-size:11px;color:#92a4b5">Benin · Africa · Pi-powered property discovery</p></footer>
 <div class="modalbg" id="bg" onclick="if(event.target===this)close()"><div class="modal"><div class="modalhead"><h2 id="mt">PiProperty Africa</h2><button class="close" onclick="close()">×</button></div><div id="mb"></div></div></div><div class="toast" id="toast"></div>
 <script>
-window.__ppSession=null;window.__ppPiAuthBusy=false;window.__ppLanguage='fr';window.__ppUI_FR=window.__ppUI_FR||{};try{window.__ppLanguage=localStorage.getItem('pp-language')||'fr'}catch{}
+window.__ppSession=null;window.__ppPiAuthBusy=false;window.__ppLanguage='fr';window.__ppUI_FR=window.__ppUI_FR||{};window.__ppAfricanCountries=window.__ppAfricanCountries||[];try{window.__ppLanguage=localStorage.getItem('pp-language')||'fr'}catch{}
 const URL='https://urokmwermscderevzlyd.supabase.co',KEY='sb_publishable_JxZdb3Welf2TzbOTy_lZKA_-lfxbkC8',db=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
 if(!db){const g=document.getElementById('grid'),c=document.getElementById('count');if(g)g.innerHTML='<div class="empty"><h3>Listings service could not start</h3><p>The database connection library did not load. Check your connection and reload.</p></div>';if(c)c.textContent='Database client unavailable.';throw new Error('Supabase JavaScript client did not load from the primary or fallback CDN.');}
 let profile=null,rows=[],filter='';
-const AFRICAN_COUNTRIES=[["DZ","Algeria","DZD"],["AO","Angola","AOA"],["BJ","Benin","XOF"],["BW","Botswana","BWP"],["BF","Burkina Faso","XOF"],["BI","Burundi","BIF"],["CV","Cabo Verde","CVE"],["CM","Cameroon","XAF"],["CF","Central African Republic","XAF"],["TD","Chad","XAF"],["KM","Comoros","KMF"],["CG","Republic of the Congo","XAF"],["CD","DR Congo","CDF"],["CI","Côte d’Ivoire","XOF"],["DJ","Djibouti","DJF"],["EG","Egypt","EGP"],["GQ","Equatorial Guinea","XAF"],["ER","Eritrea","ERN"],["SZ","Eswatini","SZL"],["ET","Ethiopia","ETB"],["GA","Gabon","XAF"],["GM","The Gambia","GMD"],["GH","Ghana","GHS"],["GN","Guinea","GNF"],["GW","Guinea-Bissau","XOF"],["KE","Kenya","KES"],["LS","Lesotho","LSL"],["LR","Liberia","LRD"],["LY","Libya","LYD"],["MG","Madagascar","MGA"],["MW","Malawi","MWK"],["ML","Mali","XOF"],["MR","Mauritania","MRU"],["MU","Mauritius","MUR"],["MA","Morocco","MAD"],["MZ","Mozambique","MZN"],["NA","Namibia","NAD"],["NE","Niger","XOF"],["NG","Nigeria","NGN"],["RW","Rwanda","RWF"],["ST","São Tomé and Príncipe","STN"],["SN","Senegal","XOF"],["SC","Seychelles","SCR"],["SL","Sierra Leone","SLE"],["SO","Somalia","SOS"],["ZA","South Africa","ZAR"],["SS","South Sudan","SSP"],["SD","Sudan","SDG"],["TZ","Tanzania","TZS"],["TG","Togo","XOF"],["TN","Tunisia","TND"],["UG","Uganda","UGX"],["ZM","Zambia","ZMW"],["ZW","Zimbabwe","ZWG"]];
+window.__ppAfricanCountries=[["DZ","Algeria","DZD"],["AO","Angola","AOA"],["BJ","Benin","XOF"],["BW","Botswana","BWP"],["BF","Burkina Faso","XOF"],["BI","Burundi","BIF"],["CV","Cabo Verde","CVE"],["CM","Cameroon","XAF"],["CF","Central African Republic","XAF"],["TD","Chad","XAF"],["KM","Comoros","KMF"],["CG","Republic of the Congo","XAF"],["CD","DR Congo","CDF"],["CI","Côte d’Ivoire","XOF"],["DJ","Djibouti","DJF"],["EG","Egypt","EGP"],["GQ","Equatorial Guinea","XAF"],["ER","Eritrea","ERN"],["SZ","Eswatini","SZL"],["ET","Ethiopia","ETB"],["GA","Gabon","XAF"],["GM","The Gambia","GMD"],["GH","Ghana","GHS"],["GN","Guinea","GNF"],["GW","Guinea-Bissau","XOF"],["KE","Kenya","KES"],["LS","Lesotho","LSL"],["LR","Liberia","LRD"],["LY","Libya","LYD"],["MG","Madagascar","MGA"],["MW","Malawi","MWK"],["ML","Mali","XOF"],["MR","Mauritania","MRU"],["MU","Mauritius","MUR"],["MA","Morocco","MAD"],["MZ","Mozambique","MZN"],["NA","Namibia","NAD"],["NE","Niger","XOF"],["NG","Nigeria","NGN"],["RW","Rwanda","RWF"],["ST","São Tomé and Príncipe","STN"],["SN","Senegal","XOF"],["SC","Seychelles","SCR"],["SL","Sierra Leone","SLE"],["SO","Somalia","SOS"],["ZA","South Africa","ZAR"],["SS","South Sudan","SSP"],["SD","Sudan","SDG"],["TZ","Tanzania","TZS"],["TG","Togo","XOF"],["TN","Tunisia","TND"],["UG","Uganda","UGX"],["ZM","Zambia","ZMW"],["ZW","Zimbabwe","ZWG"]];
 const GCV_USD_PER_PI=314159;
 window.__ppUI_FR={'Explore':'Découvrir','List a property':'Déposer une annonce','A smarter property journey':'L’immobilier africain, autrement','Find a place to':'Trouvez votre place','belong in Africa.':'partout en Afrique.','From city homes to village plots, remote farmland and commercial spaces, discover property across Africa and connect directly with owners and agents.':'Des logements en ville aux terrains de village, des terres agricoles isolées aux espaces commerciaux, découvrez des biens partout en Afrique et contactez directement propriétaires et agents.','Transaction':'Transaction','Buy or rent':'Acheter ou louer','For sale':'À vendre','For rent':'À louer','Country':'Pays','Property type':'Type de bien','All property types':'Tous les types de biens','City / village':'Ville / village','City, village or locality':'Ville, village ou localité','Maximum budget':'Budget maximum','Any budget':'Tout budget','Search':'Rechercher','More filters':'Plus de filtres','54 African countries · Urban and rural properties':'54 pays africains · Biens urbains et ruraux','Discover opportunities':'Découvrez les opportunités','Explore properties':'Explorer les biens','Explore property opportunities across African countries.':'Explorez les opportunités immobilières dans les pays africains.','Explore Africa by region':'Explorer l’Afrique par région','One continent · 54 markets':'Un continent · 54 marchés','Find a country in the directory…':'Rechercher un pays dans la liste…','Show all 54 countries':'Afficher les 54 pays','Built around confidence':'La confiance au cœur du service','Property discovery, with trust.':'L’immobilier en toute confiance.','Transparent listings':'Des annonces transparentes','Direct enquiries':'Contact direct','Human review':'Modération humaine','Have a property to share?':'Vous avez un bien à proposer ?','Reach people looking for a home, land or business space.':'Touchez des personnes à la recherche d’un logement, d’un terrain ou d’un local professionnel.','Publish a listing →':'Publier une annonce →','Privacy':'Confidentialité','Terms':'Conditions','Contact':'Contact','No country matches your search.':'Aucun pays ne correspond à votre recherche.','Loading listings…':'Chargement des annonces…'};
 
@@ -201,7 +201,7 @@ Object.assign(window.__ppUI_FR,{
 "East Africa":"Afrique de l’Est","Southern Africa":"Afrique australe"
 });
 const PP_COUNTRY_FR={"Algeria":"Algérie","Benin":"Bénin","Burkina Faso":"Burkina Faso","Cabo Verde":"Cap-Vert","Central African Republic":"République centrafricaine","Republic of the Congo":"République du Congo","DR Congo":"République démocratique du Congo","Côte d’Ivoire":"Côte d’Ivoire","Egypt":"Égypte","Equatorial Guinea":"Guinée équatoriale","The Gambia":"Gambie","Guinea":"Guinée","Guinea-Bissau":"Guinée-Bissau","Ivory Coast":"Côte d’Ivoire","Libya":"Libye","Madagascar":"Madagascar","Mauritania":"Mauritanie","Mauritius":"Maurice","Morocco":"Maroc","Niger":"Niger","Nigeria":"Nigéria","São Tomé and Príncipe":"São Tomé-et-Príncipe","Sierra Leone":"Sierra Leone","South Africa":"Afrique du Sud","South Sudan":"Soudan du Sud","Sudan":"Soudan","Tanzania":"Tanzanie","Tunisia":"Tunisie","Uganda":"Ouganda","Zambia":"Zambie","Zimbabwe":"Zimbabwe","Cameroon":"Cameroun","Chad":"Tchad","Comoros":"Comores","Djibouti":"Djibouti","Eritrea":"Érythrée","Eswatini":"Eswatini","Ethiopia":"Éthiopie","Gabon":"Gabon","Ghana":"Ghana","Kenya":"Kenya","Lesotho":"Lesotho","Liberia":"Libéria","Malawi":"Malawi","Mali":"Mali","Mozambique":"Mozambique","Namibia":"Namibie","Rwanda":"Rwanda","Senegal":"Sénégal","Somalia":"Somalie","Togo":"Togo","Botswana":"Botswana","Burundi":"Burundi","Angola":"Angola"};
-function ppTranslateCountry(name){if(window.__ppLanguage!=='fr')return name;const item=AFRICAN_COUNTRIES.find(x=>x[1]===name);if(!item)return name;try{return PP_COUNTRY_FR[name]||new Intl.DisplayNames(['fr'],{type:'region'}).of(item[0])||name}catch{return PP_COUNTRY_FR[name]||name}}
+function ppTranslateCountry(name){if(window.__ppLanguage!=='fr')return name;const item=window.__ppAfricanCountries.find(x=>x[1]===name);if(!item)return name;try{return PP_COUNTRY_FR[name]||new Intl.DisplayNames(['fr'],{type:'region'}).of(item[0])||name}catch{return PP_COUNTRY_FR[name]||name}}
 
 
 /* PP_BILINGUAL_COMPLETION_V2 — labels, dialogs, validation and dynamic messages */
@@ -311,8 +311,8 @@ Object.assign(window.__ppUI_FR,{
 
 function ppTranslate(value){
  if(Object.prototype.hasOwnProperty.call(window.__ppUI_FR,value))return window.__ppUI_FR[value];
- if(window.__ppLanguage==='fr'&&typeof AFRICAN_COUNTRIES!=='undefined'){
-  const country=AFRICAN_COUNTRIES.find(x=>x[1]===value);
+ if(window.__ppLanguage==='fr'&&typeof window.__ppAfricanCountries!=='undefined'){
+  const country=window.__ppAfricanCountries.find(x=>x[1]===value);
   if(country){const localized=PP_COUNTRY_FR[value]||(()=>{try{return new Intl.DisplayNames(['fr'],{type:'region'}).of(country[0])}catch{return value}})();if(localized)return localized;}
  }
  const keys=Object.keys(window.__ppUI_FR).filter(k=>k.length>2).sort((a,b)=>b.length-a.length);
@@ -363,9 +363,9 @@ function renderRegions(){
  const host=document.getElementById('regionGrid');if(!host)return;
  const term=(document.getElementById('directoryCountrySearch')?.value||'').trim().toLowerCase();
  const groups=AFRICAN_REGIONS.map(region=>{
-  const matched=region.codes.filter(code=>{const item=AFRICAN_COUNTRIES.find(x=>x[0]===code);return item&&(!selectedCountryCode||code===selectedCountryCode)&&(!term||item[1].toLowerCase().includes(term)||code.toLowerCase()===term)});
+  const matched=region.codes.filter(code=>{const item=window.__ppAfricanCountries.find(x=>x[0]===code);return item&&(!selectedCountryCode||code===selectedCountryCode)&&(!term||item[1].toLowerCase().includes(term)||code.toLowerCase()===term)});
   if(!matched.length)return '';
-  const countries=matched.map(code=>{const item=AFRICAN_COUNTRIES.find(x=>x[0]===code);return '<button class="country-link" type="button" onclick="browseCountry(&quot;'+code+'&quot;)">'+esc(item[1])+'</button>'}).join('');
+  const countries=matched.map(code=>{const item=window.__ppAfricanCountries.find(x=>x[0]===code);return '<button class="country-link" type="button" onclick="browseCountry(&quot;'+code+'&quot;)">'+esc(item[1])+'</button>'}).join('');
   return '<article class="region-card"><div class="region-heading"><h3>'+esc(region.name)+'</h3><span>'+matched.length+' '+(matched.length===1?'country':'countries')+'</span></div><p>'+esc(region.note)+'</p><div class="country-links">'+countries+'</div></article>';
  }).filter(Boolean);
  host.innerHTML=groups.join('')||'<div class="empty">No country matches your search.</div>';
@@ -374,7 +374,7 @@ function renderRegions(){
 function clearCountrySelection(){selectedCountryCode='';const a=document.getElementById('countrySearch');if(a)a.value='';const b=document.getElementById('directoryCountrySearch');if(b)b.value='';const c=document.getElementById('country');if(c)c.value='';renderRegions();load();}
 
 function browseCountry(code){hideCountryPicker();
- selectedCountryCode=code;const item=AFRICAN_COUNTRIES.find(x=>x[0]===code);
+ selectedCountryCode=code;const item=window.__ppAfricanCountries.find(x=>x[0]===code);
  const country=document.getElementById('country');if(country)country.value=code;
  const input=document.getElementById('countrySearch');if(input&&item)input.value=item[1];
  const directory=document.getElementById('directoryCountrySearch');if(directory)directory.value='';
@@ -383,11 +383,11 @@ function browseCountry(code){hideCountryPicker();
  renderRegions();load();const listings=document.getElementById('listings');if(listings)listings.scrollIntoView({behavior:'smooth'});
 }
 
-function currencyForCountry(code){return (AFRICAN_COUNTRIES.find(x=>x[0]===code)||[])[2]||'USD'}
+function currencyForCountry(code){return (window.__ppAfricanCountries.find(x=>x[0]===code)||[])[2]||'USD'}
 function renderCountryPicker(term=''){
  const host=document.getElementById('countryPicker');if(!host)return;
  const q=String(term||'').trim().toLocaleLowerCase();
- const items=AFRICAN_COUNTRIES.filter(x=>!q||x[1].toLocaleLowerCase().includes(q)||x[0].toLowerCase()===q);
+ const items=window.__ppAfricanCountries.filter(x=>!q||x[1].toLocaleLowerCase().includes(q)||x[0].toLowerCase()===q);
  host.innerHTML=items.map(x=>'<button type="button" role="option" onclick="browseCountry(&quot;'+x[0]+'&quot;)" aria-label="'+esc(x[1])+'">'+esc(ppTranslateCountry(x[1]))+'</button>').join('')||'<div class="muted" style="padding:10px;font-size:12px">No country found.</div>';
 }
 function showCountryPicker(){
@@ -404,10 +404,10 @@ function hideCountryPicker(){
  if(host)host.classList.add('hidden');if(input)input.setAttribute('aria-expanded','false');
 }
 function populateCountries(){
- const opts='<option value="">All African countries</option>'+AFRICAN_COUNTRIES.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');const s=document.getElementById('country');if(s)s.innerHTML=opts;
- const dl=document.getElementById('africanCountryOptions');if(dl)dl.innerHTML=AFRICAN_COUNTRIES.map(x=>'<option value="'+esc(x[1])+'"></option>').join('');
- const input=document.getElementById('countrySearch');if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('change',()=>{const x=AFRICAN_COUNTRIES.find(v=>v[1].toLowerCase()===input.value.trim().toLowerCase()||v[0].toLowerCase()===input.value.trim().toLowerCase());if(x)browseCountry(x[0]);else{selectedCountryCode='';if(s)s.value='';renderRegions();}});}
- const p=document.getElementById('publishCountry');if(p)p.innerHTML=AFRICAN_COUNTRIES.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
+ const opts='<option value="">All African countries</option>'+window.__ppAfricanCountries.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');const s=document.getElementById('country');if(s)s.innerHTML=opts;
+ const dl=document.getElementById('africanCountryOptions');if(dl)dl.innerHTML=window.__ppAfricanCountries.map(x=>'<option value="'+esc(x[1])+'"></option>').join('');
+ const input=document.getElementById('countrySearch');if(input&&!input.dataset.bound){input.dataset.bound='1';input.addEventListener('change',()=>{const x=window.__ppAfricanCountries.find(v=>v[1].toLowerCase()===input.value.trim().toLowerCase()||v[0].toLowerCase()===input.value.trim().toLowerCase());if(x)browseCountry(x[0]);else{selectedCountryCode='';if(s)s.value='';renderRegions();}});}
+ const p=document.getElementById('publishCountry');if(p)p.innerHTML=window.__ppAfricanCountries.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
 }
 async function loadFxRates(){try{const r=await fetch('https://open.er-api.com/v6/latest/USD');if(!r.ok)throw Error('FX request failed');const d=await r.json();if(d.result!=='success'||!d.rates)throw Error('FX feed unavailable');fxRates=d.rates;fxUpdated=d.time_last_update_utc||null;const freshness=document.getElementById('fxFreshness');if(freshness)freshness.textContent='Exchange rates last updated: '+fxUpdated+'. ';load();}catch(e){console.warn('GCV conversion temporarily unavailable',e)}}
 function gcvValue(amount,currency){const rate=fxRates[currency];if(!Number.isFinite(Number(amount))||!rate||!Number.isFinite(rate))return null;return Number(amount)/rate/GCV_USD_PER_PI}
@@ -465,7 +465,7 @@ function detail(id){
  const l=rows.find(x=>x.id===id)||samples.find(x=>x.id===id);if(!l)return;
  const pics=(l.listing_images||[]).slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)).map(x=>db.storage.from('listing-images').getPublicUrl(x.storage_path).data.publicUrl).filter(Boolean);
  if(!pics.length)pics.push(l.image_url||image(l));
- const country=(AFRICAN_COUNTRIES||[]).find(x=>x[0]===l.country_code),location=[l.locality,l.commune,l.district,l.region,l.neighborhood,l.city,country?.[1]].filter(Boolean).map(esc).join(', '),rent=l.transaction_type==='rent',land=l.property_type==='land';
+ const country=(window.__ppAfricanCountries||[]).find(x=>x[0]===l.country_code),location=[l.locality,l.commune,l.district,l.region,l.neighborhood,l.city,country?.[1]].filter(Boolean).map(esc).join(', '),rent=l.transaction_type==='rent',land=l.property_type==='land';
  const facts=land?[['Land area',areaText(l)],['Price per hectare',l.area_m2?fmt(Number(l.price)/(Number(l.area_m2)/10000),l.currency||'XOF'):'—'],['Water access',l.water_access?l.water_access.replace('_',' '):'Not specified']]:[['Bedrooms',l.bedrooms??'—'],['Bathrooms',l.bathrooms??'—'],['Area',areaText(l)]];
  const thumbs=pics.length>1?'<div class="detail-thumbs">'+pics.map((p,i)=>'<button type="button" class="detail-thumb '+(i===0?'active':'')+'" data-src="'+esc(p)+'" onclick="setDetailImage(this.dataset.src,this)" aria-label="View photo '+(i+1)+'"><img loading="lazy" src="'+esc(p)+'" alt="Property photo '+(i+1)+'"></button>').join('')+'</div>':'';
  const gallery='<div class="detail-gallery"><div style="position:relative"><img id="detailHero" class="detail-hero" src="'+esc(pics[0])+'" alt="'+esc(l.title)+'"><span class="tag">'+(rent?'For rent':'For sale')+'</span></div>'+thumbs+'</div>';
@@ -590,7 +590,7 @@ function publish(){if(!window.__ppSession){requirePiAuth(publish);return}
  <div class="full"><label><input name="authority" type="checkbox" required style="width:auto"> I confirm I am authorised to publish this property and its photos.</label></div>
  <div class="full actions"><button type="button" class="btn light" onclick="close()">Cancel</button><button class="btn gold" type="submit">Submit for review</button></div></form>`;
  modal('Publish a property',markup);
- const p=document.getElementById('publishCountry');p.innerHTML=AFRICAN_COUNTRIES.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
+ const p=document.getElementById('publishCountry');p.innerHTML=window.__ppAfricanCountries.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
  updatePriceCurrency();toggleLandFields();document.getElementById('pf').onsubmit=submit;
 }
 function toggleLandFields(){const t=document.getElementById('publishType'),box=document.getElementById('landFields'),isLand=!!t&&t.value==='land';if(box)box.classList.toggle('hidden',!isLand);const area=document.querySelector('#pf [name=area_value]'),locality=document.querySelector('#pf [name=locality]');if(area)area.required=isLand;if(locality)locality.required=isLand;}
