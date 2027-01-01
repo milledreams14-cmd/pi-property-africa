@@ -524,11 +524,15 @@ async function signIn(){
     gesture. Do not await SDK initialization here: even an already-resolved
     Promise yields the click activation before the native Pi permission bridge. */
  const pi=window.Pi;
- if(!window.__ppPiSdkState.ready||!pi||typeof pi.authenticate!=='function'){
-  authMsg('Pi connection is still initializing. Wait a moment, then tap “Sign in with Pi” again.');
+ if(!pi||typeof pi.authenticate!=='function'){
+  const detail=window.__ppPiSdkBootError||'The Pi SDK authentication method is not available in this Pi Browser session.';
+  authMsg('Pi SDK unavailable: '+detail+' Reload PiProperty Africa inside Pi Browser and retry.');
   if(button){button.disabled=false;button.textContent='Se connecter avec Pi'}
   return;
  }
+ /* Pi.init is started during page boot. If the SDK exposes authenticate(),
+    invoke it directly from this click rather than blocking on a readiness flag
+    that can remain stale even though the native bridge is available. */
  window.__ppPiAuthBusy=true;
  if(button){button.disabled=true;button.textContent='Connecting…'}
  let authStage='Pi.authenticate() — Pi Browser authorization';
