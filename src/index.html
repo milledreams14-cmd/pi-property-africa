@@ -520,29 +520,22 @@ async function signIn(){
  if(window.__ppSession)return;
  if(window.__ppPiAuthBusy){authMsg('Pi authentication is already running. Please wait for the current request to finish.');return}
  const button=document.getElementById('piLoginBtn');
- /* Pi requires authenticate() to be invoked directly inside the Pioneer click
-    gesture. Do not await SDK initialization here: even an already-resolved
-    Promise yields the click activation before the native Pi permission bridge. */
- const pi=window.Pi;
- if(!pi||typeof pi.authenticate!=='function'){
-  const detail=window.__ppPiSdkBootError||'The Pi SDK authentication method is not available in this Pi Browser session.';
-  authMsg('Pi SDK unavailable: '+detail+' Reload PiProperty Africa inside Pi Browser and retry.');
-  if(button){button.disabled=false;button.textContent='Se connecter avec Pi'}
-  return;
- }
- /* Pi.init is started during page boot. If the SDK exposes authenticate(),
-    invoke it directly from this click rather than blocking on a readiness flag
-    that can remain stale even though the native bridge is available. */
  window.__ppPiAuthBusy=true;
- if(button){button.disabled=true;button.textContent='Connecting…'}
- let authStage='Pi.authenticate() — Pi Browser authorization';
- authMsg('Step 1/4 · Pi connection ready. Requesting your Pi username permission…');
+ if(button){button.disabled=true;button.textContent='Initialisation de Pi…'}
+ let authStage='Pi.init() — SDK initialization';
+ authMsg('Step 1/4 · Initialisation sécurisée du SDK Pi…');
  try{
-  authMsg('Step 2/4 · Opening the native Pi authorization request…');
-  authMsg('Step 3/4 · Approve the Pi permission popup to continue.');
+  /* Pi's documented contract requires init() to finish before authenticate().
+     The page boot and this click share initializePiSdk()'s single in-flight promise. */
+  const pi=await initializePiSdk();
+  if(!pi||pi!==window.Pi||!window.__ppPiSdkState.ready||typeof pi.authenticate!=='function'){
+   throw new Error(window.__ppPiSdkBootError||'Pi.init did not complete successfully. Reload this app inside Pi Browser and retry.');
+  }
+  authStage='Pi.authenticate() — Pi Browser authorization';
+  if(button)button.textContent='Ouverture de Pi…';
+  authMsg('Step 2/4 · SDK Pi initialisé. Demande de permission pour votre nom Pi…');
+  authMsg('Step 3/4 · Validez la demande d’autorisation dans Pi Browser.');
   let authTimer;
-  /* Invoke synchronously before the first await so Pi Browser retains the
-     native user-activation context required to display its consent popup. */
   const authPromise=pi.authenticate(['username'],payment=>{console.warn('[Pi auth] Incomplete payment callback detected',Boolean(payment?.identifier))});
   const auth=await Promise.race([
    authPromise,
