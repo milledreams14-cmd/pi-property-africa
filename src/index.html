@@ -522,9 +522,11 @@ async function signIn(){
  window.__ppPiAuthBusy=true;
  const button=document.getElementById('piLoginBtn');
  if(button){button.disabled=true;button.textContent='Connecting…'}
+ let authStage='Pi SDK initialization';
  authMsg('Step 1/4 · Loading the Pi Browser connection…');
  try{
   const pi=await initializePiSdk();
+  authStage='Pi.authenticate() — Pi Browser authorization';
   authMsg('Step 2/4 · Pi SDK detected. Initializing production authentication…');
   authMsg('Step 3/4 · Requesting your Pi username permission. Approve the Pi popup if it appears.');
   let authTimer;
@@ -533,6 +535,7 @@ async function signIn(){
    new Promise((_,reject)=>{authTimer=setTimeout(()=>reject(new Error('Pi authentication timed out after 45 seconds.')),45000)})
   ]).finally(()=>clearTimeout(authTimer));
   if(!auth||!auth.accessToken)throw new Error('Pi returned no access token. The permission request may have been cancelled or refused.');
+  authStage='Supabase Edge Function — verify Pi access token';
   authMsg('Step 4/4 · Pi identity received. Verifying it securely with Pi and creating your account session…');
   const controller=new AbortController(),requestTimer=setTimeout(()=>controller.abort(),20000);let response;
   try{response=await fetch(URL+'/functions/v1/verify-pi-user',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({accessToken:auth.accessToken}),signal:controller.signal})}
@@ -541,12 +544,13 @@ async function signIn(){
   let data={};try{data=await response.json()}catch{}
   if(!response.ok)throw new Error(data.error||('Pi verification server returned HTTP '+response.status));
   if(!data.token_hash)throw new Error('Pi identity was verified, but Supabase did not return a secure session token.');
+  authStage='Supabase Auth — create application session';
   const verified=await db.auth.verifyOtp({token_hash:data.token_hash,type:'magiclink'});
   if(verified.error)throw new Error('Pi identity verified, but account session creation failed: '+verified.error.message);
   window.__ppSession=verified.data.session;await getProfile();
   if(!window.__ppSession)throw new Error('The secure account session could not be established.');
   nav();authMsg('Connected successfully with Pi as @'+(profile?.pi_username||data.username||auth.user?.username||'Pioneer'));load();if(window.__ppPiSdkState.pendingAction){const next=window.__ppPiSdkState.pendingAction;window.__ppPiSdkState.pendingAction=null;Promise.resolve().then(()=>next()).catch(error=>{console.error('[PiProperty action] Resume failed:',error);msg(error?.message||'The requested action could not be opened.')})}
- }catch(x){console.error('Pi sign-in error:',x);authMsg('Pi authentication stopped: '+(x?.message||'unknown error')+' · Tap “Sign in with Pi” to retry after checking Pi Browser.')}
+ }catch(x){console.error('Pi sign-in error at stage '+authStage+':',x);authMsg('Pi authentication stopped at '+authStage+': '+(x?.message||'unknown error')+' · Tap “Sign in with Pi” to retry after checking Pi Browser.')}
  finally{window.__ppPiAuthBusy=false;if(button){button.disabled=false;button.textContent=window.__ppSession?'@'+(profile?.pi_username||'Pi user'):'Se connecter avec Pi'}}
 }
 async function getProfile(){if(!window.__ppSession)return;const userId=window.__ppSession.user.id;const r=await db.from('profiles').select('*').eq('id',userId).maybeSingle();if(window.__ppSession?.user?.id===userId)profile=r.data;return r.data}
