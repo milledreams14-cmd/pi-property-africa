@@ -46,6 +46,8 @@ Deno.serve(async (req: Request) => {
     });
     const safeUid = pioneer.uid.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
     if (!safeUid) return reply({ error: "Invalid Pi identity" }, 502);
+    const adminUids = new Set((Deno.env.get("PI_ADMIN_UIDS") || "").split(",").map((uid) => uid.trim()).filter(Boolean));
+    const isPiAdmin = adminUids.has(pioneer.uid);
     const email = `pi_${safeUid}@accounts.pi-property.africa`;
 
     const byPiUid = await admin.from("profiles").select("id").eq("pi_uid", pioneer.uid).maybeSingle();
@@ -85,6 +87,7 @@ Deno.serve(async (req: Request) => {
         pi_uid: pioneer.uid,
         pi_username: pioneer.username,
         full_name: pioneer.username,
+        ...(isPiAdmin ? { role: "admin" } : {}),
         updated_at: new Date().toISOString(),
       }).eq("id", userId);
       if (updatedProfile.error) return reply({ error: "Could not update the Pi profile" }, 503);
@@ -94,7 +97,7 @@ Deno.serve(async (req: Request) => {
         pi_uid: pioneer.uid,
         pi_username: pioneer.username,
         full_name: pioneer.username,
-        role: pioneer.username.toLowerCase() === "evrardboss" ? "admin" : "member",
+        role: isPiAdmin ? "admin" : "member",
       });
       if (insertedProfile.error) return reply({ error: "Could not create the Pi profile" }, 503);
     }

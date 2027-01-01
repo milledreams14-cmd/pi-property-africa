@@ -1,26 +1,34 @@
 # PiProperty Africa
 
-African real-estate marketplace powered by Pi Network.
+PiProperty Africa is a Pi-authenticated property discovery and enquiry app for urban and rural listings across African countries.
 
 ## Live references
 - Pi Browser application: https://propertyafrica4346.pinet.com
 - Public web application: https://propertyafrique.vercel.app
 - Supabase project: https://supabase.com/dashboard/project/urokmwermscderevzlyd
 
-## Recovery and deployment
+## Vercel
 
-The Vercel project must use this repository root as its Root Directory. There is no build step: [vercel.json](vercel.json) sets the static output directory to `src`, where [index.html](src/index.html) is the actual application entry point. Vercel then serves it at `/`. A project setting that points the Root Directory at `src` would make that output path incorrect.
+Keep the Vercel Root Directory at the repository root. The project has no build step. vercel.json publishes src, which contains the application entry point and static privacy and terms pages. Root paths such as /privacy.html and /terms.html therefore resolve from that output directory.
 
-The browser authentication flow is user initiated. The page loads and initializes Pi SDK in Mainnet mode (`sandbox: false`); pressing **Sign in with Pi** calls `Pi.authenticate(['username'])`. The access token goes to `verify-pi-user`, which checks it against Pi's `/v2/me`, creates or finds the Supabase user/profile, and returns a one-time magic-link token hash. The browser exchanges that hash with `verifyOtp` and displays the verified Pioneer username. The Pi app ID and registered URLs remain configured in Pi Developer Portal.
+Run the dependency-free repository checks with node scripts/verify.mjs. The checks parse every inline browser script, verify static output paths and exercise key Pi, listing and session contracts. They do not replace a live Pi Browser test.
 
-This repository still has no database migrations or schema definitions, so table policies and the deployed Supabase function configuration cannot be established from Git alone. Verify those against the Supabase project before production deployment. The browser's publishable key is public by design; service-role and Pi API credentials must remain in Supabase secrets.
+## Pi authentication
 
-## Supabase Edge Function
-Function: `verify-pi-user`
+Sign-in is user initiated. The browser loads Pi SDK 2.0 in Mainnet mode (sandbox: false) and then calls Pi.authenticate(['username']). It sends the resulting access token to verify-pi-user; that Edge Function verifies the identity against Pi's /v2/me, creates or finds the Supabase user and profile, and returns a one-time magic-link hash. The browser exchanges the hash with verifyOtp and uses the resulting Supabase session.
 
-Required server secrets:
-- `SUPABASE_URL` (normally injected by Supabase)
-- `SUPABASE_SERVICE_ROLE_KEY`
+The Pi app ID and allowed URLs are managed in Pi Developer Portal and must not be changed as part of a repository deployment.
 
-Never put the service-role key or Pi API credentials in frontend code or commit
-secrets to this repository.
+## Supabase functions and secrets
+
+- verify-pi-user checks the Pi access token server-side and requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+- admin-moderate validates a Supabase bearer session, checks the authenticated profile's Pi UID against PI_ADMIN_UIDS, then loads private moderation queues or changes listing/document status. Set PI_ADMIN_UIDS as a Supabase Edge Function secret to a comma-separated list of exact Pi UIDs. Do not put it in frontend files.
+- The frontend's Supabase publishable key is public by design. Never put the service-role key or Pi API credentials in browser code or Git.
+
+## Data and deployment limits
+
+The repository does not contain the live database schema, migrations, RLS policies or Storage policies. Owner listing, enquiry, favorite and upload flows depend on those deployed policies and have not been verified against the Supabase project. Admin mutations are checked in admin-moderate; private document access still depends on the configured private bucket and Storage policies. Do not claim the live workflows work until they are verified against the deployed schema and a real signed-in Pi account.
+
+## Pi Next submission preparation
+
+The official final submission deadline is Wednesday, 6 January 2027 at 07:59 UTC (Tuesday, 5 January at 11:59 PM Pacific). See [the official Pi Next page](https://minepi.com/pi-next/) and [submission checklist](docs/hackathon-submission.md). The submission requires all team members to register, one app submission per team, a public demo video of at most three minutes, preview images, an accurate English description, an English app name, a compliant logo, PiNet integration and a privacy policy.
