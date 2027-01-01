@@ -180,7 +180,7 @@ Object.assign(window.__ppUI_FR,{
 "The secure account session could not be established.":"La session sécurisée du compte n’a pas pu être établie.",
 "Connected successfully with Pi as @":"Connexion Pi réussie en tant que @",
 "Connected with Pi. Click to sign out.":"Connecté avec Pi. Cliquez pour vous déconnecter.",
-"Initial session lookup:":"Recherche initiale de session :","Starting Pi authentication…":"Démarrage de l’authentification Pi…",
+"Initial session lookup:":"Recherche initiale de window.__ppSession :","Starting Pi authentication…":"Démarrage de l’authentification Pi…",
 "Location not supplied":"Localisation non renseignée","Not verified":"Non vérifié","Pending review":"En attente d’examen",
 "Not funded":"Non financé","Declared by seller":"Déclaré par le vendeur","Not specified":"Non précisé",
 "Water not specified":"Accès à l’eau non précisé","No description provided.":"Aucune description fournie.",
@@ -265,7 +265,7 @@ Object.assign(window.__ppUI_FR,{
  "Search a country…":"Rechercher un pays…",
  "Send message":"Envoyer le message",
  "Incomplete Pi payment callback":"Retour de paiement Pi incomplet",
- "Initial session lookup:":"Recherche initiale de session :",
+ "Initial session lookup:":"Recherche initiale de window.__ppSession :",
  "South Africa":"Afrique du Sud",
  "South Sudan":"Soudan du Sud",
  "Pi SDK loaded without its authentication methods.":"Le SDK Pi est chargé, mais ses fonctions d’authentification sont indisponibles.",
@@ -431,7 +431,7 @@ function areaText(l){if(!l.area_m2)return 'Area not specified';const m2=Number(l
 function locationText(l){return [l.locality,l.commune,l.district,l.region,l.neighborhood,l.city].filter(Boolean).join(', ')}
 function card(l){const land=l.property_type==='land',ha=land&&l.area_m2?Number(l.area_m2)/10000:null,perHa=ha&&ha>0?Number(l.price)/ha:null;return '<article class="card"><div class="photo"><img loading="lazy" src="'+image(l)+'" alt="Property"><span class="tag">'+(l.transaction_type==='rent'?'For rent':'For sale')+'</span>'+(l.sample?'<span class="tag" style="left:auto;right:10px;background:#fff0cf">Sample</span>':'')+'</div><div class="body"><div class="price">'+fmt(l.price,l.currency||'XOF')+(l.transaction_type==='rent'?' <small>/ month</small>':'')+' '+gcvLabel(l.price,l.currency||'XOF')+'</div><h3>'+esc(l.title)+'</h3><div class="meta">⌖ '+esc(locationText(l)||'Location to be confirmed')+' · '+esc(propertyLabel(l))+'</div><div class="stats">'+(land?'<span>'+esc(areaText(l))+'</span><span>'+(l.water_access?esc(l.water_access.replace('_',' ')):'Water not specified')+'</span><span>'+(perHa?fmt(perHa,l.currency||'XOF')+'/ha':'Price/ha —')+'</span>':'<span>'+(l.bedrooms??'—')+' beds</span><span>'+(l.bathrooms??'—')+' baths</span><span>'+esc(areaText(l))+'</span>')+'</div><div class="cardfoot"><span class="pill">'+(l.verification_status==='verified'?'✓ Documents reviewed':l.verification_status==='pending'?'Review pending':l.sample?'Illustrative sample':'Unverified')+'</span><button class="btn light small" onclick="detail(\''+l.id+'\')">Details →</button></div></div></article>'}
 async function load(){
- let q=db.from('listings').select('*,listing_images(*)').eq('status','published').order('published_at',{ascending:false}).limit(60);
+ let q=db.from('listings').select('*,listing_images(*)').eq('status','published').order('published_at',{ascending:false});
  const t=document.getElementById('type').value,k=document.getElementById('kind').value,c=document.getElementById('city').value.trim(),b=Number(document.getElementById('budget').value),country=document.getElementById('country')?.value||'',landSubtype=document.getElementById('landSubtype')?.value||'',region=(document.getElementById('regionFilter')?.value||'').trim(),minHa=Number(document.getElementById('minAreaHa')?.value||0),maxPerHa=Number(document.getElementById('maxPriceHa')?.value||0),water=document.getElementById('waterFilter')?.value||'';
  const f=filter||t;if(f==='sale'||f==='rent')q=q.eq('transaction_type',f);else if(f)q=q.eq('property_type',f);
  if(t&&filter==='')q=q.eq('transaction_type',t);if(k)q=q.eq('property_type',k);if(country)q=q.eq('country_code',country);
@@ -450,7 +450,14 @@ async function load(){
   document.getElementById('count').textContent='Illustrative examples only — no real property offers are represented. Live database response unavailable.';
  };
  try{
-  result=await Promise.race([q,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Listings request timed out after 7 seconds.')),12000))]);
+  const pageSize=200,all=[];
+  while(all.length<5000){
+   const page=await Promise.race([q.range(all.length,all.length+pageSize-1),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Listings request timed out after 12 seconds.')),12000))]);
+   if(page.error)throw page.error;
+   all.push(...(page.data||[]));
+   if((page.data||[]).length<pageSize)break;
+  }
+  result={data:all,error:null};if(all.length>=5000)console.warn('[PiProperty listings] Search result capped at 5000 rows.');
  }catch(requestError){showFallback(requestError);return}
  const {data,error}=result;
  if(error){showFallback(error);return}
@@ -542,7 +549,7 @@ async function signIn(){
  }catch(x){console.error('Pi sign-in error:',x);authMsg('Pi authentication stopped: '+(x?.message||'unknown error')+' · Tap “Sign in with Pi” to retry after checking Pi Browser.')}
  finally{window.__ppPiAuthBusy=false;if(button){button.disabled=false;button.textContent=window.__ppSession?'@'+(profile?.pi_username||'Pi user'):'Se connecter avec Pi'}}
 }
-async function getProfile(){if(!window.__ppSession)return;let r=await db.from('profiles').select('*').eq('id',window.__ppSession.user.id).maybeSingle();profile=r.data}
+async function getProfile(){if(!window.__ppSession)return;const userId=window.__ppSession.user.id;const r=await db.from('profiles').select('*').eq('id',userId).maybeSingle();if(window.__ppSession?.user?.id===userId)profile=r.data;return r.data}
 function nav(){
  const login=document.getElementById("piLoginBtn");if(login)login.classList.toggle("hidden",!!window.__ppSession);
  const links=document.querySelector('.navlinks');if(!links)return;
@@ -557,7 +564,7 @@ function nav(){
  }else{if(userBtn)userBtn.remove();if(d)d.remove();if(a)a.remove()}
 }
 async function logout(){await db.auth.signOut();window.__ppSession=null;profile=null;nav();msg('Signed out');load()}
-function publish(){if(!window.__ppSession){requirePiAuth(publish);return}
+function publish(existing=null){if(!window.__ppSession){requirePiAuth(()=>publish(existing));return}
  const markup=`<div class="notice">Listings are reviewed before publication. Rural and remote locations are welcome: city is optional for land. Only declare documents you actually hold; document declarations are not legal verification.</div>
  <form id="pf" class="form">
  <div class="full"><label>Property title *</label><input name="title" required maxlength="110" placeholder="5 hectares of farmland near [village]"></div>
@@ -589,41 +596,73 @@ function publish(){if(!window.__ppSession){requirePiAuth(publish);return}
  <div class="full"><label>Description *</label><textarea name="description" required minlength="30" placeholder="Describe the property, access, boundaries, nearby services and any important conditions."></textarea></div>
  <div class="full"><label><input name="authority" type="checkbox" required style="width:auto"> I confirm I am authorised to publish this property and its photos.</label></div>
  <div class="full actions"><button type="button" class="btn light" onclick="close()">Cancel</button><button class="btn gold" type="submit">Submit for review</button></div></form>`;
- modal('Publish a property',markup);
- const p=document.getElementById('publishCountry');p.innerHTML=window.__ppAfricanCountries.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
- updatePriceCurrency();toggleLandFields();document.getElementById('pf').onsubmit=submit;
+ modal(existing?.id?'Edit property':'Publish a property',markup);
+ const country=document.getElementById('publishCountry');country.innerHTML=window.__ppAfricanCountries.map(x=>'<option value="'+x[0]+'" '+(x[0]==='BJ'?'selected':'')+'>'+x[1]+' · '+x[2]+'</option>').join('');
+ const form=document.getElementById('pf');
+ if(existing){
+  const values={title:existing.title,transaction_type:existing.transaction_type,property_type:existing.property_type,price:existing.price,country_code:existing.country_code,city:existing.city,neighborhood:existing.neighborhood,area_value:existing.area_m2,area_unit:'m2',bedrooms:existing.bedrooms,bathrooms:existing.bathrooms,description:existing.description,land_subtype:existing.land_subtype,region:existing.region,district:existing.district,commune:existing.commune,locality:existing.locality,land_use:existing.land_use,water_access:existing.water_access,road_access:existing.road_access,electricity_available:existing.electricity_available===null?'':String(existing.electricity_available),zoning_status:existing.zoning_status,document_status:existing.document_status||'not_declared',gps_latitude:existing.gps_latitude,gps_longitude:existing.gps_longitude};
+  for(const [name,value] of Object.entries(values))if(value!==null&&value!==undefined&&form.elements[name])form.elements[name].value=value;
+ }
+ updatePriceCurrency();toggleLandFields();form.onsubmit=existing?.id?e=>updateListing(e,existing.id):submit;
+ const submitButton=form.querySelector('button[type=submit]');if(submitButton)submitButton.textContent=existing?.id?'Save changes for review':'Submit for review';
 }
 function toggleLandFields(){const t=document.getElementById('publishType'),box=document.getElementById('landFields'),isLand=!!t&&t.value==='land';if(box)box.classList.toggle('hidden',!isLand);const area=document.querySelector('#pf [name=area_value]'),locality=document.querySelector('#pf [name=locality]');if(area)area.required=isLand;if(locality)locality.required=isLand;}
 function toggleLandSearch(){const k=document.getElementById('kind'),box=document.getElementById('landSearchExtra');if(box)box.classList.toggle('hidden',!k||k.value!=='land');}
 function toggleAdvancedSearch(){const box=document.getElementById('advancedSearch'),btn=document.getElementById('advancedToggle');if(!box||!btn)return;const opening=box.classList.contains('hidden');box.classList.toggle('hidden',!opening);btn.setAttribute('aria-expanded',String(opening));btn.innerHTML=opening?'Fewer filters <span>−</span>':'More filters <span>＋</span>';}
 function updatePriceCurrency(){const c=document.getElementById('publishCountry')?.value||'BJ';const l=document.getElementById('priceLabel');if(l)l.textContent='Price ('+currencyForCountry(c)+') *';}
-async function submit(e){
- e.preventDefault();const f=e.target,d=new FormData(f),v=Object.fromEntries(d.entries());
+function listingPayload(v){
  const isLand=v.property_type==='land',areaValue=Number(v.area_value||0),areaM2=areaValue>0?areaValue*(v.area_unit==='ha'?10000:1):null;
- if(isLand&&!v.locality.trim()){msg('Please enter the village or locality for this land.');return}
+ if(isLand&&!v.locality.trim())throw new Error('Please enter the village or locality for this land.');
  const p={owner_id:window.__ppSession.user.id,title:v.title,description:v.description,transaction_type:v.transaction_type,property_type:v.property_type,price:Number(v.price),currency:currencyForCountry(v.country_code),country_code:v.country_code,city:v.city?.trim()||null,neighborhood:v.neighborhood||null,bedrooms:v.bedrooms===''?null:Number(v.bedrooms),bathrooms:v.bathrooms===''?null:Number(v.bathrooms),area_m2:areaM2,status:'pending_review'};
- if(isLand){Object.assign(p,{land_subtype:v.land_subtype,region:v.region||null,district:v.district||null,commune:v.commune||null,locality:v.locality||null,land_use:v.land_use||null,water_access:v.water_access||null,road_access:v.road_access||null,electricity_available:v.electricity_available===''?null:v.electricity_available==='true',zoning_status:v.zoning_status||null,document_status:v.document_status||'not_declared',gps_latitude:v.gps_latitude===''?null:Number(v.gps_latitude),gps_longitude:v.gps_longitude===''?null:Number(v.gps_longitude)});}
- const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Submitting…';
- const r=await db.from('listings').insert(p).select().single();
- if(r.error){msg(r.error.message);btn.disabled=false;btn.textContent='Submit for review';return}
- const files=f.elements.photos.files;let failed=0;
- for(let i=0;i<Math.min(files.length,8);i++){const file=files[i];if(file.size>8*1024*1024){failed++;continue}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=window.__ppSession.user.id+'/'+r.data.id+'/'+crypto.randomUUID()+'.'+ext;const up=await db.storage.from('listing-images').upload(path,file,{contentType:file.type});if(!up.error)await db.from('listing_images').insert({listing_id:r.data.id,storage_path:path,alt_text:v.title,sort_order:i});else failed++}
- close();msg('Listing submitted for review.'+(failed?' Some photos failed to upload.':''));load();dashboard();
+ if(isLand)Object.assign(p,{land_subtype:v.land_subtype,region:v.region||null,district:v.district||null,commune:v.commune||null,locality:v.locality||null,land_use:v.land_use||null,water_access:v.water_access||null,road_access:v.road_access||null,electricity_available:v.electricity_available===''?null:v.electricity_available==='true',zoning_status:v.zoning_status||null,document_status:v.document_status||'not_declared',gps_latitude:v.gps_latitude===''?null:Number(v.gps_latitude),gps_longitude:v.gps_longitude===''?null:Number(v.gps_longitude)});
+ return p;
+}
+async function uploadListingPhotos(files,listingId,title){
+ const current=await db.from('listing_images').select('sort_order').eq('listing_id',listingId).order('sort_order',{ascending:false});
+ const existing=current.data||[],capacity=Math.max(0,8-existing.length),startOrder=existing.length?Math.max(...existing.map(x=>Number(x.sort_order)||0))+1:0;
+ let failed=Math.max(0,files.length-capacity);for(let i=0;i<Math.min(files.length,capacity);i++){const file=files[i];if(file.size>8*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type)){failed++;continue}const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',objectPath=window.__ppSession.user.id+'/'+listingId+'/'+crypto.randomUUID()+'.'+ext;const upload=await db.storage.from('listing-images').upload(objectPath,file,{contentType:file.type,upsert:false});if(upload.error){failed++;continue}const saved=await db.from('listing_images').insert({listing_id:listingId,storage_path:objectPath,alt_text:title,sort_order:startOrder+i});if(saved.error){await db.storage.from('listing-images').remove([objectPath]);failed++}}
+ return failed;
+}
+function previewListing(payload,photos,listingId=null){
+ window.ppListingDraft={payload,photos,listingId};
+ const place=locationText(payload)||'Location not supplied';
+ const photoSummary=photos.length?'<p><b>Photos</b><br>'+photos.map(file=>esc(file.name)).join('<br>')+'</p>':'<p class="muted">No photos added yet.</p>';
+ const details='<div class="notice">Your listing will enter the review queue. It will become public after approval.</div><h3>'+esc(payload.title)+'</h3><p class="price">'+fmt(payload.price,payload.currency)+'</p><p>'+esc(place)+'</p><p>'+esc(propertyLabel(payload))+' · '+esc(payload.transaction_type==='rent'?'For rent':'For sale')+'</p><p>'+esc(payload.description)+'</p>'+photoSummary+'<div class="actions"><button type="button" class="btn light" onclick="returnToListingForm()">Back to edit</button><button type="button" class="btn gold" id="confirmListingSave">Confirm and send for review</button></div>';
+ modal('Preview your listing',details);document.getElementById('confirmListingSave').onclick=()=>saveListing(payload,photos,listingId);
+}
+function returnToListingForm(){const draft=window.ppListingDraft;if(!draft)return;publish({...draft.payload,id:draft.listingId||null});if(draft.photos.length)msg('Please reselect the photo files before confirming.')}
+async function saveListing(payload,photos,listingId=null){
+ const btn=document.getElementById('confirmListingSave');if(btn){btn.disabled=true;btn.textContent=listingId?'Saving…':'Submitting…'}
+ const result=listingId?await db.from('listings').update(payload).eq('id',listingId).eq('owner_id',window.__ppSession.user.id).select().single():await db.from('listings').insert(payload).select().single();
+ if(result.error){if(btn){btn.disabled=false;btn.textContent='Confirm and send for review'}msg(result.error.message);return}
+ const failed=await uploadListingPhotos(photos,result.data.id,payload.title);window.ppListingDraft=null;
+ close();msg((listingId?'Changes saved and sent for review.':'Listing submitted for review.')+(failed?' Some photos failed to upload.':''));load();dashboard();
+}
+async function submit(e){
+ e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f).entries());let payload;try{payload=listingPayload(v)}catch(error){msg(error.message);return}previewListing(payload,[...f.elements.photos.files]);
+}
+async function updateListing(e,id){
+ e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f).entries());let payload;try{payload=listingPayload(v)}catch(error){msg(error.message);return}previewListing(payload,[...f.elements.photos.files],id);
 }
 async function enquiry(id){if(!window.__ppSession){requirePiAuth(()=>enquiry(id));return}modal('Contact property owner','<form id="ef"><div class="notice">Never share your Pi wallet passphrase, passwords or sensitive payment details.</div><label>Your message *</label><textarea name="message" required minlength="10" style="width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:9px"></textarea><p><label>Phone (optional)</label><input name="phone" placeholder="+229…" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:9px"></p><div class="actions"><button class="btn gold">Send enquiry</button></div></form>');document.getElementById('ef').onsubmit=async e=>{e.preventDefault();let d=new FormData(e.target),r=await db.from('enquiries').insert({listing_id:id,sender_id:window.__ppSession.user.id,message:d.get('message'),contact_phone:d.get('phone')||null});if(r.error){msg(r.error.message);return}close();msg('Enquiry sent to the property owner.')}}
 async function favorite(id){if(!window.__ppSession){requirePiAuth(()=>favorite(id));return}let r=await db.from('favorites').upsert({user_id:window.__ppSession.user.id,listing_id:id});msg(r.error?r.error.message:'Saved to favourites.')}
+async function editListing(id){if(!window.__ppSession){requirePiAuth(()=>editListing(id));return}const r=await db.from('listings').select('*').eq('id',id).eq('owner_id',window.__ppSession.user.id).single();if(r.error){msg(r.error.message);return}publish(r.data)}
 async function dashboard(){if(!window.__ppSession){requirePiAuth(dashboard);return}
- if(!window.__ppSession){requirePiAuth(()=>uploadVerificationDocument(listingId));return}await getProfile();
+ await getProfile();
  const [l,q,f,docs]=await Promise.all([
   db.from('listings').select('*').eq('owner_id',window.__ppSession.user.id).order('created_at',{ascending:false}),
   db.from('enquiries').select('*,listings(title)').eq('sender_id',window.__ppSession.user.id).order('created_at',{ascending:false}),
   db.from('favorites').select('*,listings(title,price)').eq('user_id',window.__ppSession.user.id),
   db.from('verification_documents').select('*,listings(title)').eq('submitted_by',window.__ppSession.user.id).order('created_at',{ascending:false})
  ]);
- const listingRows=(l.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replace('_',' '))+' · '+esc(x.verification_status||'unverified')+'</div></div><button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Upload documents</button></div>').join('')||'<p class="muted">No listings yet.</p>';
+ const incoming=(l.data||[]).length?await db.from('enquiries').select('*,listings(title)').in('listing_id',l.data.map(x=>x.id)).order('created_at',{ascending:false}):{data:[],error:null};
+ const failures=[l,q,f,docs,incoming].filter(result=>result.error);for(const result of failures)console.error('[PiProperty dashboard] Data request failed:',result.error);if(failures.length)msg('Some dashboard information could not be loaded. Refresh and retry.');
+ const statusCounts=(l.data||[]).reduce((counts,item)=>{counts[item.status]=(counts[item.status]||0)+1;return counts},{});
+ const listingSummary='<div class="stats"><span>Total '+(l.data||[]).length+'</span><span>Published '+(statusCounts.published||0)+'</span><span>In review '+(statusCounts.pending_review||0)+'</span><span>Rejected '+(statusCounts.rejected||0)+'</span></div>';
+ const listingRows=(l.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replaceAll('_',' '))+' · '+esc(x.verification_status||'unverified')+'</div></div><div><button class="btn light small" onclick="editListing(&quot;'+x.id+'&quot;)">Edit</button> <button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Documents</button></div></div>').join('')||'<p class="muted">No listings yet.</p>';
  const docRows=(docs.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.document_type.replaceAll('_',' '))+'</b><div class="muted" style="font-size:11px">'+esc(x.listings?.title||'Property')+'</div></div><span class="status">'+esc(x.status)+'</span></div>').join('')||'<p class="muted">No supporting documents submitted yet.</p>';
- const h='<div class="dash"><aside class="dashnav"><b>@'+esc(profile?.pi_username||'Pi user')+'</b><button class="active" onclick="dashTab(\'listings\')">My listings</button><button onclick="dashTab(\'enquiries\')">My enquiries</button><button onclick="dashTab(\'favourites\')">Favourites</button><button onclick="logout();close()">Sign out</button></aside><div class="dashpanel" id="dp"><h3>My listings</h3>'+listingRows+'<h3 style="margin-top:24px">My submitted documents</h3>'+docRows+'<p class="notice">Documents are private. Uploading them does not establish ownership or guarantee legal validity. Only authorised reviewers can access them.</p></div></div>';
- modal('My PiProperty space',h);window.dashData={l:l.data||[],q:q.data||[],f:f.data||[],docs:docs.data||[]};
+ const h='<div class="dash"><aside class="dashnav"><b>@'+esc(profile?.pi_username||'Pi user')+'</b><button class="active" onclick="dashTab(\'listings\')">My listings</button><button onclick="dashTab(\'enquiries\')">My enquiries</button><button onclick="dashTab(\'received\')">Received requests</button><button onclick="dashTab(\'favourites\')">Favourites</button><button onclick="logout();close()">Sign out</button></aside><div class="dashpanel" id="dp"><h3>My listings</h3>'+listingSummary+listingRows+'<h3 style="margin-top:24px">My submitted documents</h3>'+docRows+'<p class="notice">Documents are private. Uploading them does not establish ownership or guarantee legal validity. Only authorised reviewers can access them.</p></div></div>';
+ modal('My PiProperty space',h);window.dashData={l:l.data||[],q:q.data||[],incoming:incoming.data||[],f:f.data||[],docs:docs.data||[]};
 }
 async function uploadVerificationDocument(listingId){
  if(!window.__ppSession){requirePiAuth(()=>uploadVerificationDocument(listingId));return}
@@ -640,51 +679,60 @@ async function uploadVerificationDocument(listingId){
   if(up.error){msg(up.error.message);btn.disabled=false;btn.textContent='Upload securely';return}
   const saved=await db.from('verification_documents').insert({listing_id:listingId,submitted_by:window.__ppSession.user.id,document_type:type,storage_path:path}).select().single();
   if(saved.error){await db.storage.from('verification-documents').remove([path]);msg(saved.error.message);btn.disabled=false;btn.textContent='Upload securely';return}
-  await db.from('listings').update({verification_status:'pending'}).eq('id',listingId);
+  const listingUpdate=await db.from('listings').update({verification_status:'pending'}).eq('id',listingId).eq('owner_id',window.__ppSession.user.id);
+  if(listingUpdate.error){msg('Document was uploaded, but listing status could not be refreshed: '+listingUpdate.error.message);return}
   close();msg('Private document submitted for platform review.');dashboard();
  };
 }
 function dashTab(t){
- const d=window.dashData||{},a=t==='listings'?d.l:t==='enquiries'?d.q:d.f;
- let html='<h3>'+({listings:'My listings',enquiries:'My enquiries',favourites:'Favourites'}[t])+'</h3>';
- if(t==='listings')html+=(a||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replace('_',' '))+'</div></div><button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Upload documents</button></div>').join('');
+ const d=window.dashData||{},a=t==='listings'?d.l:t==='enquiries'?d.q:t==='received'?d.incoming:d.f;
+ let html='<h3>'+({listings:'My listings',enquiries:'My enquiries',received:'Received requests',favourites:'Favourites'}[t])+'</h3>';
+ if(t==='listings')html+=(a||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:11px">'+esc(x.status.replaceAll('_',' '))+'</div></div><div><button class="btn light small" onclick="editListing(&quot;'+x.id+'&quot;)">Edit</button> <button class="btn light small" onclick="uploadVerificationDocument(&quot;'+x.id+'&quot;)">Documents</button></div></div>').join('');
+ else if(t==='received')html+=(a||[]).map(x=>'<div class="row"><div><b>'+esc(x.listings?.title||'Property enquiry')+'</b><div class="muted" style="font-size:12px">'+esc(x.message||'')+'</div><div class="muted" style="font-size:10px">'+esc(x.contact_phone||'Reply through your PiProperty inbox')+'</div></div><span class="status">'+esc(x.status||'New')+'</span></div>').join('');
  else html+=(a||[]).map(x=>'<div class="row"><div><b>'+esc(x.title||x.listings?.title||'Property')+'</b><div class="muted" style="font-size:12px">'+esc(x.message||'')+'</div></div><span class="status">'+esc(x.status||fmt(x.listings?.price||0))+'</span></div>').join('');
  document.getElementById('dp').innerHTML=html||'<p class="muted">Nothing here yet.</p>';
 }
 function legal(t){modal(t==='privacy'?'Privacy policy':'Terms of use','<div style="line-height:1.7"><h3>PiProperty Africa</h3>'+(t==='privacy'?'<p>We process Pi account identifiers, usernames, profile details, listings, photos, favourites and enquiry messages to provide the service. Pi identity is verified through the Pi Network API. Data is stored in Supabase infrastructure. We do not sell personal data. You may request correction or deletion by contacting hello@piproperty.africa.</p><p>Private verification documents are restricted to authorised reviewers and submitters. Do not upload unnecessary sensitive information.</p>':'<p>Users must provide accurate information and be authorised to publish any property. Listings may be moderated, rejected or removed.</p><p>PiProperty Africa is not a land registry, real estate agency, legal adviser or title insurer. A published listing is not proof of ownership or title validity. Independently inspect the property, verify original documents with competent authorities and seek qualified advice before signing or paying. Do not send deposits to unknown persons based only on an online listing.</p>')+'<p>Contact: hello@piproperty.africa · Last updated 30 December 2026.</p></div>')}
+async function adminRequest(payload){
+ if(!window.__ppSession?.access_token)throw new Error('Administrator session expired. Sign in with Pi again.');
+ const response=await fetch(URL+'/functions/v1/admin-moderate',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+window.__ppSession.access_token},body:JSON.stringify(payload)});
+ let data={};try{data=await response.json()}catch{}
+ if(!response.ok)throw new Error(data.error||'The moderation request failed.');return data;
+}
 async function adminDashboard(){
  if(!window.__ppSession||profile?.role!=='admin'){msg('Administrator access required.');return}
- const [r,dr]=await Promise.all([
-  db.from('listings').select('*').eq('status','pending_review').order('created_at',{ascending:true}),
-  db.from('verification_documents').select('*,listings(title,owner_id)').eq('status','pending').order('created_at',{ascending:true})
- ]);
- if(r.error||dr.error){msg((r.error||dr.error).message);return}
- const listings=(r.data||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:12px">'+esc(locationText(x)||'Location not supplied')+' · '+fmt(x.price,x.currency||'XOF')+' · '+esc(propertyLabel(x))+'</div></div><div><button class="btn gold small" onclick="moderateListing(&quot;'+x.id+'&quot;,&quot;published&quot;)">Approve listing</button> <button class="btn light small" onclick="moderateListing(&quot;'+x.id+'&quot;,&quot;rejected&quot;)">Reject</button></div></div>').join('')||'<p class="muted">No listings awaiting publication review.</p>';
- const docs=await Promise.all((dr.data||[]).map(async x=>{
-  const signed=await db.storage.from('verification-documents').createSignedUrl(x.storage_path,300);
-  const link=signed.data?.signedUrl?'<a href="'+esc(signed.data.signedUrl)+'" target="_blank" rel="noopener">Open private file · 5 min</a>':'<span class="muted">File unavailable</span>';
+ let queue;try{queue=await adminRequest({action:'queue'})}catch(error){msg(error.message);return}
+ const listings=(queue.listings||[]).map(x=>'<div class="row"><div><b>'+esc(x.title)+'</b><div class="muted" style="font-size:12px">'+esc(locationText(x)||'Location not supplied')+' · '+fmt(x.price,x.currency||'XOF')+' · '+esc(propertyLabel(x))+'</div></div><div><button class="btn gold small" onclick="moderateListing(&quot;'+x.id+'&quot;,&quot;published&quot;)">Approve listing</button> <button class="btn light small" onclick="moderateListing(&quot;'+x.id+'&quot;,&quot;rejected&quot;)">Reject</button></div></div>').join('')||'<p class="muted">No listings awaiting publication review.</p>';
+ const docs=(queue.documents||[]).map(x=>{
+  const link=x.signed_url?'<a href="'+esc(x.signed_url)+'" target="_blank" rel="noopener">Open private file · 5 min</a>':'<span class="muted">File unavailable</span>';
   return '<div class="row"><div><b>'+esc(x.document_type.replaceAll('_',' '))+'</b><div class="muted" style="font-size:12px">'+esc(x.listings?.title||'Property')+' · '+link+'</div></div><div><button class="btn gold small" onclick="reviewDocument(&quot;'+x.id+'&quot;,&quot;'+x.listing_id+'&quot;,&quot;verified&quot;)">Mark reviewed</button> <button class="btn light small" onclick="reviewDocument(&quot;'+x.id+'&quot;,&quot;'+x.listing_id+'&quot;,&quot;rejected&quot;)">Reject document</button></div></div>';
- }));
- modal('Administrator · trust and moderation','<p class="notice">Platform review confirms that a document was examined by a moderator. It does not authenticate title with a land registry or guarantee ownership.</p><h3>Listings awaiting publication</h3>'+listings+'<h3 style="margin-top:22px">Private documents awaiting review</h3>'+(docs.join('')||'<p class="muted">No supporting documents awaiting review.</p>'));
+ });
+ modal('Administrator · trust and moderation','<p class="notice">Moderation requires a valid Supabase session and an allowlisted Pi UID. Platform review does not authenticate title with a land registry or guarantee ownership.</p><h3>Listings awaiting publication</h3>'+listings+'<h3 style="margin-top:22px">Private documents awaiting review</h3>'+(docs.join('')||'<p class="muted">No supporting documents awaiting review.</p>'));
 }
 async function reviewDocument(id,listingId,status){
  if(!window.__ppSession||profile?.role!=='admin'){msg('Administrator access required.');return}
- const r=await db.from('verification_documents').update({status,reviewed_by:window.__ppSession.user.id,reviewed_at:new Date().toISOString()}).eq('id',id);
- if(r.error){msg(r.error.message);return}
- const v=status==='verified'?'verified':'rejected';
- const l=await db.from('listings').update({verification_status:v,verified_at:v==='verified'?new Date().toISOString():null}).eq('id',listingId);
- if(l.error){msg('Document updated, but listing status could not be updated: '+l.error.message);return}
- await db.from('moderation_actions').insert({listing_id:listingId,moderator_id:window.__ppSession.user.id,action:v==='verified'?'verify':'unverify',note:v==='verified'?'Supporting document reviewed by platform moderator.':'Supporting document rejected by platform moderator.'});
- msg(v==='verified'?'Document marked as reviewed.':'Document rejected.');adminDashboard();load();
+ try{await adminRequest({action:'document',id,listingId,status});msg(status==='verified'?'Document marked as reviewed.':'Document rejected.');await adminDashboard();load()}catch(error){msg(error.message)}
 }
 async function moderateListing(id,status){
- const r=await db.from('listings').update({status:status,published_at:status==='published'?new Date().toISOString():null}).eq('id',id);
- if(r.error){msg(r.error.message);return}
- await db.from('moderation_actions').insert({listing_id:id,moderator_id:window.__ppSession.user.id,action:status==='published'?'approve':'reject'});
- msg('Listing '+(status==='published'?'approved':'rejected')+'.');adminDashboard();load();
+ if(!window.__ppSession||profile?.role!=='admin'){msg('Administrator access required.');return}
+ try{await adminRequest({action:'listing',id,status});msg('Listing '+(status==='published'?'approved':'rejected')+'.');await adminDashboard();load()}catch(error){msg(error.message)}
 }
 populateCountries();renderRegions();
-db.auth.onAuthStateChange(async(e,s)=>{window.__ppSession=s;if(s)await getProfile();else profile=null;nav()});
+/* Supabase holds an internal auth lock while it notifies listeners. Keep this
+   callback synchronous; profile queries must run after the notification ends. */
+db.auth.onAuthStateChange((_event,nextSession)=>{
+ window.__ppSession=nextSession;profile=null;nav();
+ if(!nextSession)return;
+ const userId=nextSession.user.id;
+ setTimeout(async()=>{
+  if(window.__ppSession?.user?.id!==userId)return;
+  try{
+   const result=await db.from('profiles').select('*').eq('id',userId).maybeSingle();
+   if(window.__ppSession?.user?.id===userId){profile=result.data;nav()}
+   if(result.error)console.error('[PiProperty auth] Profile lookup failed:',result.error);
+  }catch(error){console.error('[PiProperty auth] Profile lookup failed:',error)}
+ },0);
+});
 let autoPiAuthStarted=false;
 /* Initialize the Pi SDK on page load, but NEVER request user authentication until the Pioneer presses the sign-in button. */
 function showListingsBootError(error){
