@@ -715,7 +715,6 @@ function safeBootStep(label,fn){
   catch(error){console.error('[Pi auth] Profile lookup failed:',error)}
  }
  safeBootStep('navigation initialization',nav);renderCountryPicker('');
- // Start Pi sign-in on entry unless a valid Supabase session already exists.
- if(!session) await signIn();
+ // Pi authentication is intentionally user-initiated. The sign-in button remains available when no session exists.
 })();
 </script></body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_GZxTuDCa4y7wQiwrdRAQBuCwPmmA" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
