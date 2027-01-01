@@ -25,10 +25,10 @@ assert.match(html, /pi\.authenticate\(\['username'\]/, 'sign-in must request a r
 assert.match(html, /functions\/v1\/verify-pi-user/, 'Pi identity must be checked by the Edge Function');
 assert.match(html, /verifyOtp\(\{token_hash:data\.token_hash,type:'magiclink'\}\)/, 'the verified token must establish a Supabase session');
 assert.doesNotMatch(html, /onAuthStateChange\(async/, 'auth listener must release Supabase lock before loading a profile');
-assert.match(html, /if\(session\?\.user\?\.id===userId\)profile=r\.data/, 'stale profile responses must be ignored');
+assert.match(html, /if\(window\.__ppSession\?\.user\?\.id===userId\)profile=r\.data/, 'stale profile responses must be ignored');
 assert.match(html, /function previewListing\(/, 'listing preview must be available before publication');
 assert.match(html, /async function editListing\(/, 'owners must be able to edit their own listing');
-assert.match(html, /\.eq\('owner_id',session\.user\.id\)\.select\(\)\.single\(\)/, 'listing edits must be scoped to the signed-in owner');
+assert.match(html, /\.eq\('owner_id',window\.__ppSession\.user\.id\)\.select\(\)\.single\(\)/, 'listing edits must be scoped to the signed-in owner');
 assert.match(html, /q\.range\(all\.length,all\.length\+pageSize-1\)/, 'search must page beyond the first set of results');
 const payloadSource = html.match(/function listingPayload\(v\)\{[\s\S]*?\n\}/)?.[0];
 assert.ok(payloadSource, 'listing validation and persistence payload must exist');
