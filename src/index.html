@@ -731,4 +731,34 @@ function safeBootStep(label,fn){
  safeBootStep('navigation initialization',nav);renderCountryPicker('');
  // Pi authentication is intentionally user-initiated. The sign-in button remains available when no session exists.
 })();
+</script><script id="pp-pi-login-bridge">
+/* Independent click bridge: keeps Pi sign-in responsive even if the main
+   inline handler or an earlier initialization step failed. */
+(function(){
+  const button=document.getElementById('piLoginBtn');
+  if(!button)return;
+  button.addEventListener('click',async function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const toast=document.getElementById('toast');
+    const show=function(message){
+      if(toast){toast.textContent=message;toast.classList.add('show');toast.setAttribute('role','alert');toast.setAttribute('aria-live','assertive');}
+    };
+    button.disabled=true;
+    button.textContent='Connexion Pi…';
+    show('Connexion Pi : démarrage du contrôle…');
+    try{
+      if(typeof window.signIn!=='function')throw new Error('La fonction signIn est absente : le script principal ne s’est pas exécuté correctement.');
+      const result=window.signIn();
+      if(result&&typeof result.then==='function')await result;
+    }catch(error){
+      console.error('[Pi auth bridge] Sign-in could not start:',error);
+      show('Connexion Pi bloquée : '+(error&&error.message?error.message:String(error)));
+    }finally{
+      button.disabled=false;
+      if(button.textContent==='Connexion Pi…')button.textContent='Se connecter avec Pi';
+    }
+  },true);
+  window.__ppAuthBridgeReady=true;
+})();
 </script></body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_GZxTuDCa4y7wQiwrdRAQBuCwPmmA" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
